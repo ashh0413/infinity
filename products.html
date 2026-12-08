@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=light2">
-<link rel="stylesheet" href="css/curtain-nav.css?v=menu4">
-<script src="js/curtain-nav.js?v=menu4" defer></script>
-<link rel="stylesheet" href="css/demo.css?v=shop5">
+<link rel="stylesheet" href="css/curtain-nav.css?v=review6">
+<script src="js/curtain-nav.js?v=review6" defer></script>
+<link rel="stylesheet" href="css/demo.css?v=review8">
 <script>
   // Cover a returning touch page before its first paint.
   if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
@@ -41,7 +41,7 @@
 <a href="#content" class="demo-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
-    <a class="curtain-brand" href="index.html"><strong>Infinity</strong><span>Digital Solutions</span></a>
+    <a class="curtain-brand" href="index.html" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
     <details class="curtain-menu">
       <summary><span class="curtain-menu-label">Menu</span><span class="curtain-close-label">Close</span><span class="curtain-icon" aria-hidden="true"></span></summary>
       <div class="curtain-layer">
@@ -51,7 +51,7 @@
             <nav aria-label="Primary"><a href="index.html">Home</a>
               <a href="products.html" aria-current="page">Machines</a><a href="applications.html">Applications</a>
               <a href="brands.html">Brands</a>
-              <a href="about.html">About</a>
+              <a href="about.html">About Us</a>
               <a href="contact.html">Contact</a>
             </nav>
             <div class="curtain-preview" aria-hidden="true"></div>
@@ -65,22 +65,29 @@
 
 <main id="content" tabindex="-1">
 <div class="shop-heading">
-  <h1 aria-label="Machine catalogue"><span id="shop-title">All</span><sup id="shop-count"></sup></h1>
+  <h1 aria-label="Machine catalogue"><span id="shop-title">Machines</span><sup id="shop-count"></sup></h1>
 </div>
-<section class="shop-toolbar" aria-label="Filter machines">
-  <div id="cats" aria-label="Technology"></div>
-  <div class="shop-tools">
-    <select id="catalog-brand" aria-label="Filter by brand"><option value="">All brands</option></select>
-    <select id="catalog-sort" aria-label="Sort machines"><option value="featured">Sort by featured</option><option value="name-asc">Name A–Z</option></select>
-    <label class="shop-search"><input type="search" id="catalog-search" placeholder="Search" aria-label="Search machines"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></label>
+<details class="shop-guides" id="shop-guides" open>
+  <summary>Equipment guides</summary>
+  <div class="shop-guide-links">
+    <a href="compare.html">Compare DOCAN UV flatbeds</a>
+    <a href="applications.html">Find equipment by application</a>
   </div>
-  <span class="demo-sr-only" id="catalog-status" aria-live="polite"></span>
-</section>
+</details>
+<div class="shop-categories" id="cats" role="group" aria-label="Browse machine categories"></div>
 <section class="shop-results" aria-labelledby="machine-results-title">
   <div>
-    <h2 class="demo-sr-only" id="machine-results-title">Machine results</h2>
+    <div class="shop-results-header">
+      <h2 id="machine-results-title" tabindex="-1">All machines</h2>
+      <button type="button" id="catalog-all" hidden>All categories</button>
+    </div>
+    <div class="shop-tools" role="group" aria-label="Filter machines">
+      <label class="shop-search"><input type="search" id="catalog-search" placeholder="Search models or brands" aria-label="Search machines"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></label>
+      <select id="catalog-brand" aria-label="Filter by brand"><option value="">All brands</option></select>
+      <select id="catalog-sort" aria-label="Sort machines"><option value="featured">Sort by featured</option><option value="name-asc">Name A–Z</option></select>
+    </div>
+    <span class="demo-sr-only" id="catalog-status" aria-live="polite"></span>
     <div class="catalog" id="grid"></div>
-    <p class="shop-guides"><a href="compare.html">Compare DOCAN UV flatbeds</a> · <a href="applications.html">Find equipment by application</a></p>
     <noscript><p>Turn on JavaScript to filter and view machines, or <a href="contact.html">contact Infinity</a> for product details.</p></noscript>
     <p class="mono" style="font-family:var(--mono);font-size:13px;color:var(--ink-soft);margin-top:40px">Confirm current pricing, ink and spare part availability with Infinity.</p>
   </div>
@@ -100,42 +107,23 @@
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <div class="foot-logo"><a href="index.html" style="text-decoration:none;">INFINITY</a></div>
-        <p style="margin-top:14px;max-width:36ch">Infinity Digital Solutions Pvt. Ltd. supplies printing and cutting equipment, inks and parts from New Delhi.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="products.html">Machines</a></li>
-          <li><a href="applications.html">Applications</a></li>
-          <li><a href="brands.html">Brands</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+919811214579">+91 98112 14579</a></li>
-          <li><a href="tel:+911145028796">Service hotline &middot; +91 11 45028796</a></li>
-          <li><a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a></li>
-          <li>5/7, Kirti Nagar Industrial Area,<br>New Delhi — 110015</li>
-        </ul>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© <span id="year">2026</span> Infinity Digital Solutions Pvt. Ltd.</span>
-      <span>5/7, Kirti Nagar Industrial Area, New Delhi — 110015</span>
+<footer class="site-footer">
+  <a class="footer-word" href="#content" aria-label="Infinity, back to top">INFINITY</a>
+  <div class="site-footer-rail">
+    <nav aria-label="Footer">
+      <a href="products.html">Machines</a><a href="applications.html">Applications</a>
+      <a href="brands.html">Brands</a><a href="about.html">About us</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="site-footer-contact">
+      <a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a>
+      <a href="tel:+919811214579">+91 98112 14579</a>
+      <a href="contact.html#location">Directions <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </footer>
 
 <script src="js/data.js?v=demo3"></script>
-<script src="js/app.js?v=shop5"></script>
+<script src="js/app.js?v=review8"></script>
 
 </body>
 </html>

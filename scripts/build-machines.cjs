@@ -150,9 +150,9 @@ function buildPage(product, spec, imgMissing, products) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="${rel("assets/img/infinity-mark.svg")}">
 <link rel="stylesheet" href="${rel("css/style.css?v=light2")}">
-<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=menu4")}">
-<script src="${rel("js/curtain-nav.js?v=menu4")}" defer></script>
-<link rel="stylesheet" href="${rel("css/demo.css?v=3")}">
+<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=review6")}">
+<script src="${rel("js/curtain-nav.js?v=review6")}" defer></script>
+<link rel="stylesheet" href="${rel("css/demo.css?v=review6")}">
 <script>
   // Cover a returning touch page before its first paint.
   if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
@@ -168,7 +168,7 @@ function buildPage(product, spec, imgMissing, products) {
 <a href="#content" class="demo-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
-    <a class="curtain-brand" href="${rel("index.html")}"><strong>Infinity</strong><span>Digital Solutions</span></a>
+    <a class="curtain-brand" href="${rel("index.html")}" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
     <details class="curtain-menu">
       <summary><span class="curtain-menu-label">Menu</span><span class="curtain-close-label">Close</span><span class="curtain-icon" aria-hidden="true"></span></summary>
       <div class="curtain-layer">
@@ -177,7 +177,7 @@ function buildPage(product, spec, imgMissing, products) {
           <div class="curtain-inner">
             <nav aria-label="Primary"><a href="${rel("index.html")}">Home</a>
               <a href="${rel("products.html")}">Machines</a><a href="${rel("applications.html")}">Applications</a>
-              <a href="${rel("brands.html")}">Brands</a><a href="${rel("about.html")}">About</a>
+              <a href="${rel("brands.html")}">Brands</a><a href="${rel("about.html")}">About Us</a>
               <a href="${rel("contact.html")}">Contact</a>
             </nav>
             <div class="curtain-preview" aria-hidden="true"></div>
@@ -224,36 +224,17 @@ function buildPage(product, spec, imgMissing, products) {
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <div class="foot-logo"><a href="${rel("index.html")}" style="text-decoration:none;">INFINITY</a></div>
-        <p style="margin-top:14px;max-width:36ch">Infinity Digital Solutions Pvt. Ltd. supplies printing and cutting equipment, inks and parts from New Delhi.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="${rel("products.html")}">Machines</a></li>
-          <li><a href="${rel("applications.html")}">Applications</a></li>
-          <li><a href="${rel("brands.html")}">Brands</a></li>
-          <li><a href="${rel("about.html")}">About</a></li>
-          <li><a href="${rel("contact.html")}">Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+919811214579">+91 98112 14579</a></li>
-          <li><a href="tel:+911145028796">Service hotline &middot; +91 11 45028796</a></li>
-          <li><a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a></li>
-          <li>5/7, Kirti Nagar Industrial Area,<br>New Delhi — 110015</li>
-        </ul>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>&copy; <span id="year">2026</span> Infinity Digital Solutions Pvt. Ltd.</span>
-      <span>5/7, Kirti Nagar Industrial Area, New Delhi — 110015</span>
+<footer class="site-footer">
+  <a class="footer-word" href="#content" aria-label="Infinity, back to top">INFINITY</a>
+  <div class="site-footer-rail">
+    <nav aria-label="Footer">
+      <a href="${rel("products.html")}">Machines</a><a href="${rel("applications.html")}">Applications</a>
+      <a href="${rel("brands.html")}">Brands</a><a href="${rel("about.html")}">About us</a><a href="${rel("contact.html")}">Contact</a>
+    </nav>
+    <div class="site-footer-contact">
+      <a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a>
+      <a href="tel:+919811214579">+91 98112 14579</a>
+      <a href="${rel("contact.html#location")}">Directions <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </footer>

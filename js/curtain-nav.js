@@ -256,8 +256,8 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const home = document.body.classList.contains("showroom");
-  const wheelScale = home ? .22 : .48;
-  const easing = home ? .045 : .09;
+  const wheelScale = home ? .30 : .48;
+  const easing = home ? .065 : .09;
   let frame = 0;
   let target = 0;
   let last = 0;
@@ -369,7 +369,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function roll(event) {
     const link = event.target.closest?.("a[href]");
-    if (!link || link.closest(".curtain-menu") || reduced.matches || link.contains(event.relatedTarget)) return;
+    if (!link || link.closest(".curtain-menu, .footer-word, .foot-logo") || reduced.matches || link.contains(event.relatedTarget)) return;
     const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
     const labels = [];
     while (walker.nextNode()) {

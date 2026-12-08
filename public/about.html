@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=light2">
-<link rel="stylesheet" href="css/curtain-nav.css?v=menu4">
-<script src="js/curtain-nav.js?v=menu4" defer></script>
-<link rel="stylesheet" href="css/demo.css?v=3">
+<link rel="stylesheet" href="css/curtain-nav.css?v=review6">
+<script src="js/curtain-nav.js?v=review6" defer></script>
+<link rel="stylesheet" href="css/demo.css?v=titles">
 <script>
   // Cover a returning touch page before its first paint.
   if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
@@ -36,12 +36,13 @@
   }
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/infinity-mark.svg">
+<link rel="stylesheet" href="css/studio.css?v=titles">
 </head>
 <body>
 <a href="#content" class="demo-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
-    <a class="curtain-brand" href="index.html"><strong>Infinity</strong><span>Digital Solutions</span></a>
+    <a class="curtain-brand" href="index.html" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
     <details class="curtain-menu">
       <summary><span class="curtain-menu-label">Menu</span><span class="curtain-close-label">Close</span><span class="curtain-icon" aria-hidden="true"></span></summary>
       <div class="curtain-layer">
@@ -51,7 +52,7 @@
             <nav aria-label="Primary"><a href="index.html">Home</a>
               <a href="products.html">Machines</a><a href="applications.html">Applications</a>
               <a href="brands.html">Brands</a>
-              <a href="about.html" aria-current="page">About</a>
+              <a href="about.html" aria-current="page">About Us</a>
               <a href="contact.html">Contact</a>
             </nav>
             <div class="curtain-preview" aria-hidden="true"></div>
@@ -63,93 +64,68 @@
   </div>
 </header>
 
-<main id="content" tabindex="-1">
-<section class="hero-flat">
-  <div class="wrap">
-    <h1>About <em>Infinity.</em></h1>
-    <p class="sub">From Kirti Nagar, New Delhi, we supply industrial printing equipment, inks, printheads and spares. Our team can discuss the machine, materials and support your work needs.</p>
+<main class="studio" id="content" tabindex="-1">
+<div class="studio-page about-story">
+  <h1 class="studio-title">About Infinity</h1>
+  <div class="about-opening" data-scene>
+    <img src="assets/img/curated/uv_acrylic.jpg" alt="UV print carriage travelling across a flatbed">
+    <div><p>From Kirti Nagar, New Delhi, we supply industrial printing equipment, inks, printheads and spares.</p>
+    <p>Our range covers entry-level solvent printers through to UV flatbeds and soft-signage equipment.</p></div>
   </div>
-</section>
-
-<section class="section wrap" >
-  <div class="facility-grid equipment-gallery" aria-label="Equipment from Infinity's image gallery">
-    <div class="facility-card feat">
-      <img src="assets/img/products/uv/docan-fr3210t-gallery.webp" alt="DOCAN FR3210T printer" loading="lazy" decoding="async">
-      <div class="facility-caption"><span>DOCAN FR3210T</span></div>
+  <section class="about-expand" data-scene>
+    <div class="about-frame">
+      <h2 data-reveal>Printing for signs, displays and décor.</h2>
+      <div class="about-plate">
+        <div class="plate-caption"><small>Our base</small><strong>New Delhi</strong><p>Kirti Nagar Industrial Area</p></div>
+        <div class="type-band" aria-hidden="true">Printing &middot; Cutting &middot; Finishing</div>
+      </div>
     </div>
-    <div class="facility-card">
-      <img src="assets/img/products/uv/docan-h1000-gallery.webp" alt="DOCAN H1000 printer" loading="lazy" decoding="async">
-      <div class="facility-caption"><span>DOCAN H1000</span></div>
-    </div>
-    <div class="facility-card">
-      <img src="assets/img/products/cnc/ids-1325-gallery.webp" alt="IDS-1325 CNC router" loading="lazy" decoding="async">
-      <div class="facility-caption"><span>IDS-1325 CNC router</span></div>
-    </div>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Equipment, supplies and service.</h2>
-      <p>Infinity supplies equipment for applications including signs, display panels, garments and decorative printing. Contact the team for inks, printheads, spare parts and service for your model.</p>
-    </div>
+  </section>
+  <section class="about-materials" data-scene>
+    <h2 data-reveal>Equipment, supplies and service.</h2>
+    <p>Contact the team for inks, printheads, spare parts and service for your model.</p>
+    <figure class="about-equipment-photo">
+      <img src="assets/img/products/uv/docan-h1000-gallery.webp" alt="DOCAN H1000 printing a rigid panel" width="800" height="629" loading="lazy" decoding="async">
+      <figcaption><a href="machines/docan-h1000.html">DOCAN H1000 UV flatbed <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
     <ol class="why" style="margin-top:40px">
       <li><a href="applications.html">Find equipment for your application</a></li>
       <li><a href="contact.html?interest=Inks%20%26%20spares#quote">Check inks, printheads or spare parts</a></li>
       <li><a href="contact.html?interest=Service#quote">Prepare a service enquiry</a></li>
     </ol>
-  </div>
-</section>
+  </section>
+</div>
 
-<section class="cta">
-  <div class="wrap">
-    <div>
-      <h2>Meet the team that answers the hotline.</h2>
-      <p class="mono">D WADHWA · CEO — DEEPAK WADHWA · PARTNER</p>
-    </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a class="btn" href="contact.html">Get in Touch</a>
-      <a class="btn ghost" href="products.html">Browse Machines</a>
-    </div>
+<section class="studio-page service-end" aria-labelledby="about-service-title">
+  <div>
+    <h2 id="about-service-title">Technical support</h2>
+    <p>Talk to the service team about your machine, a replacement part or a printhead.</p>
+  </div>
+  <div class="service-actions">
+    <a class="studio-action" href="tel:+911145028796">Call service <span aria-hidden="true">↗</span></a>
+    <a class="service-link" href="contact.html?interest=Service#quote">Service enquiry</a>
   </div>
 </section>
 </main>
+<script defer src="js/about-story.js"></script>
 
-<footer>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <div class="foot-logo"><a href="index.html" style="text-decoration:none;">INFINITY</a></div>
-        <p style="margin-top:14px;max-width:36ch">Infinity Digital Solutions Pvt. Ltd. supplies printing and cutting equipment, inks and parts from New Delhi.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="products.html">Machines</a></li>
-          <li><a href="applications.html">Applications</a></li>
-          <li><a href="brands.html">Brands</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+919811214579">+91 98112 14579</a></li>
-          <li><a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a></li>
-          <li>5/7, Kirti Nagar Industrial Area,<br>New Delhi — 110015</li>
-        </ul>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© <span id="year">2026</span> Infinity Digital Solutions Pvt. Ltd.</span>
-      <span>5/7, Kirti Nagar Industrial Area, New Delhi — 110015</span>
+<footer class="site-footer">
+  <a class="footer-word" href="#content" aria-label="Infinity, back to top">INFINITY</a>
+  <div class="site-footer-rail">
+    <nav aria-label="Footer">
+      <a href="products.html">Machines</a><a href="applications.html">Applications</a>
+      <a href="brands.html">Brands</a><a href="about.html">About us</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="site-footer-contact">
+      <a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a>
+      <a href="tel:+919811214579">+91 98112 14579</a>
+      <a href="contact.html#location">Directions <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </footer>
 
 <script src="js/data.js?v=demo3"></script>
-<script src="js/app.js?v=shop4"></script>
+<script src="js/app.js?v=review6"></script>
 
 </body>
 </html>

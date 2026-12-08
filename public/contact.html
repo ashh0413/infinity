@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=light2">
-<link rel="stylesheet" href="css/curtain-nav.css?v=menu4">
-<script src="js/curtain-nav.js?v=menu4" defer></script>
-<link rel="stylesheet" href="css/demo.css?v=quote4">
+<link rel="stylesheet" href="css/curtain-nav.css?v=review6">
+<script src="js/curtain-nav.js?v=review6" defer></script>
+<link rel="stylesheet" href="css/demo.css?v=titles">
 <script>
   // Cover a returning touch page before its first paint.
   if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
@@ -36,12 +36,13 @@
   }
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/infinity-mark.svg">
+<link rel="stylesheet" href="css/studio.css?v=titles">
 </head>
 <body>
 <a href="#content" class="demo-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
-    <a class="curtain-brand" href="index.html"><strong>Infinity</strong><span>Digital Solutions</span></a>
+    <a class="curtain-brand" href="index.html" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
     <details class="curtain-menu">
       <summary><span class="curtain-menu-label">Menu</span><span class="curtain-close-label">Close</span><span class="curtain-icon" aria-hidden="true"></span></summary>
       <div class="curtain-layer">
@@ -51,7 +52,7 @@
             <nav aria-label="Primary"><a href="index.html">Home</a>
               <a href="products.html">Machines</a><a href="applications.html">Applications</a>
               <a href="brands.html">Brands</a>
-              <a href="about.html">About</a>
+              <a href="about.html">About Us</a>
               <a href="contact.html" aria-current="page">Contact</a>
             </nav>
             <div class="curtain-preview" aria-hidden="true"></div>
@@ -63,34 +64,31 @@
   </div>
 </header>
 
-<main id="content" tabindex="-1">
-<section class="hero-flat">
-  <div class="wrap">
-    <h1>Tell us <em>what you're printing.</em></h1>
-    <p class="sub">Request a machine quote, discuss a sample or get help with equipment you already use.</p>
+<main class="studio" id="content" tabindex="-1">
+<section class="studio-page contact-lead" aria-labelledby="contact-title">
+  <h1 class="studio-title" id="contact-title">Contact</h1>
+  <div class="contact-map" id="location">
+    <iframe title="Map of Infinity Digital Solutions in Kirti Nagar, New Delhi" src="https://maps.google.com/maps?q=Infinity%20Digital%20Solutions%2C%205%2F7%20Kirti%20Nagar%20Industrial%20Area%2C%20New%20Delhi%20110015&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p><span>Kirti Nagar, New Delhi</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Infinity+Digital+Solutions+5%2F7+Kirti+Nagar+Industrial+Area+New+Delhi+110015">Get directions <span aria-hidden="true">↗</span></a></p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap contact-grid">
-    <div>
-      <h2 class="contact-heading">Contact Infinity</h2>
-      <dl class="dl">
-        <div><dt>Phone</dt><dd><a href="tel:+919811214579">+91 98112 14579</a> <span style="color:var(--dim);font-family:var(--mono);font-size:11px">(main)</span></dd></div>
-        <div><dt>Service</dt><dd><a href="tel:+911145028796">+91 11 45028796</a></dd></div>
+    <div class="contact-directory">
+      <h2 class="contact-heading">Sales and office</h2>
+      <dl>
+        <div><dt>Sales</dt><dd><a href="tel:+919811214579">+91 98112 14579</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a></dd></div>
-        <div><dt>Office</dt><dd>5/7, Kirti Nagar Industrial Area, New Delhi — 110015</dd></div>
+        <div><dt>Visit us</dt><dd><address>5/7, Kirti Nagar Industrial Area<br>New Delhi 110015</address></dd></div>
       </dl>
-      <a class="demo-text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Infinity+Digital+Solutions+5%2F7+Kirti+Nagar+Industrial+Area+New+Delhi+110015">Get directions</a>
+      <a class="service-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Infinity+Digital+Solutions+5%2F7+Kirti+Nagar+Industrial+Area+New+Delhi+110015">Get directions <span aria-hidden="true">↗</span></a>
     </div>
 
     <div class="form contact-form-card" id="quote">
       <h2 class="contact-heading">Request a quote</h2>
       <form id="quote-form" hidden>
-        <div class="quote-identity">
-          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
-          <div class="field"><label for="phone">Phone <small>Optional</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
-        </div>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
         <div class="field"><label for="interest">Interested in</label>
           <select id="interest" name="interest">
             <option value="Equipment quote">Equipment quote</option>
@@ -104,8 +102,12 @@
             <option value="Not sure">Help choosing equipment</option>
           </select>
         </div>
-        <div class="field"><label for="msg">What do you need? <small>Optional</small></label><textarea id="msg" name="msg" rows="4" maxlength="1200" placeholder="Material, finished size and run volume"></textarea></div>
-        <button class="btn" type="submit">Review enquiry draft</button>
+        <div class="field"><label for="msg">Project details <small>Optional</small></label><textarea id="msg" name="msg" rows="3" maxlength="1200" placeholder="Model, material or finished size"></textarea></div>
+        <details class="contact-optional">
+          <summary>Add a phone number</summary>
+          <div class="field"><label for="phone">Phone <small>Optional</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        </details>
+        <button class="btn" type="submit">Review enquiry</button>
       </form>
       <noscript><p><a href="mailto:marketing@infinitydigitalsolutions.com">Email Infinity</a> to request a quote.</p></noscript>
       <section id="quote-draft" class="quote-draft" aria-labelledby="quote-draft-title" hidden>
@@ -117,60 +119,39 @@
           <button class="btn ghost" id="quote-save" type="button">Save enquiry</button>
         </div>
       </section>
-      <p id="quote-feedback" class="contact-feedback" role="status">You can review your enquiry before opening your email app.</p>
+      <p id="quote-feedback" class="contact-feedback" role="status"></p>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap">
-    <div>
-      <h2>Prefer to talk it through first?</h2>
-      <p>Call to discuss the machine, your materials or service needs.</p>
-    </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a class="btn" href="tel:+919811214579">+91 98112 14579</a>
-      <a class="btn ghost" href="products.html">Back to Machines</a>
-    </div>
+<section class="studio-page service-end" aria-labelledby="contact-service-title">
+  <div>
+    <h2 id="contact-service-title">Machine service</h2>
+    <p>Have your model name ready when you call about service or spares.</p>
+  </div>
+  <div class="service-actions">
+    <a class="studio-action" href="tel:+911145028796">+91 11 45028796 <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <div class="foot-logo"><a href="index.html" style="text-decoration:none;">INFINITY</a></div>
-        <p style="margin-top:14px;max-width:36ch">Infinity Digital Solutions Pvt. Ltd. supplies printing and cutting equipment, inks and parts from New Delhi.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="products.html">Machines</a></li>
-          <li><a href="applications.html">Applications</a></li>
-          <li><a href="brands.html">Brands</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+919811214579">+91 98112 14579</a></li>
-          <li><a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a></li>
-          <li>5/7, Kirti Nagar Industrial Area,<br>New Delhi — 110015</li>
-        </ul>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© <span id="year">2026</span> Infinity Digital Solutions Pvt. Ltd.</span>
-      <span>5/7, Kirti Nagar Industrial Area, New Delhi — 110015</span>
+<footer class="site-footer">
+  <a class="footer-word" href="#content" aria-label="Infinity, back to top">INFINITY</a>
+  <div class="site-footer-rail">
+    <nav aria-label="Footer">
+      <a href="products.html">Machines</a><a href="applications.html">Applications</a>
+      <a href="brands.html">Brands</a><a href="about.html">About us</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="site-footer-contact">
+      <a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a>
+      <a href="tel:+919811214579">+91 98112 14579</a>
+      <a href="contact.html#location">Directions <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </footer>
 
 <script src="js/data.js?v=demo3"></script>
-<script src="js/app.js?v=shop4"></script>
+<script src="js/app.js?v=review6"></script>
 
 </body>
 </html>

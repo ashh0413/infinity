@@ -326,3 +326,47 @@ body > header.curtain-header {
 a .roll-window { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; max-width: 100%; }
 a .roll-window > span { display: block; }
 a .roll-window > [aria-hidden] { position: absolute; inset: 100% 0 auto; pointer-events: none; }
+@media (max-width: 699px) {
+  .curtain-bar { grid-template-columns: 1fr auto; }
+  .curtain-region, .curtain-bar > .curtain-menu { justify-self: end; }
+}
+:root body > footer.site-footer {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(360px, 64svh, 780px);
+  margin: clamp(8px, 1vw, 18px);
+  padding: clamp(18px, 3vw, 52px);
+  border: 0;
+  color: #fff8ec;
+  background: linear-gradient(0deg, #211613f2, #21161369 75%), url('../assets/img/curated/facility_hall.jpg') center/cover #211613 !important;
+}
+:root body > footer.site-footer a { color: inherit !important; }
+.site-footer .footer-word {
+  align-self: center;
+  justify-self: center;
+  padding-block: .18em;
+  font: 400 clamp(52px, 14vw, 210px)/1 Inter, Arial, sans-serif;
+  letter-spacing: -.07em;
+}
+.site-footer-rail { display: grid; gap: 8px; min-width: 0; padding-top: 12px; border-top: 1px solid #fff8ec80; }
+.site-footer-rail > nav, .site-footer-contact {
+  position: static;
+  inset: auto;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px clamp(16px, 2vw, 32px);
+  width: auto;
+  padding: 0;
+  border: 0;
+  transform: none;
+  background: none;
+  box-shadow: none;
+}
+.site-footer-rail a { display: inline-block; min-height: 44px; padding-block: 11px; overflow-wrap: anywhere; }
+.site-footer-rail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer :is(a, span):focus-visible { outline: 2px solid #fff8ec; outline-offset: 3px; }
+@media (min-width: 1080px) {
+  .site-footer-rail { grid-template-columns: 1fr auto; }
+  .site-footer-contact { justify-content: end; }
+}

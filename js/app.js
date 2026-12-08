@@ -16,7 +16,11 @@
     { id: "flexible", name: "Banners and vinyl graphics", category: "eco-solvent", media: ["Vinyl", "Banner media", "Print film"], guidance: "Start with roll printing. Check printable width, outdoor exposure and whether you need contour cutting.", models: ["mimaki-cjv150-160", "konica-512i-8h-industrial", "infiniti-mini-3200"] },
     { id: "textile", name: "Garments and printed textiles", category: "textile", media: ["Polyester", "Cotton", "Blended fabric"], guidance: "Match the process to the fibre. Ask about transfer printing for polyester and direct garment or fabric workflows for your material.", models: ["iris-2000"] },
     { id: "objects", name: "Promotional items and objects", category: "uv", media: ["Plastic", "Wood", "Metal"], guidance: "Look at small-format UV flatbeds. Check the object height, fixture requirements and print area before choosing a model.", models: ["mimaki-ujf-3042-6042"] },
-    { id: "cutting", name: "Cutting and engraving", category: "cnc", media: ["Wood", "Acrylic", "Metal", "Textile"], guidance: "Choose a cutting process around the material, thickness and edge finish. Ask Infinity to verify the machine on a sample.", models: ["ids-1325-cnc-router", "metal-and-non-metal-laser-cutter"] }
+    { id: "cutting", name: "Cutting and engraving", category: "cnc", media: ["Wood", "Acrylic", "Metal", "Textile"], guidance: "Choose a cutting process around the material, thickness and edge finish. Ask Infinity to verify the machine on a sample.", models: ["ids-1325-cnc-router", "metal-and-non-metal-laser-cutter"] },
+    { id: "surfaces", name: "Glass, tiles and doors", category: "uv", media: ["Glass", "Ceramic tile", "Wooden door"], guidance: "Compare UV flatbeds for rigid surfaces. Bring a piece of the finished material to check ink adhesion, and confirm its dimensions and thickness.", models: ["docan-h1000m", "docan-h1000m-ccd-neon", "docan-h3000rm"] },
+    { id: "uv-dtf", name: "UV DTF transfers", category: "uv", media: ["Glass", "Acrylic", "Plastic", "Metal"], guidance: "Start with a UV DTF printer for graphic transfers. Ask Infinity to test adhesion on your finished item.", models: ["ids-300-pro-uv-dtf"] },
+    { id: "wide-uv", name: "Wide-format UV rolls", category: "uv", media: ["Backlit film", "Flexible signage"], guidance: "Compare UV roll-to-roll widths for flexible signage. Tell Infinity the media width and how the finished graphic will be used.", models: ["docan-r3300", "docan-r5200"] },
+    { id: "channel-letters", name: "Channel lettering", category: "cnc", media: ["Aluminium", "Stainless steel", "Galvanized steel"], guidance: "Match a channel letter bender to the metal, profile height and thickness. Bring a letter sample or drawing when requesting a quote.", models: ["channel-letter-bending-machine"] }
   ];
 
   function modelKey(product) {
@@ -44,6 +48,13 @@
   if (grid && products.length) {
     const search = document.getElementById("catalog-search");
     const sort = document.getElementById("catalog-sort");
+    const clearCategory = document.getElementById("catalog-all");
+    const resultsTitle = document.getElementById("machine-results-title");
+    const guides = document.getElementById("shop-guides");
+    const compactGuides = matchMedia("(max-width: 1023px)");
+    const updateGuides = () => { if (guides) guides.open = !compactGuides.matches; };
+    updateGuides();
+    compactGuides.addEventListener("change", updateGuides);
     const brandFilter = document.getElementById("catalog-brand");
     const status = document.getElementById("catalog-status");
     const categoryButtons = document.getElementById("cats");
@@ -104,16 +115,13 @@
           '<button class="btn ghost" id="reset-catalog-btn" type="button">Reset filters</button></div>';
       }
 
-      const title = document.getElementById("shop-title");
-      if (title) {
-        title.textContent = activeCategory === "all" ? "All" : activeCategory;
-        document.getElementById("shop-count").textContent = filtered.length;
-      }
+      const count = document.getElementById("shop-count");
+      if (count) count.textContent = filtered.length;
+      if (resultsTitle) resultsTitle.textContent = activeCategory === "all" ? "All machines" : activeCategory;
+      if (clearCategory) clearCategory.hidden = activeCategory === "all";
       if (status) status.textContent = "Showing " + filtered.length + " of " + products.length + " machines";
-      categoryButtons?.querySelectorAll(".cat-chip").forEach((button) => {
-        const selected = button.dataset.cat === activeCategory;
-        button.classList.toggle("on", selected);
-        button.setAttribute("aria-pressed", String(selected));
+      categoryButtons?.querySelectorAll(".category-tile").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.cat === activeCategory));
       });
     }
 
@@ -129,18 +137,49 @@
       renderCatalog();
     }
 
+    function showCategory(category) {
+      setCategory(category);
+      resultsTitle?.focus({ preventScroll: true });
+      resultsTitle?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+
     if (categoryButtons) {
-      const counts = new Map();
-      products.forEach((product) => counts.set(product.cat, (counts.get(product.cat) || 0) + 1));
-      categoryButtons.innerHTML = '<button type="button" class="cat-chip" data-cat="all">All (' + products.length + ')</button>' +
-        Array.from(counts, ([category, count]) =>
-          '<button type="button" class="cat-chip" data-cat="' + category + '">' + category + ' (' + count + ')</button>'
-        ).join("");
+      const categoryPhotos = {
+        uv: "uv/docan-h1600m-brochure-640.webp",
+        "eco-solvent": "flex/mimaki-cjv150-160-gallery.webp",
+        textile: "text/iris-2000-gallery.webp",
+        cnc: "cnc/ids-1325-gallery.webp"
+      };
+
+      for (const [key, label] of Object.entries(categories)) {
+        const family = products.filter((product) => product.cat === label);
+        if (!family.length) continue;
+        const thumbnail = categoryPhotos[key] ? "assets/img/products/" + categoryPhotos[key] : family.find((product) => product.img)?.img;
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "category-tile";
+        tile.dataset.cat = label;
+        tile.setAttribute("aria-controls", "grid");
+        tile.innerHTML = '<span class="category-tile-label"><strong></strong><span></span></span>';
+        tile.querySelector("strong").textContent = label;
+        tile.querySelector(".category-tile-label span").textContent = family.length + (family.length === 1 ? " machine" : " machines");
+        if (thumbnail) {
+          const photo = new Image();
+          photo.src = thumbnail;
+          photo.alt = "";
+          photo.decoding = "async";
+          photo.loading = "lazy";
+          tile.prepend(photo);
+        }
+        categoryButtons.append(tile);
+      }
+
       categoryButtons.addEventListener("click", (event) => {
-        const button = event.target.closest(".cat-chip");
-        if (button) setCategory(button.dataset.cat);
+        const tile = event.target.closest(".category-tile");
+        if (tile) showCategory(tile.dataset.cat);
       });
     }
+    clearCategory?.addEventListener("click", () => showCategory("all"));
     if (search) {
       search.value = query;
       search.addEventListener("input", () => {
@@ -370,6 +409,7 @@
     const browse = document.getElementById("finder-browse");
     const quote = document.getElementById("finder-quote");
     const compareLink = document.getElementById("finder-compare");
+    const shortcutLinks = Array.from(document.querySelectorAll(".equipment-shortcuts a"));
     applications.forEach((application) => job.add(new Option(application.name, application.id)));
     job.value = params.get("job") || "";
     if (job.selectedIndex < 0) job.value = "";
@@ -385,6 +425,11 @@
     function updateFinder() {
       const application = applications.find((entry) => entry.id === job.value);
       models.replaceChildren();
+      for (const link of shortcutLinks) {
+        const selected = new URL(link.href).searchParams.get("job") === application?.id;
+        if (selected) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
       actions.hidden = !application;
       compareLink.hidden = application?.id !== "rigid";
       title.textContent = application?.name || "Start with a job.";
@@ -412,10 +457,23 @@
 
     setMaterialOptions(params.get("material"));
     updateFinder();
-    job.addEventListener("change", () => {
+    function updateJob() {
       setMaterialOptions();
       updateFinder();
-    });
+    }
+
+    job.addEventListener("change", updateJob);
+    for (const link of shortcutLinks) {
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const selection = new URL(link.href).searchParams.get("job");
+        if (job.value === selection) return;
+        job.value = selection;
+        updateJob();
+      });
+    }
     media.addEventListener("change", updateFinder);
     finder.querySelector("form").addEventListener("submit", (event) => event.preventDefault());
     finder.hidden = false;
@@ -427,9 +485,9 @@
       const count = products.filter((product) => product.brand === brand.name).length;
       const route = count ? "products.html?brand=" + encodeURIComponent(brand.name)
         : "contact.html?interest=" + encodeURIComponent(brand.name);
-      const label = count ? "Browse " + brand.name + " catalogue entries" : "Enquire about " + brand.name;
+      const label = count ? "View machines" : "Ask about parts";
       return '<article class="brand"><h3>' + brand.name + '</h3><div><p class="line">' + brand.line + '</p><p>' +
-        brand.note + '</p></div><a href="' + route + '">' + label + ' <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a></article>';
+        brand.note + '</p></div><a href="' + route + '" aria-label="' + label + ' for ' + brand.name + '">' + label + ' <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a></article>';
     }).join("");
   }
 
