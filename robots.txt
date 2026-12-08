@@ -1,0 +1,11 @@
+# Infinity Digital Solutions — development preview
+# Noindex is in effect on every page until production activation is approved.
+# See docs/INFINITY_PRODUCTION_ACTIVATION.md for the activation checklist.
+
+User-agent: *
+Disallow: /
+
+# When going live after explicit owner approval:
+# 1. Remove <meta name="robots" content="noindex, nofollow"> from every page
+# 2. Replace "Disallow: /" with per-path rules and uncomment the sitemap line:
+# Sitemap: https://infinitydigitalsolutions.com/sitemap.xml

@@ -1,0 +1,47 @@
+.opening-feature{grid-template-columns:minmax(0,800px);grid-template-areas:"title" "card" "caption";justify-content:center;text-align:center}.opening-feature h2,.opening-feature>p{max-width:none}.feature-photo{aspect-ratio:2.5;padding:3%}.feature-details{text-align:left}
+.company{padding-block:clamp(64px,8vw,124px)}.company h2{font-size:clamp(40px,5.7vw,90px)}.company-grid{align-items:center}.company-photos{padding:0 16% 12% 0}.company-secondary{left:auto;right:0;width:43%}.company-copy{align-self:center;margin-bottom:0}.company-primary figcaption{margin-left:0}
+.machine-gallery{padding-block:clamp(40px,6vw,90px);background:#eee9df;color:#27231e}.gallery-heading{margin:0 4vw 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.gallery-heading h2{font-size:clamp(34px,5vw,78px);letter-spacing:-.055em}.gallery-heading button{border:1px solid currentColor;background:transparent;border-radius:50%;width:44px;height:44px;cursor:pointer}.machine-track{overflow-x:auto;display:flex;gap:14px;padding:0 4vw 15px;scroll-padding:4vw;overscroll-behavior-x:contain}.machine-track a{color:inherit;text-decoration:none;flex:0 0 clamp(260px,31vw,540px);background:#e1dbce;padding:18px;user-select:none}.machine-track img{width:100%;height:clamp(210px,24vw,380px);object-fit:contain;mix-blend-mode:multiply;pointer-events:none}.machine-track small,.machine-track strong{display:block}.machine-track strong{font-size:clamp(24px,2.7vw,40px);letter-spacing:-.05em}
+.drag-cursor{display:none;position:fixed;z-index:20;pointer-events:none;left:0;top:0;border-radius:50%;width:66px;height:66px;align-items:center;justify-content:center;background:#fff7e9;color:#362820;border:1px solid;text-transform:uppercase;font-size:13px}
+.opening-feature .feature-machine { width:min(100%,clamp(265px,39vw,440px)); justify-self:center; }
+.feature-machine .feature-photo { aspect-ratio:1; min-height:0; }
+.company.editorial-wrap { width:min(86%,1450px); }
+.company .company-grid { grid-template-columns:minmax(0,33fr) minmax(0,60fr);gap:7%;align-items:center; }
+.company .company-photos { padding:0 17% 20% 0; }
+.company .company-photo { aspect-ratio:.89; }
+.company .company-secondary { width:56%;padding:0;border:0;right:0;left:auto; }
+.company .company-secondary img {aspect-ratio:.9;object-fit:contain;background:#e6e0d5;mix-blend-mode:multiply;}
+.company .company-copy h2 {font-size:clamp(24px,2.85vw,52px);line-height:1.12;font-weight:400;text-transform:uppercase;letter-spacing:-.045em;margin:0;transform:none;}
+.company-copy p {max-width:37ch;}
+.company-copy .editorial-link,.material-panel .editorial-link {border:1px solid;border-radius:99px;padding:.65em 1.15em;text-decoration:none;text-transform:uppercase;font-size:.85rem;}
+.machine-track {scrollbar-width:none;padding-bottom:0;}
+.machine-track::-webkit-scrollbar {display:none;}
+.material-story,.home-footer.photo-ending {margin:clamp(8px,1vw,20px);position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:78svh;}
+.material-story::before,.photo-ending::before {content:"";position:absolute;inset:-9% 0;z-index:-1;background:center/cover no-repeat url('../assets/img/home/uv-printing-hero-1672.webp');transform:translateY(var(--photo-y,0px));}
+.material-panel {width:min(86%,480px);padding:clamp(32px,5vw,78px) 28px;background:#f4f0e8;color:#46382d;text-align:center;transform:translateY(var(--panel-y,0px));}
+.material-panel h2 {font-size:clamp(40px,5.6vw,96px);text-transform:uppercase;}
+.material-panel p {margin:18px auto;max-width:30ch;}
+.home-footer.photo-ending {min-height:72svh;color:#fff8ed;background:#282421;padding:clamp(18px,3vw,48px);}
+.photo-ending::before {background-image:linear-gradient(180deg,#160c05b8,#160c0555 55%,#160c05bd),url('../assets/img/curated/studio_hero.jpg');}
+.photo-ending nav,.photo-ending .footer-contact {position:absolute;left:4%;right:4%;display:flex;gap:1em;flex-wrap:wrap;}
+.photo-ending nav {top:6%;text-transform:uppercase;}
+.footer-contact {bottom:6%;justify-content:space-between;}
+.photo-ending .footer-word {font-size:clamp(54px,13vw,220px);line-height:1;font-weight:400;letter-spacing:-.07em;}
+@media(max-width:580px){.company .company-grid{grid-template-columns:1fr;gap:30px}.company .company-photos{width:min(78%,280px)}.company .company-copy h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.opening.intro-motion .masthead-part{animation:soft-title 2.4s cubic-bezier(.2,.65,.25,1) both}.opening.intro-motion .masthead-part:nth-child(2){animation-delay:.22s}.opening.intro-motion .masthead-part:nth-child(3){animation-delay:.44s}@keyframes soft-title{from{opacity:.24;filter:blur(5px);transform:translateY(.17em)}to{opacity:1;filter:blur(0);transform:none}}}
+@media(hover:hover) and (pointer:fine){.machine-gallery.tracking .drag-cursor{display:flex}.tracking .machine-track,.tracking .machine-track a{cursor:none}}
+
+.material-story::before {background-image:url('../assets/img/curated/inks_print.jpg')}
+.photo-ending::before {background-image:linear-gradient(180deg,#20140f99, #27160c59 48%, #20140fba),url('../assets/img/curated/textile_fashion.jpg')}
+.arrival:not([hidden]) {position:fixed;inset:0;z-index:10000;background:#f4f0e8;color:#493b30;display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
+.arrival-count {position:absolute;bottom:8%;font-size:clamp(64px,13vw,210px);line-height:1;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.arrival-signature {display:grid;justify-items:center;gap:4svh;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s}
+.arrival-signature img {height:50svh;width:min(55vw,40svh);object-fit:cover}
+.arrival-signature span {font-size:clamp(62px,11vw,170px);line-height:.9;text-transform:uppercase;letter-spacing:-.07em}
+.arrival.reveal .arrival-signature {opacity:1;transform:none}
+.arrival.reveal .arrival-count {visibility:hidden}
+.arrival.leaving {opacity:0}
+@media(max-width:640px){.company .company-photos{display:none}.company .company-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.arrival:not([hidden]),.arrival-signature{transition:none;transform:none}}
+
+.opening-feature h2 {font-size:clamp(18px,2vw,30px);font-weight:300;letter-spacing:-.02em}
+.opening-feature > p {font-size:clamp(30px,4.8vw,72px);font-weight:700;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}

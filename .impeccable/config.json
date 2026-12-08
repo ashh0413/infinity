@@ -1,0 +1,157 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "about.html",
+          "brands.html",
+          "contact.html",
+          "products.html"
+        ],
+        "createdAt": "2026-12-05T14:21:59.394Z",
+        "reason": "Static analysis mixes overridden light and dark CTA declarations. Both previously real cases were fixed; Chromium reports zero contrast findings at 390 and 1440 px. Keep rendered contrast scans enabled with --no-config."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "applications.html",
+          "compare.html",
+          "machine.html"
+        ],
+        "createdAt": "2026-12-05T20:44:53.169Z",
+        "reason": "Static scan combines legacy and current CSS across states. Chromium computed styles had no low-contrast findings on these routes at 390 and 1440 px with ignores disabled."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "about.html",
+          "brands.html",
+          "contact.html",
+          "css/curtain-nav.css",
+          "index.html",
+          "products.html"
+        ],
+        "createdAt": "2026-12-05T20:48:41.656Z",
+        "reason": "The approved Infinity creative direction explicitly specifies Inter for the masthead, reading text and navigation."
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T20:48:41.767Z",
+        "reason": "The desktop technology preview intentionally keeps inactive frames at zero opacity. Each of the four local images was decoded and observed at full opacity after its row was hovered in Chromium."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "about.html",
+          "brands.html",
+          "contact.html",
+          "index.html",
+          "products.html"
+        ],
+        "createdAt": "2026-12-05T20:48:58.954Z",
+        "reason": "The approved Infinity creative direction specifies the warm #F7F4ED paper ground and graphite #202627 text."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "about.html",
+          "brands.html",
+          "contact.html",
+          "index.html",
+          "products.html"
+        ],
+        "createdAt": "2026-12-05T20:48:59.010Z",
+        "reason": "Chromium at 390 and 1440 px verified the logical section padding, nested gutters and form inset. The mobile hero caption now has a 10 px inset."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-12-05T20:48:59.064Z",
+        "reason": "Rendered Contact section headings measure 19 px on mobile and 26 px on desktop with 15 px body type. The static warning samples legacy CSS and the smaller footer headings."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "brands.html",
+          "products.html"
+        ],
+        "createdAt": "2026-12-05T20:49:29.155Z",
+        "reason": "The static finding counts the visually hidden result heading and footer labels. Chromium shows 20/14 px machine title/body and 26/13 px brand title/body at 390 and 1440 px."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "applications.html",
+          "compare.html",
+          "machine.html"
+        ],
+        "createdAt": "2026-12-05T22:29:54.438Z",
+        "reason": "These demo pages extend the approved Infinity design, which specifies Inter."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "applications.html",
+          "compare.html",
+          "machine.html"
+        ],
+        "createdAt": "2026-12-05T22:29:54.588Z",
+        "reason": "These demo pages extend the approved Infinity paper surface, #F7F4ED."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "applications.html",
+          "machine.html"
+        ],
+        "createdAt": "2026-12-05T22:29:54.698Z",
+        "reason": "Chromium verified 18–52 px inside the finder result and 24–50 px above machine sheet content at 390 and 1440 px. The static scan misses logical padding and the nested gutter."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "applications.html",
+          "compare.html"
+        ],
+        "createdAt": "2026-12-05T22:29:54.795Z",
+        "reason": "Rendered main headings are 40.8 px over 16 px lead text at 390 and 93.6 px over 20 px at 1440. The static scan falls back to legacy CSS and footer role sizes."
+      },
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "files": [
+          "css/curtain-nav.css",
+          "public/css/curtain-nav.css"
+        ],
+        "createdAt": "2026-12-08T06:36:40.271Z",
+        "reason": "Designer choice: Helvetica Neue matches the restrained sans-serif typography requested in the supplied editorial references."
+      },
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-08T08:40:46.351Z",
+        "reason": "Design review: the existing light editorial typography matches the requested reference across the navigation and homepage."
+      }
+    ]
+  }
+}

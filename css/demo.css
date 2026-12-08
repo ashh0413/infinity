@@ -1,0 +1,213 @@
+[hidden] { display: none !important; }
+.demo-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.demo-skip {
+  position: fixed;
+  z-index: 200;
+  inset: 8px auto auto 12px;
+  padding: 10px 16px;
+  color: var(--surface);
+  background: var(--ink);
+  transform: translateY(-150%);
+}
+.demo-skip:focus { transform: none; }
+:root a.demo-skip:is(:hover, :focus) { color: var(--surface); }
+.demo-main { padding-bottom: clamp(54px, 7vw, 108px); }
+.demo-breadcrumb {
+  position: static;
+  inset: auto;
+  transform: none;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  gap: 8px 18px;
+  margin-block: 24px clamp(30px, 6vw, 76px);
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+:root nav.demo-breadcrumb > a, .demo-text-link {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+:root nav.demo-breadcrumb > a {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--red) !important;
+  font: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.demo-text-link:hover { color: var(--ink); }
+.demo-breadcrumb span::before { content: "/"; padding-right: 18px; }
+.demo-main h1 {
+  color: var(--ink);
+  font: 500 clamp(2.55rem, 6.5vw, 6rem)/.98 var(--display);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.demo-main h2 {
+  color: var(--ink);
+  font: 500 clamp(1.5rem, 3vw, 2.75rem)/1.1 var(--display);
+  letter-spacing: -.035em;
+}
+.demo-lead {
+  max-width: 48ch;
+  margin-block: 18px 24px;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+}
+.demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.demo-actions > .demo-text-link { padding-block: 9px; }
+.machine-intro, .demo-sheet, .finder-workspace { display: grid; gap: clamp(20px, 5vw, 66px); }
+.has-machine-photo .machine-intro { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); align-items: center; }
+.machine-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.5;
+  background: var(--machine-stage);
+  margin: 0;
+  padding: clamp(14px, 4vw, 52px);
+}
+.machine-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
+.demo-sheet {
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  border-top: 1px solid var(--line);
+  margin-top: clamp(34px, 6vw, 72px);
+  padding-top: clamp(24px, 4vw, 50px);
+}
+.demo-sheet p, .finder-result p { margin: 12px 0 16px; max-width: 55ch; color: var(--ink-soft); }
+.demo-data { margin: 0; border-bottom: 1px solid var(--line); }
+.demo-data > div { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); gap: 8px 18px; padding-block: 13px; border-top: 1px solid var(--line); }
+.demo-data dt { color: var(--ink-soft); }
+.demo-data dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.demo-related:empty { display: none; }
+.demo-model-row { display: block; min-height: 44px; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.demo-model-row:hover { color: var(--red); text-decoration: underline; text-underline-offset: .22em; }
+.demo-missing p { margin: 18px 0; }
+.finder-intro { margin-bottom: clamp(28px, 5vw, 62px); }
+.finder-intro .demo-lead { margin-bottom: 0; }
+.finder-workspace {
+  grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr);
+  border-top: 1px solid var(--line);
+}
+.finder-inputs { padding-block: 24px; }
+.demo-field { display: grid; gap: 8px; margin-bottom: 18px; }
+.demo-field label, .quote-identity label { font-weight: 600; }
+.demo-field small, .field small { color: var(--ink-soft); font-size: 12px; font-weight: 400; }
+.demo-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font: inherit;
+}
+.demo-field select:disabled { opacity: .72; }
+.finder-result { padding: clamp(18px, 4vw, 52px); background: var(--surface-2); }
+.finder-result h2 { text-wrap: balance; }
+.finder-result .demo-actions { margin-top: 20px; }
+.demo-compare { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.demo-compare article { min-width: 0; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.demo-compare article h2 { margin: 16px 0 18px; font-size: clamp(1.35rem,2vw,2rem); }
+.demo-compare article h2 a { color: var(--ink); }
+.demo-compare article h2 a:hover { color: var(--red); text-decoration: underline; }
+.demo-compare article .machine-stage { aspect-ratio: 1.9; padding: 18px; }
+.demo-compare article .demo-data { margin: 14px 0 18px; border: 0; }
+.catalog-quote-label { color: var(--ink-soft); font-size: 13px; }
+.catalog .card h3 a { color: inherit; }
+.catalog .card h3 a:hover { color: var(--red); text-decoration: underline; text-underline-offset: .16em; }
+:root .catalog .card { cursor: default; }
+.quote-identity { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.quote-draft { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.quote-draft pre { margin: 12px 0; padding: 12px; color: var(--ink); background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+#quote { scroll-margin-top: 84px; }
+@media (max-width: 700px) {
+  .has-machine-photo .machine-intro, .demo-sheet, .finder-workspace, .demo-compare { grid-template-columns: minmax(0,1fr); }
+  .machine-stage { aspect-ratio: 1.65; }
+  .finder-workspace { gap: 0; }
+  .finder-inputs { padding-block: 20px 2px; }
+  .finder-result .demo-actions { gap: 5px 14px; }
+  .demo-breadcrumb { margin-block: 9px 22px; }
+  body > footer { padding-block: 17px; }
+  body > footer .top { row-gap: 18px; padding-block: 30px; }
+  body > footer .top > div:nth-child(2) ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  body > footer .bottom > span + span { display: none; }
+}
+@media (max-width: 390px) {
+  .quote-identity { grid-template-columns: minmax(0,1fr); gap: 0; }
+}
+
+/* Machine catalogue and model sheets share a paper ground and generous image stages. */
+.machine-shop, body:has(#machine-detail) {background:#f4f0e8;color:#332d26}
+.machine-shop main .wrap, .demo-main:has(#machine-detail) > .wrap {width:96%;max-width:1680px;margin-inline:auto}
+
+.machine-shop {--shop-ink:#493d31;--shop-gutter:clamp(12px,1.12vw,32px)}
+.machine-shop #content {background:#f4f0e9;color:var(--shop-ink)}
+.shop-heading,.shop-toolbar,.shop-results {margin-inline:var(--shop-gutter)}
+.shop-heading {padding-top:clamp(16px,1.5vw,42px)}
+.shop-heading h1 {display:flex;align-items:flex-start;gap:.14em;margin:0;color:inherit;font:300 clamp(60px,9.15vw,240px)/1 "Segoe UI",sans-serif;letter-spacing:-.065em;text-transform:uppercase}
+#shop-title {overflow-wrap:anywhere}
+#shop-count {font:300 .38em/1 "Segoe UI",sans-serif;letter-spacing:-.045em;border:1px solid currentColor;border-radius:99px;padding:.37em .55em;flex:none}
+.shop-toolbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-block:clamp(26px,3vw,80px) clamp(48px,6vw,160px)}
+.shop-toolbar #cats,.shop-tools {display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.shop-tools {gap:8px;margin-left:auto}
+:root .shop-toolbar .cat-chip,.shop-tools select,.shop-search input {border:1px solid var(--shop-ink)!important;border-radius:99px;background:transparent!important;color:var(--shop-ink)!important;font:400 clamp(12px,.96vw,22px)/1.2 "Segoe UI",sans-serif;box-shadow:none;padding:.58em 1em;min-height:0}
+:root .shop-toolbar .cat-chip {text-transform:uppercase;letter-spacing:0}
+:root .shop-toolbar .cat-chip.on {background:var(--shop-ink)!important;color:#fff9ef!important;border-color:var(--shop-ink)!important}
+.shop-tools select,.shop-search input {height:clamp(40px,3.1vw,75px);font-size:clamp(14px,1.05vw,22px)}
+.shop-search {position:relative;display:block}
+.shop-search input {width:clamp(140px,16vw,380px);padding-right:3em}
+.shop-search svg {position:absolute;right:8px;top:50%;transform:translateY(-50%);width:1.6em;padding:4px;fill:none;stroke:#fff;stroke-width:2;background:var(--shop-ink);border-radius:100%;pointer-events:none}
+.shop-results {padding-bottom:50px}
+.shop-guides {margin-top:2em}
+:root .machine-shop .catalog {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--shop-gutter)!important}
+@media(max-width:900px){:root .machine-shop .catalog{grid-template-columns:repeat(2,minmax(0,1fr))!important}.shop-tools{margin-left:0}}
+@media(max-width:500px){:root .machine-shop .catalog{grid-template-columns:minmax(0,1fr)!important}.shop-tools{width:100%}.shop-search{flex:1;min-width:110px}.shop-search input{width:100%}.shop-heading h1{font-size:clamp(42px,14vw,70px)}}
+:root .machine-shop .catalog .card {display:flex;flex-direction:column;padding:0;border:0!important;background:#e8e2d6!important;overflow:hidden}
+.machine-shop .catalog .card-img {aspect-ratio:1;height:auto;background:none;padding:8%;display:grid;place-items:center}
+.machine-shop .catalog .card-img img {max-height:none;height:100%;width:100%;object-fit:contain}
+.machine-shop .catalog .card-body {padding:0 clamp(16px,2vw,32px) 18px;display:flex;flex:1;flex-direction:column}
+:root .machine-shop .catalog .card h3 {font-size:clamp(24px,2.4vw,40px);font-weight:400;line-height:1.05;letter-spacing:-.045em}
+:root .machine-shop .catalog .card .kind {color:inherit!important}
+.machine-shop .catalog .card p {margin-block:8px 16px}
+.machine-shop .catalog .card .card-footer {margin-top:auto}
+#machine-detail .machine-intro:has(.machine-stage:not([hidden])) {grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);align-items:center}
+#machine-detail .machine-stage {grid-column:1;grid-row:1;background:#e8e2d6;aspect-ratio:1.14}
+#machine-detail .machine-copy {padding-block:24px}
+#machine-detail .machine-copy:has(+ .machine-stage:not([hidden])) {grid-column:2;grid-row:1}
+#machine-name {font:300 clamp(42px,5.6vw,98px)/1 "Segoe UI",sans-serif;letter-spacing:-.065em}
+#machine-detail .demo-sheet h2 {font-weight:350;text-transform:uppercase}
+#machine-detail #machine-quote {border:1px solid #413b33;border-radius:99px;background:#413b33;color:white;padding:.85em 1.5em}
+@media(max-width:700px){
+  .machine-shop main .wrap,.demo-main:has(#machine-detail) > .wrap {width:92%}
+  #machine-detail .machine-intro:has(.machine-stage:not([hidden])) {display:flex;flex-direction:column;align-items:stretch;gap:0}
+  #machine-detail .machine-stage {order:-1}
+}
+
+.family-shelf {margin:clamp(44px,8vw,100px) 0}
+.family-shelf h2 {margin-bottom:1rem;font-weight:300}
+.family-shelf > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.family-shelf a {display:grid;background:#e8e2d6;color:inherit;padding:18px;font-size:clamp(18px,2vw,28px);letter-spacing:-.04em}
+.family-shelf img {width:100%;height:clamp(140px,18vw,290px);object-fit:contain;mix-blend-mode:multiply}

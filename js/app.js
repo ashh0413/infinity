@@ -1,336 +1,526 @@
-/* Infinity Digital Solutions — app.js
-   Runs on every page. Renders catalog/filters where #grid exists,
-   brands where #brand-grid exists, reveals on scroll, mobile nav. */
-
+/* Shared catalogue, brand index and enquiry behaviour. */
 (function () {
   "use strict";
 
-  /* ---- hero carousel (index.html) ---- */
-  var hc = document.getElementById("hero-carousel");
-  if (hc) {
-    var SLIDES = [
-      { e: "Since 2006 · New Delhi", h: "Every machine <em>your print floor</em> can run on.", s: "From entry-level solvent printers to high-end UV and soft-signage platforms — with inks, print heads and spares to keep them running." },
-      { e: "Authorized DOCAN partner", h: "High-speed <em>UV flatbed</em> printing, in-house.", s: "The DOCAN H1600M — direct printing on glass, metal, tile and acrylic at production speed. Installation and support included." },
-      { e: "Textile · DTG", h: "Textile and DTG, <em>direct to fabric.</em>", s: "Direct-to-garment and sublimation platforms for apparel, soft furnishings and short-run sportswear — no screens, no minimums." },
-      { e: "Inks · heads · spares", h: "Inks and heads <em>for every brand.</em>", s: "Infiniti ink across the range, Xaar print heads, and spares for every machine we supply — matched, tested, on time." }
-    ];
-    var slides = hc.querySelectorAll(".hc-slide");
-    var dots = hc.querySelectorAll(".hc-dot");
-    var e = document.getElementById("hc-eyebrow");
-    var h = document.getElementById("hc-h1");
-    var s = document.getElementById("hc-sub");
-    var count = document.getElementById("hc-count");
-    var i = 0, timer;
+  const products = typeof PRODUCTS === "undefined" ? [] : PRODUCTS;
+  const brands = typeof BRANDS === "undefined" ? [] : BRANDS;
+  const grid = document.getElementById("grid");
+  const categories = {
+    uv: "UV",
+    "eco-solvent": "Eco-Solvent / Flex",
+    textile: "T-Shirt / Textile",
+    cnc: "CNC / Laser / Finishing"
+  };
+  const applications = [
+    { id: "rigid", name: "Rigid signs and display panels", category: "uv", media: ["Acrylic", "Glass", "Board", "Metal"], guidance: "Start with a UV flatbed. Measure the largest panel, confirm its surface treatment and bring a sample to test ink adhesion.", models: ["docan-h1600m", "docan-h1000", "docan-h3000m"] },
+    { id: "flexible", name: "Banners and vinyl graphics", category: "eco-solvent", media: ["Vinyl", "Banner media", "Print film"], guidance: "Start with roll printing. Check printable width, outdoor exposure and whether you need contour cutting.", models: ["mimaki-cjv150-160", "konica-512i-8h-industrial", "infiniti-mini-3200"] },
+    { id: "textile", name: "Garments and printed textiles", category: "textile", media: ["Polyester", "Cotton", "Blended fabric"], guidance: "Match the process to the fibre. Ask about transfer printing for polyester and direct garment or fabric workflows for your material.", models: ["iris-2000"] },
+    { id: "objects", name: "Promotional items and objects", category: "uv", media: ["Plastic", "Wood", "Metal"], guidance: "Look at small-format UV flatbeds. Check the object height, fixture requirements and print area before choosing a model.", models: ["mimaki-ujf-3042-6042"] },
+    { id: "cutting", name: "Cutting and engraving", category: "cnc", media: ["Wood", "Acrylic", "Metal", "Textile"], guidance: "Choose a cutting process around the material, thickness and edge finish. Ask Infinity to verify the machine on a sample.", models: ["ids-1325-cnc-router", "metal-and-non-metal-laser-cutter"] }
+  ];
 
-    function show(n) {
-      i = n;
-      slides.forEach(function (sl, k) { sl.classList.toggle("on", k === n); });
-      dots.forEach(function (d, k) { d.classList.toggle("on", k === n); });
-      e.textContent = SLIDES[n].e;
-      h.innerHTML = SLIDES[n].h;
-      s.textContent = SLIDES[n].s;
-      count.textContent = String(n + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
-    }
-    function tick() { show((i + 1) % SLIDES.length); }
-    function start() { stop(); timer = setInterval(tick, 6000); }
-    function stop() { if (timer) clearInterval(timer); }
-
-    dots.forEach(function (d) {
-      d.addEventListener("click", function () {
-        show(Number(d.getAttribute("data-i")));
-        start();
-      });
-    });
-    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) {
-      hc.addEventListener("mouseenter", stop);
-      hc.addEventListener("mouseleave", start);
-    }
-    show(0);
-    if (!reduced) start();
+  function modelKey(product) {
+    return product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
   }
 
-  /* ---- mobile nav ---- */
-  var burger = document.querySelector(".burger");
-  var nav = document.querySelector("nav");
-  if (burger && nav) {
-    burger.addEventListener("click", function () {
-      nav.classList.toggle("open");
-    });
+  function modelLink(product) {
+    // physical per-model pages (generated by scripts/build-machines.cjs);
+    // legacy machine.html?model= URLs 301 here via scripts/legacy-redirects.json
+    return "machines/" + modelKey(product) + ".html";
   }
 
-  /* ---- catalog (products.html) ---- */
-  var grid = document.getElementById("grid");
-  if (grid && typeof PRODUCTS !== "undefined") {
-    var searchInput = document.getElementById("catalog-search");
-    var sortSelect = document.getElementById("catalog-sort");
-    var statusEl = document.getElementById("catalog-status");
-    var catsEl = document.getElementById("cats");
+  function quoteLink(product) {
+    return "contact.html?interest=" + encodeURIComponent(product.name) + "#quote";
+  }
 
-    var activeCat = "all";
-    var activeQuery = "";
-    var activeSort = "featured";
+  function familyLink(product) {
+    return "products.html#" + Object.keys(categories).find((key) => categories[key] === product.cat);
+  }
 
-    var parsePrice = function (p) {
-      if (!p.price) return 999999999;
-      var num = p.price.replace(/[^0-9]/g, "");
-      return parseInt(num, 10) || 999999999;
-    };
+  function findModel(value) {
+    return products.find((product) => modelKey(product) === value || product.name === value);
+  }
 
-    var priceChip = function (p) {
-      if (p.price) {
-        return '<span class="price"><span class="lbl">FROM</span><span class="amt">' + p.price + '</span></span>';
-      }
-      return '<span class="price req"><span class="lbl">PRICE</span><span class="amt">Quote on Request</span></span>';
-    };
+  if (grid && products.length) {
+    const search = document.getElementById("catalog-search");
+    const sort = document.getElementById("catalog-sort");
+    const brandFilter = document.getElementById("catalog-brand");
+    const status = document.getElementById("catalog-status");
+    const categoryButtons = document.getElementById("cats");
+    const initialUrl = new URL(location.href);
+    const brandNames = [...new Set(products.map((product) => product.brand))].filter(Boolean).sort();
+    brandNames.forEach((brand) => brandFilter?.add(new Option(brand, brand)));
+    const selectedBrand = initialUrl.searchParams.get("brand");
+    let activeCategory = categories[initialUrl.hash.slice(1)] || "all";
+    let activeBrand = brandNames.includes(selectedBrand) ? selectedBrand : "";
+    let query = initialUrl.searchParams.get("search") || "";
+    if (brandFilter) brandFilter.value = activeBrand;
 
-    var card = function (p, idx) {
-      var img = p.img ? '<div class="card-img"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy" width="400" height="300"></div>' : '<div class="card-img" style="background:#151821;display:flex;align-items:center;justify-content:center;color:#8891a0;font-size:12px;">PHOTO PENDING</div>';
-      var brandPill = '<span class="brand-pill">' + p.brand + '</span>';
-      return '<article class="card reveal" data-idx="' + idx + '" tabindex="0" role="button" aria-label="View specifications for ' + p.name + '">' +
-        img +
-        '<div class="card-body">' +
-          '<div class="card-top-row">' +
-            '<span class="kind">' + p.cat + '</span>' +
-            brandPill +
-          '</div>' +
-          '<h3>' + p.name + '</h3>' +
-          '<p>' + p.blurb + '</p>' +
-          '<div class="card-footer">' +
-            '<span class="quick-view">Quick Specs <span class="arr">↗</span></span>' +
-            priceChip(p) +
-          '</div>' +
-        '</div>' +
-      '</article>';
-    };
+    function priceChip() {
+      return '<span class="catalog-quote-label">Price on request</span>';
+    }
 
+    function imageSlot(product) {
+      return product.img
+        ? '<a class="card-img" href="' + modelLink(product) + '" tabindex="-1" aria-hidden="true"><img src="' + product.img + '" alt="" loading="lazy" decoding="async" width="400" height="300"></a>'
+        : '<div class="card-img card-img-unavailable">Photo unavailable</div>';
+    }
+
+    // Lead the featured view with photographed models from three machine families.
+    const featuredModels = ["DOCAN H1600M", "Mimaki CJV150-160", "IDS-1325 CNC Router"];
+    const featuredRank = new Map(featuredModels.map((name, index) => [name.toLowerCase(), index]));
     function renderCatalog() {
-      var filtered = PRODUCTS.map(function (p, origIdx) {
-        return { item: p, origIdx: origIdx };
-      }).filter(function (entry) {
-        var p = entry.item;
-        var matchCat = (activeCat === "all" || p.cat === activeCat);
-        var q = activeQuery.toLowerCase();
-        var matchQuery = !q || p.name.toLowerCase().indexOf(q) >= 0 || p.brand.toLowerCase().indexOf(q) >= 0 || p.cat.toLowerCase().indexOf(q) >= 0 || (p.blurb && p.blurb.toLowerCase().indexOf(q) >= 0);
-        return matchCat && matchQuery;
+      const term = query.toLowerCase();
+      const filtered = products.filter((product) => {
+        const matchesCategory = activeCategory === "all" || product.cat === activeCategory;
+        const matchesQuery = [product.name, product.brand, product.cat, product.blurb].some((value) =>
+          value && value.toLowerCase().includes(term)
+        );
+        return matchesCategory && matchesQuery && (!activeBrand || product.brand === activeBrand);
       });
 
-      if (activeSort === "price-asc") {
-        filtered.sort(function (a, b) { return parsePrice(a.item) - parsePrice(b.item); });
-      } else if (activeSort === "price-desc") {
-        filtered.sort(function (a, b) { return parsePrice(b.item) - parsePrice(a.item); });
-      } else if (activeSort === "name-asc") {
-        filtered.sort(function (a, b) { return a.item.name.localeCompare(b.item.name); });
-      }
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div class="catalog-empty">' +
-          '<h3>No matching machines found</h3>' +
-          '<p>Try clearing your search query or selecting "All Categories".</p>' +
-          '<button class="btn ghost" id="reset-catalog-btn" style="margin-top:16px;">Reset Filters</button>' +
-        '</div>';
-        var resetBtn = document.getElementById("reset-catalog-btn");
-        if (resetBtn) {
-          resetBtn.addEventListener("click", function() {
-            if (searchInput) searchInput.value = "";
-            activeQuery = "";
-            activeCat = "all";
-            if (catsEl) {
-              catsEl.querySelectorAll(".cat-chip").forEach(function(b) { b.classList.remove("on"); });
-              var allBtn = catsEl.querySelector('[data-cat="all"]');
-              if (allBtn) allBtn.classList.add("on");
-            }
-            renderCatalog();
-          });
-        }
+      if (sort?.value === "name-asc") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
       } else {
-        grid.innerHTML = filtered.map(function (f) {
-          return card(f.item, f.origIdx);
-        }).join("");
+        const rank = product => featuredRank.get(product.name.toLowerCase()) ?? featuredModels.length;
+        filtered.sort((a, b) => rank(a) - rank(b));
       }
 
-      if (statusEl) {
-        statusEl.textContent = 'Showing ' + filtered.length + ' of ' + PRODUCTS.length + ' platforms';
+      if (filtered.length) {
+        grid.innerHTML = filtered.map((product) =>
+          '<article class="card" data-idx="' + products.indexOf(product) + '">' +
+            imageSlot(product) +
+            '<div class="card-body">' +
+              '<div class="card-top-row"><span class="kind">' + product.cat + '</span><span class="brand-pill">' + product.brand + '</span></div>' +
+              '<h3><a href="' + modelLink(product) + '">' + product.name + '</a></h3>' +
+              '<p>' + product.blurb + '</p>' +
+              '<div class="card-footer"><button type="button" class="quick-view" aria-haspopup="dialog" aria-label="Quick view for ' + product.name + '">Quick view</button>' + priceChip() + '</div>' +
+            '</div>' +
+          '</article>'
+        ).join("");
+      } else {
+        grid.innerHTML = '<div class="catalog-empty">' +
+          '<h3>No matching machines</h3><p>Try another model name or clear the filters.</p>' +
+          '<button class="btn ghost" id="reset-catalog-btn" type="button">Reset filters</button></div>';
       }
-    }
 
-    var cats = [];
-    PRODUCTS.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
-
-    if (catsEl) {
-      var all = '<button class="cat-chip on" data-cat="all">All (' + PRODUCTS.length + ')</button>';
-      catsEl.innerHTML = all + cats.map(function (c) {
-        var n = PRODUCTS.filter(function (p) { return p.cat === c; }).length;
-        return '<button class="cat-chip" data-cat="' + c + '">' + c + ' (' + n + ')</button>';
-      }).join("");
-
-      catsEl.addEventListener("click", function (e) {
-        var t = e.target.closest(".cat-chip");
-        if (!t) return;
-        catsEl.querySelectorAll(".cat-chip").forEach(function (b) { b.classList.remove("on"); });
-        t.classList.add("on");
-        activeCat = t.getAttribute("data-cat");
-        renderCatalog();
+      const title = document.getElementById("shop-title");
+      if (title) {
+        title.textContent = activeCategory === "all" ? "All" : activeCategory;
+        document.getElementById("shop-count").textContent = filtered.length;
+      }
+      if (status) status.textContent = "Showing " + filtered.length + " of " + products.length + " machines";
+      categoryButtons?.querySelectorAll(".cat-chip").forEach((button) => {
+        const selected = button.dataset.cat === activeCategory;
+        button.classList.toggle("on", selected);
+        button.setAttribute("aria-pressed", String(selected));
       });
     }
 
-    if (searchInput) {
-      searchInput.addEventListener("input", function (e) {
-        activeQuery = e.target.value.trim();
-        renderCatalog();
-      });
+    function setCategory(category) {
+      activeCategory = category;
+      const url = new URL(location.href);
+      url.hash = Object.keys(categories).find((slug) => categories[slug] === activeCategory) || "";
+      if (query) url.searchParams.set("search", query);
+      else url.searchParams.delete("search");
+      if (activeBrand) url.searchParams.set("brand", activeBrand);
+      else url.searchParams.delete("brand");
+      history.replaceState(history.state, "", url);
+      renderCatalog();
     }
 
-    if (sortSelect) {
-      sortSelect.addEventListener("change", function (e) {
-        activeSort = e.target.value;
-        renderCatalog();
+    if (categoryButtons) {
+      const counts = new Map();
+      products.forEach((product) => counts.set(product.cat, (counts.get(product.cat) || 0) + 1));
+      categoryButtons.innerHTML = '<button type="button" class="cat-chip" data-cat="all">All (' + products.length + ')</button>' +
+        Array.from(counts, ([category, count]) =>
+          '<button type="button" class="cat-chip" data-cat="' + category + '">' + category + ' (' + count + ')</button>'
+        ).join("");
+      categoryButtons.addEventListener("click", (event) => {
+        const button = event.target.closest(".cat-chip");
+        if (button) setCategory(button.dataset.cat);
       });
     }
-
+    if (search) {
+      search.value = query;
+      search.addEventListener("input", () => {
+        query = search.value.trim();
+        setCategory(activeCategory);
+      });
+    }
+    sort?.addEventListener("change", renderCatalog);
+    brandFilter?.addEventListener("change", () => {
+      activeBrand = brandFilter.value;
+      setCategory(activeCategory);
+    });
     renderCatalog();
 
-    /* Apple-style Quick Spec Modal */
-    var modal = document.createElement("div");
+    const modal = document.createElement("dialog");
     modal.className = "spec-modal";
-    modal.setAttribute("role", "dialog");
-    modal.setAttribute("aria-modal", "true");
-    modal.innerHTML = '<div class="spec-backdrop"></div>' +
+    modal.setAttribute("aria-labelledby", "sm-name");
+    modal.innerHTML = '<div class="spec-backdrop" aria-hidden="true"></div>' +
       '<div class="spec-card">' +
-        '<button class="spec-card-close" aria-label="Close modal">×</button>' +
-        '<div class="spec-card-visual"><img id="sm-img" src="" alt=""></div>' +
+        '<button type="button" class="spec-card-close" aria-label="Close specifications" autofocus>×</button>' +
+        '<div class="spec-card-visual"><img alt=""><span class="spec-image-note" hidden>Photo unavailable</span></div>' +
         '<div class="spec-card-content">' +
-          '<div class="spec-header">' +
-            '<span class="kind" id="sm-kind"></span>' +
-            '<h2 id="sm-name"></h2>' +
-            '<p id="sm-blurb"></p>' +
-            '<div class="spec-pills">' +
-              '<span class="spec-pill">Industrial Precision</span>' +
-              '<span class="spec-pill">Production Ready</span>' +
-              '<span class="spec-pill">Full Warranty</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="spec-footer">' +
-            '<div id="sm-price"></div>' +
-            '<a class="btn" id="sm-btn" href="contact.html">Request Quotation &rarr;</a>' +
-          '</div>' +
+          '<div class="spec-header"><span class="kind" id="sm-kind"></span><h2 id="sm-name"></h2><p id="sm-blurb"></p></div>' +
+        '<div class="spec-footer"><a class="demo-text-link" id="sm-detail" href="products.html">Full machine details</a><a class="btn" id="sm-btn" href="contact.html">Request a quote <span aria-hidden="true">↗</span></a></div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(modal);
 
-    function openModal(p) {
-      document.getElementById("sm-img").src = p.img || "assets/img/curated/uv_flatbed.jpg";
-      document.getElementById("sm-img").alt = p.name;
-      document.getElementById("sm-kind").textContent = p.cat + " · " + p.brand;
-      document.getElementById("sm-name").textContent = p.name;
-      document.getElementById("sm-blurb").textContent = p.blurb + " Engineered for sustained industrial runs, high output fidelity, and maximum uptime on your production floor.";
-      document.getElementById("sm-price").innerHTML = priceChip(p);
-      document.getElementById("sm-btn").href = "contact.html?interest=" + encodeURIComponent(p.name);
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      document.dispatchEvent(new Event("site:lock-scroll"));
-    }
+    const image = modal.querySelector("img");
+    const photoNote = modal.querySelector(".spec-image-note");
+    const closeButton = modal.querySelector(".spec-card-close");
+    let activeModel = null;
+    let returnFocus = null;
+    let previousOverflow = "";
 
-    function closeModal() {
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-      document.dispatchEvent(new Event("site:unlock-scroll"));
-    }
-
-    grid.addEventListener("click", function (e) {
-      var cardEl = e.target.closest(".card");
-      if (!cardEl) return;
-      var idx = Number(cardEl.getAttribute("data-idx"));
-      if (PRODUCTS[idx]) openModal(PRODUCTS[idx]);
-    });
-
-    grid.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        var cardEl = e.target.closest(".card");
-        if (cardEl) {
-          e.preventDefault();
-          var idx = Number(cardEl.getAttribute("data-idx"));
-          if (PRODUCTS[idx]) openModal(PRODUCTS[idx]);
-        }
+    function showSpecifications(product, trigger) {
+      if (modal.open && activeModel === product) return;
+      activeModel = product;
+      if (product.img) image.src = product.img;
+      else image.removeAttribute("src");
+      image.alt = product.img ? product.name : "";
+      image.hidden = !product.img;
+      photoNote.hidden = Boolean(product.img);
+      modal.querySelector("#sm-kind").textContent = product.cat + " · " + product.brand;
+      modal.querySelector("#sm-name").textContent = product.name;
+      modal.querySelector("#sm-blurb").textContent = product.blurb;
+      modal.querySelector("#sm-detail").href = modelLink(product);
+      modal.querySelector("#sm-btn").href = quoteLink(product);
+      if (!modal.open) {
+        returnFocus = trigger || document.activeElement;
+        previousOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = "hidden";
+        modal.showModal();
+        closeButton.focus();
       }
-    });
+    }
 
-    modal.querySelector(".spec-backdrop").addEventListener("click", closeModal);
-    modal.querySelector(".spec-card-close").addEventListener("click", closeModal);
-    window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    function hideSpecifications() {
+      if (!modal.open) return;
+      modal.close();
+      activeModel = null;
+      document.documentElement.style.overflow = previousOverflow;
+      if (returnFocus && returnFocus !== document.body && returnFocus.isConnected) returnFocus.focus();
+      else search?.focus();
+      returnFocus = null;
+    }
+
+    function closeSpecifications() {
+      hideSpecifications();
+      if (history.state?.infinitySpec) {
+        history.back();
+      } else {
+        const url = new URL(location.href);
+        url.searchParams.delete("model");
+        history.replaceState(history.state, "", url);
+      }
+    }
+
+    function restoreLocation() {
+      const url = new URL(location.href);
+      const newCategory = categories[url.hash.slice(1)] || "all";
+      const newQuery = url.searchParams.get("search") || "";
+      const brandParam = url.searchParams.get("brand");
+      const newBrand = brandNames.includes(brandParam) ? brandParam : "";
+      if (newCategory !== activeCategory || newQuery !== query || newBrand !== activeBrand) {
+        activeCategory = newCategory;
+        query = newQuery;
+        activeBrand = newBrand;
+        if (search) search.value = query;
+        if (brandFilter) brandFilter.value = activeBrand;
+        renderCatalog();
+      }
+      const requested = findModel(url.searchParams.get("model"));
+      if (requested) showSpecifications(requested);
+      else hideSpecifications();
+    }
+
+    grid.addEventListener("click", (event) => {
+      if (event.target.closest("#reset-catalog-btn")) {
+        if (search) search.value = "";
+        if (brandFilter) brandFilter.value = "";
+        if (sort) sort.value = "featured";
+        activeBrand = "";
+        query = "";
+        setCategory("all");
+        search?.focus();
+        return;
+      }
+      const trigger = event.target.closest(".quick-view");
+      const card = trigger?.closest(".card");
+      if (!card) return;
+      const product = products[Number(card.dataset.idx)];
+      if (!product) return;
+      const url = new URL(location.href);
+      url.searchParams.set("model", product.name);
+      history.pushState({ ...history.state, infinitySpec: true }, "", url);
+      showSpecifications(product, trigger);
     });
+    modal.querySelector(".spec-backdrop").addEventListener("click", closeSpecifications);
+    closeButton.addEventListener("click", closeSpecifications);
+    modal.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeSpecifications();
+    });
+    window.addEventListener("popstate", restoreLocation);
+    window.addEventListener("hashchange", restoreLocation);
+    restoreLocation();
   }
 
-  /* ---- brands (brands.html) ---- */
-  var bg = document.getElementById("brand-grid");
-  if (bg && typeof BRANDS !== "undefined") {
-    bg.innerHTML = BRANDS.map(function (b) {
-      var models = PRODUCTS.filter(function (p) { return p.brand === b.name; }).length;
-      return '<div class="brand reveal"><h3>' + b.name + '</h3><div class="line">' + b.line +
-        "</div><p>" + b.note + "</p><p class='mono' style='font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--text-dim);margin-top:12px'>" +
-        models + " LINES STOCKED</p></div>";
+  function modelRow(product) {
+    const link = document.createElement("a");
+    link.className = "demo-model-row";
+    link.href = modelLink(product);
+    link.textContent = product.name;
+    return link;
+  }
+
+  const compare = document.getElementById("flatbed-comparison");
+  if (compare) {
+    for (const key of applications[0].models) {
+      const product = findModel(key);
+      if (!product) continue; // ponytail: compare lists hardcoded model keys; a renamed/removed
+      // product should skip its card, not crash the page.
+      const technical = MACHINE_SPECS[key] || { rows: [] };
+      const card = document.createElement("article");
+      card.innerHTML = '<figure class="machine-stage"><img src="' + product.img + '" alt="' + product.name + '" width="500" height="300" decoding="async"></figure>' +
+        '<h2><a href="' + modelLink(product) + '">' + product.name + '</a></h2>' +
+        '<dl class="demo-data">' + technical.rows.map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>').join("") + '</dl>' +
+        '<a class="btn" href="' + quoteLink(product) + '">Request a quote</a>';
+      compare.append(card);
+    }
+  }
+
+  const detail = document.getElementById("machine-detail");
+  if (detail) {
+    const product = findModel(new URLSearchParams(location.search).get("model"));
+    if (!product) {
+      document.getElementById("machine-missing").hidden = false;
+    } else {
+      const technical = MACHINE_SPECS[modelKey(product)];
+      document.title = product.name + " | Infinity Digital Solutions";
+      document.getElementById("machine-name").textContent = product.name;
+      document.getElementById("machine-description").textContent = product.blurb;
+      document.getElementById("machine-quote").href = quoteLink(product);
+      document.getElementById("machine-family").href = familyLink(product);
+      const stage = document.getElementById("machine-stage");
+      if (product.img) {
+        const photo = document.createElement("img");
+        photo.id = "machine-photo";
+        photo.alt = product.name;
+        photo.width = 800;
+        photo.height = 500;
+        photo.decoding = "async";
+        photo.addEventListener("error", () => {
+          stage.hidden = true;
+          detail.classList.remove("has-machine-photo");
+        }, { once: true });
+        photo.src = product.img;
+        stage.replaceChildren(photo);
+        stage.hidden = false;
+        detail.classList.add("has-machine-photo");
+      }
+      document.getElementById("machine-guidance").textContent = technical
+        ? "These figures are from the model documentation. Confirm the offered configuration with Infinity."
+        : "Ask Infinity for the data sheet covering your configuration" + (product.img ? "." : " and a photo of the exact machine.");
+      if (technical?.document) {
+        const documentLink = document.getElementById("machine-document");
+        documentLink.href = technical.document;
+        documentLink.textContent = technical.document.endsWith(".pdf") ? "Model data sheet (PDF)" : "Published specifications";
+        documentLink.hidden = false;
+      }
+      const brandLabel = product.brand === "Konica" ? "Printhead platform" : "Brand";
+      const specRows = [[brandLabel, product.brand], ["Process", product.cat], ...(technical?.rows || []), ["Price", "On request"]];
+      const specifications = document.getElementById("machine-specs");
+      for (const [label, value] of specRows) {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        const description = document.createElement("dd");
+        term.textContent = label;
+        description.textContent = value;
+        row.append(term, description);
+        specifications.append(row);
+      }
+      const related = document.getElementById("machine-related");
+      const quote = document.createElement("a");
+      quote.href = quoteLink(product);
+      quote.className = "demo-model-row";
+      quote.textContent = "Get a quote for this machine";
+      const guide = document.createElement("a");
+      guide.href = "applications.html";
+      guide.className = "demo-model-row";
+      guide.textContent = "Find equipment by application";
+      related.append(quote, guide);
+      detail.hidden = false;
+    }
+  }
+
+  const finder = document.getElementById("application-finder");
+  if (finder) {
+    const job = document.getElementById("job");
+    const media = document.getElementById("media");
+    const params = new URLSearchParams(location.search);
+    const title = document.getElementById("finder-result-title");
+    const guidance = document.getElementById("finder-guidance");
+    const models = document.getElementById("finder-models");
+    const actions = document.getElementById("finder-actions");
+    const browse = document.getElementById("finder-browse");
+    const quote = document.getElementById("finder-quote");
+    const compareLink = document.getElementById("finder-compare");
+    applications.forEach((application) => job.add(new Option(application.name, application.id)));
+    job.value = params.get("job") || "";
+    if (job.selectedIndex < 0) job.value = "";
+
+    function setMaterialOptions(selection = "") {
+      const application = applications.find((entry) => entry.id === job.value);
+      media.replaceChildren(new Option(application ? "Any material" : "Choose a job first", ""));
+      application?.media.forEach((material) => media.add(new Option(material, material)));
+      media.disabled = !application;
+      if (application?.media.includes(selection)) media.value = selection;
+    }
+
+    function updateFinder() {
+      const application = applications.find((entry) => entry.id === job.value);
+      models.replaceChildren();
+      actions.hidden = !application;
+      compareLink.hidden = application?.id !== "rigid";
+      title.textContent = application?.name || "Start with a job.";
+      guidance.textContent = application?.guidance || "Choose an application to see the relevant equipment and what to check before buying.";
+      const url = new URL(location.href);
+      if (application) {
+        url.searchParams.set("job", application.id);
+        const cuttingModels = { Metal: ["ids-e-economy-fiber-laser-cutter", "ids-h-flatbed-fiber-laser-cutter"], Textile: ["automatic-feeding-laser-cutter"] };
+        const modelKeys = application.id === "cutting" ? (cuttingModels[media.value] || application.models) : application.models;
+        for (const key of modelKeys) {
+          const product = findModel(key);
+          if (product) models.append(modelRow(product));
+        }
+        browse.href = "products.html#" + application.category;
+        const quoteParams = new URLSearchParams({ interest: categories[application.category], job: application.id });
+        if (media.value) quoteParams.set("material", media.value);
+        quote.href = "contact.html?" + quoteParams + "#quote";
+      } else {
+        url.searchParams.delete("job");
+      }
+      if (media.value) url.searchParams.set("material", media.value);
+      else url.searchParams.delete("material");
+      history.replaceState(history.state, "", url);
+    }
+
+    setMaterialOptions(params.get("material"));
+    updateFinder();
+    job.addEventListener("change", () => {
+      setMaterialOptions();
+      updateFinder();
+    });
+    media.addEventListener("change", updateFinder);
+    finder.querySelector("form").addEventListener("submit", (event) => event.preventDefault());
+    finder.hidden = false;
+  }
+
+  const brandGrid = document.getElementById("brand-grid");
+  if (brandGrid && brands.length) {
+    brandGrid.innerHTML = brands.map((brand) => {
+      const count = products.filter((product) => product.brand === brand.name).length;
+      const route = count ? "products.html?brand=" + encodeURIComponent(brand.name)
+        : "contact.html?interest=" + encodeURIComponent(brand.name);
+      const label = count ? "Browse " + brand.name + " catalogue entries" : "Enquire about " + brand.name;
+      return '<article class="brand"><h3>' + brand.name + '</h3><div><p class="line">' + brand.line + '</p><p>' +
+        brand.note + '</p></div><a href="' + route + '">' + label + ' <span aria-hidden="true">↗</span></a></article>';
     }).join("");
   }
 
-  /* ---- scroll reveal ---- */
-  var reveals = document.querySelectorAll(".reveal");
-  if (reveals.length && "IntersectionObserver" in window) {
-    reveals.forEach(function (el) { el.classList.add("arm"); });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
-    /* safety: never leave content hidden */
-    setTimeout(function () {
-      reveals.forEach(function (el) { el.classList.add("in"); });
-    }, 2600);
-  }
-
-  /* ---- contact / enquiry form: Formspree when FORM_ID set, else mailto ---- */
-  var form = document.getElementById("quote-form");
+  const form = document.getElementById("quote-form");
   if (form) {
-    var FORM_ID = "YOUR_FORMSPREE_ID"; /* paste the id from formspree.com/f/<id> */
-    var note = form.querySelector(".mono");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = new FormData(form);
-      if (FORM_ID === "YOUR_FORMSPREE_ID") {
-        var body = "Name: " + (f.get("name") || "") + "\n" +
-          "Phone: " + (f.get("phone") || "") + "\n" +
-          "Interested in: " + (f.get("interest") || "") + "\n\n" +
-          (f.get("msg") || "");
-        window.location.href = "mailto:marketing@infinitydigitalsolutions.com?subject=" +
-          encodeURIComponent("Machine Enquiry — " + (f.get("interest") || "infinity")) + "&body=" + encodeURIComponent(body);
-        if (note) note.textContent = "OPENS YOUR EMAIL CLIENT — SET FORM_ID IN js/app.js FOR SERVER-SIDE SUBMIT";
-        return;
+    const note = document.getElementById("quote-feedback");
+    const interest = form.querySelector("#interest");
+    const params = new URLSearchParams(location.search);
+    const requested = params.get("interest");
+    if (requested && interest) {
+      if (products.some((product) => product.name === requested) || brands.some((brand) => brand.name === requested)) {
+        interest.add(new Option(requested, requested));
       }
-      if (note) note.textContent = "SENDING…";
-      fetch("https://formspree.io/f/" + FORM_ID, { method: "POST", body: f, headers: { Accept: "application/json" } })
-        .then(function (r) { if (note) note.textContent = r.ok ? "SENT — REPLY WITHIN ONE WORKING DAY" : "SEND FAILED — CALL THE HOTLINE"; })
-        .catch(function () { if (note) note.textContent = "NETWORK ERROR — CALL THE HOTLINE"; });
+      if (Array.from(interest.options).some((option) => option.value === requested)) interest.value = requested;
+    }
+    const application = applications.find((entry) => entry.id === params.get("job"));
+    const material = params.get("material");
+    const message = form.querySelector("#msg");
+    if (application && !message.value) {
+      message.value = "Application: " + application.name;
+      if (application.media.includes(material)) message.value += "\nMaterial: " + material;
+    }
+    const draft = document.getElementById("quote-draft");
+    const preview = document.getElementById("quote-preview");
+    const email = document.getElementById("quote-email");
+    form.hidden = false;
+    form.addEventListener("input", () => {
+      if (draft.hidden) return;
+      draft.hidden = true;
+      note.textContent = "The enquiry changed. Prepare it again to review the updated draft.";
     });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const details = new FormData(form);
+      const subject = "Infinity enquiry: " + details.get("interest");
+      const body = ["Name: " + details.get("name").trim(), "Interested in: " + details.get("interest")];
+      if (details.get("phone").trim()) body.push("Phone: " + details.get("phone").trim());
+      if (details.get("msg").trim()) body.push("", details.get("msg").trim());
+      const draftText = body.join("\n");
+      preview.textContent = draftText;
+      email.href = "mailto:marketing@infinitydigitalsolutions.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(draftText);
+      draft.hidden = false;
+      document.getElementById("quote-draft-title").focus();
+      note.textContent = "Use your email app to send the enquiry, or copy the draft.";
+    });
+    document.getElementById("quote-copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(preview.textContent);
+        note.textContent = "Draft copied.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(preview);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        note.textContent = "Draft selected. Use your device’s copy command.";
+      }
+    });
+    // Local dev backend (api/enquiry-server.py). Absent on static hosting:
+    // the button reports "not saved" instead of implying a lead was received.
+    const save = document.getElementById("quote-save");
+    if (save) {
+      let saveKey = "eq-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+      save.addEventListener("click", async () => {
+        note.textContent = "Saving enquiry…";
+        const d = new FormData(form);
+        try {
+          const res = await fetch("/api/enquiry", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Enquiry-Key": saveKey },
+            body: JSON.stringify({
+              name: d.get("name"),
+              phone: d.get("phone"),
+              interest: d.get("interest"),
+              msg: d.get("msg"),
+              page: location.pathname
+            })
+          });
+          const out = await res.json();
+          if (res.ok && out.ok && typeof out.id === "string" && out.id.length > 0) {
+            saveKey = "eq-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+            note.textContent = (out.deduped ? "Already saved. " : "Saved. ") + "Enquiry ref " + out.id + ". Open the email draft to send it." ;
+          } else {
+            note.textContent = "Not saved: " + (out.error || "server rejected the enquiry.") + " Use the email draft instead.";
+          }
+        } catch {
+          note.textContent = "Local save unavailable. Use “Open email draft” to send the enquiry — it is not stored yet.";
+        }
+      });
+    }
   }
 
-  /* footer year */
-  var y = document.getElementById("year");
-  if (y) y.textContent = new Date().getFullYear();
-
-  /* tactile click micro-animation */
-  document.addEventListener("pointerdown", function (e) {
-    var el = e.target.closest(".btn, .cat-chip, .quick-view, .card, .bento-card, .why-card, .arrow-link, button, nav a");
-    if (!el) return;
-    el.style.transition = "transform 0.08s cubic-bezier(0.16, 1, 0.3, 1)";
-    el.style.transform = "scale(0.96) translateY(1px)";
-    var reset = function () {
-      el.style.transform = "";
-      setTimeout(function () { el.style.transition = ""; }, 180);
-      window.removeEventListener("pointerup", reset);
-      window.removeEventListener("pointercancel", reset);
-    };
-    window.addEventListener("pointerup", reset);
-    window.addEventListener("pointercancel", reset);
-  }, { passive: true });
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 })();
