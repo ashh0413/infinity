@@ -24,7 +24,6 @@
   document.fonts?.ready.then(() => fitWordmark(true));
 
   const arrival = document.querySelector(".arrival");
-  const count = arrival.querySelector(".arrival-count");
   const navigationType = performance.getEntriesByType("navigation")[0]?.type;
   let showIntro = !document.documentElement.hasAttribute("data-page-arrival")
     && navigationType !== "back_forward";
@@ -34,32 +33,18 @@
   } catch {
     // Reload and traversal checks still apply when browser storage is unavailable.
   }
-  if (showIntro) {
+  if (showIntro && !reduce.matches) {
     arrival.hidden = false;
-    let elapsed = 0;
-    let previousFrame;
-    function advance(now) {
-      // Count visible frames so a background reload or a slow first paint cannot skip the intro.
-      if (!document.hidden && previousFrame !== undefined) {
-        elapsed += Math.min(now - previousFrame, 100);
-      }
-      previousFrame = document.hidden ? undefined : now;
-      const progress = Math.min(100, Math.max(0, Math.floor((elapsed - 150) / 16)));
-      const displayed = reduce.matches ? Math.floor(progress / 25) * 25 : progress;
-      count.textContent = displayed + "%";
-      if (elapsed >= 2020) arrival.classList.add("reveal");
-      if (elapsed >= 2400) {
-        arrival.classList.add("leaving");
-        if (!reduce.matches) opening.classList.add("intro-motion");
-      }
-      if (elapsed < 2800 && !arrival.hidden) {
-        requestAnimationFrame(advance);
-      } else {
-        arrival.hidden = true;
-      }
-    }
-    requestAnimationFrame(advance);
-    window.addEventListener("pagehide", () => { arrival.hidden = true; }, { once: true });
+    const reveal = window.setTimeout(() => {
+      arrival.classList.add("leaving");
+      if (!reduce.matches) opening.classList.add("intro-motion");
+    }, 840);
+    const finish = window.setTimeout(() => { arrival.hidden = true; }, 1180);
+    window.addEventListener("pagehide", () => {
+      clearTimeout(reveal);
+      clearTimeout(finish);
+      arrival.hidden = true;
+    }, { once: true });
   }
 
   let raf = 0;

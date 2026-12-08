@@ -32,16 +32,34 @@
 @media(prefers-reduced-motion:no-preference){.opening.intro-motion .masthead-part{animation:soft-title 2.4s cubic-bezier(.2,.65,.25,1) both}.opening.intro-motion .masthead-part:nth-child(2){animation-delay:.22s}.opening.intro-motion .masthead-part:nth-child(3){animation-delay:.44s}@keyframes soft-title{from{opacity:.24;filter:blur(5px);transform:translateY(.17em)}to{opacity:1;filter:blur(0);transform:none}}}
 @media(hover:hover) and (pointer:fine){.machine-gallery.tracking .drag-cursor{display:flex}.tracking .machine-track,.tracking .machine-track a{cursor:none}}
 
-.arrival:not([hidden]) {position:fixed;inset:0;z-index:10000;background:#f4f0e8;color:#493b30;display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
-.arrival-count {position:absolute;bottom:8%;font-size:clamp(64px,13vw,210px);line-height:1;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.arrival-signature {display:grid;justify-items:center;gap:4svh;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s}
-.arrival-signature img {width:min(80vw, 480px);height:auto;aspect-ratio:1.6;object-fit:contain;background:#e7dfd2;padding:18px;mix-blend-mode:multiply}
-.arrival-signature span {font-size:clamp(62px,11vw,170px);line-height:.9;text-transform:uppercase;letter-spacing:-.07em}
-.arrival.reveal .arrival-signature {opacity:1;transform:none}
-.arrival.reveal .arrival-count {visibility:hidden}
-.arrival.leaving {opacity:0}
+.arrival:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #f4f0e8;
+  color: #493b30;
+  pointer-events: none;
+  transition: opacity 320ms ease-out;
+}
+.arrival-wordmark {
+  display: flex;
+  padding-block: .12em;
+  overflow: clip;
+  font: 400 clamp(46px, 14vw, 190px)/1 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -.055em;
+}
+.arrival-wordmark span { animation: arrival-word-in 640ms cubic-bezier(.22, 1, .36, 1) both; }
+.arrival-wordmark span:nth-child(2) { animation-delay: 70ms; }
+.arrival-wordmark span:nth-child(3) { animation-delay: 140ms; }
+.arrival.leaving { opacity: 0; }
+@keyframes arrival-word-in {
+  from { opacity: 0; transform: translateY(.36em); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media(max-width:640px){.company .company-photos{display:none}.company .company-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.arrival:not([hidden]),.arrival-signature{transition:none;transform:none}}
+@media (prefers-reduced-motion: reduce) { .arrival:not([hidden]) { display: none; } }
 
 .opening-feature h2 {font-size:clamp(18px,2vw,30px);font-weight:300;letter-spacing:-.02em}
 .opening-feature > p {font-size:clamp(30px,4.8vw,72px);font-weight:700;letter-spacing:-.045em;line-height:1.32;text-wrap:balance}
