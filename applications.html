@@ -22,9 +22,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=light2">
-<link rel="stylesheet" href="css/curtain-nav.css?v=7">
-<script src="js/curtain-nav.js?v=6" defer></script>
+<link rel="stylesheet" href="css/curtain-nav.css?v=touch3">
+<script src="js/curtain-nav.js?v=touch3" defer></script>
 <link rel="stylesheet" href="css/demo.css?v=3">
+<script>
+  // Cover a returning touch page before its first paint.
+  if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      if (nav?.type === "back_forward" || (nav?.type !== "reload" && sessionStorage.getItem("infinity-page-destination") === location.href))
+        document.documentElement.classList.add("touch-arrival");
+    } catch {}
+  }
+</script>
 </head>
 <body>
 <a href="#content" class="demo-skip">Skip to content</a>
@@ -37,19 +47,19 @@
         <div class="curtain-scrim" aria-hidden="true"></div>
         <div class="curtain-panel">
           <div class="curtain-inner">
-            <nav aria-label="Primary">
+            <nav aria-label="Primary"><a href="index.html">Home</a>
               <a href="products.html">Machines</a><a href="applications.html" aria-current="page">Applications</a>
               <a href="brands.html">Brands</a>
               <a href="about.html">About</a>
               <a href="contact.html">Contact</a>
             </nav>
             <div class="curtain-preview" aria-hidden="true"></div>
-            <a class="curtain-panel-quote" href="contact.html#quote">Request a quote <span aria-hidden="true">&nearr;</span></a>
+            <a class="curtain-panel-quote" href="contact.html#quote">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
           </div>
         </div>
       </div>
     </details>
-    <a class="curtain-header-quote" href="contact.html#quote">Request a quote <span aria-hidden="true">&nearr;</span></a>
+    <a class="curtain-header-quote" href="contact.html#quote">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
   </div>
 </header>
 

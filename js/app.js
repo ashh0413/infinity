@@ -164,7 +164,7 @@
         '<div class="spec-card-visual"><img alt=""><span class="spec-image-note" hidden>Photo unavailable</span></div>' +
         '<div class="spec-card-content">' +
           '<div class="spec-header"><span class="kind" id="sm-kind"></span><h2 id="sm-name"></h2><p id="sm-blurb"></p></div>' +
-        '<div class="spec-footer"><a class="demo-text-link" id="sm-detail" href="products.html">Full machine details</a><a class="btn" id="sm-btn" href="contact.html">Request a quote <span aria-hidden="true">↗</span></a></div>' +
+        '<div class="spec-footer"><a class="demo-text-link" id="sm-detail" href="products.html">Full machine details</a><a class="btn" id="sm-btn" href="contact.html">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a></div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(modal);
@@ -429,7 +429,7 @@
         : "contact.html?interest=" + encodeURIComponent(brand.name);
       const label = count ? "Browse " + brand.name + " catalogue entries" : "Enquire about " + brand.name;
       return '<article class="brand"><h3>' + brand.name + '</h3><div><p class="line">' + brand.line + '</p><p>' +
-        brand.note + '</p></div><a href="' + route + '">' + label + ' <span aria-hidden="true">↗</span></a></article>';
+        brand.note + '</p></div><a href="' + route + '">' + label + ' <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a></article>';
     }).join("");
   }
 

@@ -30,8 +30,8 @@
 @media(prefers-reduced-motion:no-preference){.opening.intro-motion .masthead-part{animation:soft-title 2.4s cubic-bezier(.2,.65,.25,1) both}.opening.intro-motion .masthead-part:nth-child(2){animation-delay:.22s}.opening.intro-motion .masthead-part:nth-child(3){animation-delay:.44s}@keyframes soft-title{from{opacity:.24;filter:blur(5px);transform:translateY(.17em)}to{opacity:1;filter:blur(0);transform:none}}}
 @media(hover:hover) and (pointer:fine){.machine-gallery.tracking .drag-cursor{display:flex}.tracking .machine-track,.tracking .machine-track a{cursor:none}}
 
-.material-story::before {background-image:url('../assets/img/curated/inks_print.jpg')}
-.photo-ending::before {background-image:linear-gradient(180deg,#20140f99, #27160c59 48%, #20140fba),url('../assets/img/curated/textile_fashion.jpg')}
+.material-story::before {background-image:url('../assets/img/curated/uv_acrylic.jpg')}
+.photo-ending::before {background-image:linear-gradient(180deg,#20140f99, #27160c59 48%, #20140fba),url('../assets/img/curated/facility_hall.jpg')}
 .arrival:not([hidden]) {position:fixed;inset:0;z-index:10000;background:#f4f0e8;color:#493b30;display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
 .arrival-count {position:absolute;bottom:8%;font-size:clamp(64px,13vw,210px);line-height:1;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
 .arrival-signature {display:grid;justify-items:center;gap:4svh;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s}

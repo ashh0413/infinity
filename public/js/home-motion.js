@@ -25,7 +25,16 @@
 
   const arrival = document.querySelector(".arrival");
   const count = arrival.querySelector(".arrival-count");
-  if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+  const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+  let showIntro = !document.documentElement.hasAttribute("data-page-arrival")
+    && navigationType !== "back_forward";
+  try {
+    showIntro = showIntro && (navigationType === "reload" || !sessionStorage.getItem("infinity-home-intro-seen"));
+    sessionStorage.setItem("infinity-home-intro-seen", "1");
+  } catch {
+    // Reload and traversal checks still apply when browser storage is unavailable.
+  }
+  if (showIntro) {
     arrival.hidden = false;
     let elapsed = 0;
     let previousFrame;

@@ -157,7 +157,7 @@ body > header.curtain-header {
   padding: .025em 0 .065em;
   border: 0;
   color: var(--curtain-ink) !important;
-  font: 300 clamp(34px, 4.7vw, 80px)/1.04 "Segoe UI", sans-serif !important;
+  font: 300 clamp(30px, 4.1vw, 66px)/1.04 "Segoe UI", sans-serif !important;
   letter-spacing: -.065em !important;
   text-transform: uppercase !important;
   text-decoration: none;
@@ -277,7 +277,7 @@ body > header.curtain-header {
   .curtain-inner { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; gap: 20px; }
   .curtain-panel { min-height: 0; }
   .curtain-preview { display: none; }
-  .curtain-inner > nav > a { min-height: 53px; font-size: clamp(36px, 10vw, 60px) !important; }
+  .curtain-inner > nav > a { min-height: 44px; font-size: clamp(28px, 7.5vw, 42px) !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .curtain-menu *, .curtain-menu *::before, .curtain-menu *::after {
@@ -299,6 +299,41 @@ body > header.curtain-header {
 .curtain-inner > nav {display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:.25em clamp(12px,1.6vw,28px)}
 .curtain-inner > nav > a {text-transform:uppercase!important}
 @media(min-width:700px){
- .curtain-panel {min-height:min(48vw,calc(100svh - var(--curtain-height)))}
- .curtain-inner {grid-template-columns:minmax(0,1fr) minmax(0,25%);column-gap:5%;padding-block:clamp(32px,4vw,72px) 24px}
+ .curtain-panel {min-height:min(28vw,calc(100svh - var(--curtain-height)))}
+ .curtain-inner {grid-template-columns:minmax(0,1fr) minmax(0,25%);column-gap:5%;padding-block:clamp(18px,2vw,32px) 16px}
+}
+
+.page-wipe {position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#4b3c30;color:#f5f0e8;pointer-events:none}
+.page-wipe span {font:300 clamp(42px,5vw,96px)/1 "Segoe UI",sans-serif;letter-spacing:-.055em}
+.page-wipe.cover {animation:wipe-cover .9s cubic-bezier(.45,0,.2,1) both}
+.page-wipe.uncover {animation:wipe-uncover .9s cubic-bezier(.65,0,.25,1) both}
+.page-wipe.back,.page-wipe.forward {animation:wipe-traverse 1.78s cubic-bezier(.45,0,.25,1) both}
+.page-wipe.back {animation-direction:reverse}
+@keyframes wipe-cover {from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@keyframes wipe-uncover {from{transform:translateY(0)}to{transform:translateY(100%)}}
+@keyframes wipe-traverse {0%{transform:translateY(-100%)}47%,53%{transform:translateY(0)}100%{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.page-wipe{display:none}}
+
+@media (prefers-reduced-motion:no-preference) and (pointer:fine) {
+  @view-transition {navigation:auto}
+  ::view-transition {
+    background: #4b3c30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 110'%3E%3Ctext x='180' y='78' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='80' font-weight='300' letter-spacing='-4' fill='%23f5f0e8'%3EINFINITY%3C/text%3E%3C/svg%3E") center / clamp(200px,25vw,430px) auto no-repeat;
+  }
+  ::view-transition-group(root) {animation:none}
+  ::view-transition-image-pair(root) {isolation:auto}
+  ::view-transition-old(root), ::view-transition-new(root) {mix-blend-mode:normal;animation-duration:1.65s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  ::view-transition-old(root) {animation-name:sheet-cover-old}
+  ::view-transition-new(root) {animation-name:sheet-reveal-new}
+  @keyframes sheet-cover-old {0%{clip-path:inset(0)}46%,100%{clip-path:inset(100% 0 0)}}
+  @keyframes sheet-reveal-new {0%,54%{clip-path:inset(0 0 100%)}100%{clip-path:inset(0)}}
+}
+
+.round-arrow {display:inline-block;vertical-align:middle;width:1.55em;height:1.55em;flex:none}
+.round-arrow circle {fill:currentColor}
+.round-arrow path {stroke:var(--arrow-stroke,#fffaf1);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.opening,.photo-ending,.signal-link {--arrow-stroke:#2f241c}
+.feature-arrow .round-arrow {width:100%;height:100%;display:block;--arrow-stroke:#fffaf1}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+ html.touch-arrival::after {content:"INFINITY";position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#4b3c30;color:#f5f0e8;font:300 clamp(42px,5vw,96px)/1 "Segoe UI",sans-serif;letter-spacing:-.055em;pointer-events:none}
+ .page-wipe {will-change:transform}
 }

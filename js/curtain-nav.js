@@ -24,6 +24,10 @@
   summary.setAttribute("aria-controls", panel.id);
 
   const previews = {
+    "index.html": {
+      photo: "assets/img/home/uv-printing-hero-640.webp",
+      caption: "Infinity Digital Solutions",
+    },
     "applications.html": {
       photo: "assets/img/products/uv/docan-h1000-gallery.webp",
       caption: "Find equipment by print or cutting application",
@@ -251,6 +255,9 @@
 // Ease vertical wheel input on the document. Nested scrolling surfaces retain native input.
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const home = document.body.classList.contains("showroom");
+  const wheelScale = home ? .22 : .48;
+  const easing = home ? .045 : .09;
   let frame = 0;
   let target = 0;
   let last = 0;
@@ -261,7 +268,7 @@
   function advance() {
     if (Math.abs(scrollY - last) > 2 || reduced.matches) return stop();
     const distance = target - scrollY;
-    const step = Math.sign(distance) * Math.max(1, Math.abs(distance) * .09);
+    const step = Math.sign(distance) * Math.max(1, Math.abs(distance) * easing);
     window.scrollTo({top: Math.abs(distance) <= 1 ? target : scrollY + step, behavior:"instant"});
     last = scrollY;
     if (Math.abs(target - last) > 1) frame = requestAnimationFrame(advance);
@@ -278,9 +285,82 @@
     const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
     const limit = document.scrollingElement.scrollHeight - document.documentElement.clientHeight;
     event.preventDefault();
-    target = Math.max(0, Math.min(limit, (frame ? target : scrollY) + event.deltaY * units * .48));
+    target = Math.max(0, Math.min(limit, (frame ? target : scrollY) + event.deltaY * units * wheelScale));
     if (!frame) { last = scrollY; frame = requestAnimationFrame(advance); }
   }, {passive:false});
   for (const type of ["pointerdown","touchstart","keydown","pagehide"]) window.addEventListener(type, stop, {passive:true});
   document.addEventListener("site:lock-scroll", stop);
+})();
+
+// Ordinary links cover the outgoing page. History traversal can also restore a cached document.
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  // Native document transitions retain the outgoing snapshot during history traversal.
+  if (!matchMedia("(pointer: coarse)").matches && "CSSViewTransitionRule" in window && "onpagereveal" in window) {
+    if (document.referrer && new URL(document.referrer).origin === location.origin &&
+        performance.getEntriesByType("navigation")[0]?.type !== "reload") {
+      document.documentElement.dataset.pageArrival = "";
+    }
+    return;
+  }
+  const key = "infinity-page-destination";
+  const layer = document.createElement("div");
+  layer.className = "page-wipe";
+  layer.setAttribute("aria-hidden", "true");
+  layer.innerHTML = "<span>INFINITY</span>";
+  let busy = false;
+  let timer;
+  function reset() {
+    clearTimeout(timer);
+    layer.remove();
+    layer.className = "page-wipe";
+    busy = false;
+  }
+  function show(mode) {
+    layer.className = "page-wipe " + mode;
+    document.body.append(layer);
+  }
+  function arrive(mode) {
+    document.documentElement.dataset.pageArrival = "";
+    if (reduced.matches) return;
+    show(mode);
+    document.documentElement.classList.remove("touch-arrival");
+    timer = setTimeout(reset, mode === "uncover" ? 900 : 1780);
+  }
+  const type = performance.getEntriesByType("navigation")[0]?.type;
+  let expected = false;
+  try {
+    expected = sessionStorage.getItem(key) === location.href;
+    sessionStorage.removeItem(key);
+  } catch {}
+  if ((expected && type !== "reload") || type === "back_forward") arrive("uncover");
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link || reduced.matches || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    const dest = new URL(link.href);
+    if (dest.origin !== location.origin || !/\/(?:[^/]*\.html)?$/.test(dest.pathname) ||
+        (dest.pathname === location.pathname && dest.search === location.search && dest.hash)) return;
+    event.preventDefault();
+    if (busy) return;
+    reset();
+    busy = true;
+    show("cover");
+    timer = setTimeout(() => {
+      try { sessionStorage.setItem(key, dest.href); } catch {}
+      location.assign(dest.href);
+    }, 900);
+  });
+  window.addEventListener("pagehide", event => {
+    reset();
+    if (event.persisted && !reduced.matches && matchMedia("(pointer: coarse)").matches)
+      document.documentElement.classList.add("touch-arrival");
+  });
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    reset();
+    arrive("uncover");
+  });
 })();
