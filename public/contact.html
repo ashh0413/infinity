@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=light2">
-<link rel="stylesheet" href="css/curtain-nav.css?v=touch3">
-<script src="js/curtain-nav.js?v=touch3" defer></script>
-<link rel="stylesheet" href="css/demo.css?v=3">
+<link rel="stylesheet" href="css/curtain-nav.css?v=menu4">
+<script src="js/curtain-nav.js?v=menu4" defer></script>
+<link rel="stylesheet" href="css/demo.css?v=quote4">
 <script>
   // Cover a returning touch page before its first paint.
   if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
@@ -35,6 +35,7 @@
     } catch {}
   }
 </script>
+<link rel="icon" type="image/svg+xml" href="assets/img/infinity-mark.svg">
 </head>
 <body>
 <a href="#content" class="demo-skip">Skip to content</a>
@@ -54,7 +55,6 @@
               <a href="contact.html" aria-current="page">Contact</a>
             </nav>
             <div class="curtain-preview" aria-hidden="true"></div>
-            <a class="curtain-panel-quote" href="contact.html#quote">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
           </div>
         </div>
       </div>
@@ -85,7 +85,7 @@
     </div>
 
     <div class="form contact-form-card" id="quote">
-      <h2 class="contact-heading">Prepare your enquiry.</h2>
+      <h2 class="contact-heading">Request a quote</h2>
       <form id="quote-form" hidden>
         <div class="quote-identity">
           <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
@@ -105,7 +105,7 @@
           </select>
         </div>
         <div class="field"><label for="msg">What do you need? <small>Optional</small></label><textarea id="msg" name="msg" rows="4" maxlength="1200" placeholder="Material, finished size and run volume"></textarea></div>
-        <button class="btn" type="submit">Prepare enquiry</button>
+        <button class="btn" type="submit">Review enquiry draft</button>
       </form>
       <noscript><p><a href="mailto:marketing@infinitydigitalsolutions.com">Email Infinity</a> to request a quote.</p></noscript>
       <section id="quote-draft" class="quote-draft" aria-labelledby="quote-draft-title" hidden>

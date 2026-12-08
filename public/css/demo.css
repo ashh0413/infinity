@@ -211,3 +211,30 @@
 .family-shelf > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
 .family-shelf a {display:grid;background:#e8e2d6;color:inherit;padding:18px;font-size:clamp(18px,2vw,28px);letter-spacing:-.04em}
 .family-shelf img {width:100%;height:clamp(140px,18vw,290px);object-fit:contain;mix-blend-mode:multiply}
+
+#quote.contact-form-card {
+  scroll-margin-top: 5rem;
+  padding: clamp(22px, 4vw, 54px) !important;
+  background: #eee8de !important;
+  border: 0 !important;
+  border-top: 2px solid #594737 !important;
+  border-radius: 0 !important;
+}
+#quote .contact-heading {
+  margin: 0 0 .75em;
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+  font-weight: 400;
+}
+#quote .field { margin-bottom: 18px; }
+#quote .field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 46px;
+  background: #fffdf9 !important;
+  border-color: #afa394 !important;
+  font-size: 16px !important;
+}
+#quote .field :focus-visible { outline: 2px solid #594737; outline-offset: 2px; }
+#quote-form > button { border-radius: 100px !important; }
+#quote-feedback { margin-top: 1.2rem; }

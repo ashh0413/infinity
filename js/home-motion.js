@@ -67,10 +67,19 @@
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const companyMotion = ["--company-title-shift", "--company-image-shift", "--company-inset-shift", "--company-copy-shift"];
 
+  const quoteStage = document.querySelector(".quote-stage");
+
   function paintScroll() {
     raf = 0;
     if (reduce.matches) return;
     const viewport = innerHeight;
+    if (quoteStage) {
+      const bounds = quoteStage.getBoundingClientRect();
+      if (bounds.top < viewport && bounds.bottom > 0) {
+        const depth = clamp((viewport - bounds.top) / (viewport + bounds.height), 0, 1) - .5;
+        quoteStage.style.setProperty("--depth", depth.toFixed(4));
+      }
+    }
     const hero = opening.getBoundingClientRect();
     if (hero.bottom > 0) {
       const progress = clamp(-hero.top / Math.max(1, hero.height - viewport), 0, 1);

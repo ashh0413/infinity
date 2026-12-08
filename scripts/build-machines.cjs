@@ -148,10 +148,10 @@ function buildPage(product, spec, imgMissing, products) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
-<link rel="icon" href="${rel("assets/img/logo-square.jpg")}">
+<link rel="icon" type="image/svg+xml" href="${rel("assets/img/infinity-mark.svg")}">
 <link rel="stylesheet" href="${rel("css/style.css?v=light2")}">
-<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=touch3")}">
-<script src="${rel("js/curtain-nav.js?v=touch3")}" defer></script>
+<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=menu4")}">
+<script src="${rel("js/curtain-nav.js?v=menu4")}" defer></script>
 <link rel="stylesheet" href="${rel("css/demo.css?v=3")}">
 <script>
   // Cover a returning touch page before its first paint.
@@ -181,7 +181,6 @@ function buildPage(product, spec, imgMissing, products) {
               <a href="${rel("contact.html")}">Contact</a>
             </nav>
             <div class="curtain-preview" aria-hidden="true"></div>
-            <a class="curtain-panel-quote" href="${rel("contact.html") + "#quote"}">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
           </div>
         </div>
       </div>

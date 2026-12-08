@@ -253,21 +253,7 @@ body > header.curtain-header {
   transition-duration: 100ms;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .curtain-visible .curtain-inner > nav > a {
-    animation: curtain-link-in 280ms var(--curtain-settle) backwards;
-    animation-delay: calc(140ms + var(--curtain-order, 0) * 35ms);
-  }
-  .curtain-inner > nav > a:nth-child(2) { --curtain-order: 1; }
-  .curtain-inner > nav > a:nth-child(3) { --curtain-order: 2; }
-  .curtain-inner > nav > a:nth-child(4) { --curtain-order: 3; }
-  .curtain-inner > nav > a:nth-child(5) { --curtain-order: 4; }
-  .curtain-visible .curtain-inner > nav > a:focus-visible { animation: none; }
-  @keyframes curtain-link-in {
-    from { transform: translateY(12px); clip-path: inset(0 0 100% 0); }
-    to { clip-path: inset(0); }
-  }
-}
+
 
 @media (max-width: 699px) {
   :root { --curtain-height: 56px; --curtain-padding: 16px; }
@@ -337,3 +323,6 @@ body > header.curtain-header {
  html.touch-arrival::after {content:"INFINITY";position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#4b3c30;color:#f5f0e8;font:300 clamp(42px,5vw,96px)/1 "Segoe UI",sans-serif;letter-spacing:-.055em;pointer-events:none}
  .page-wipe {will-change:transform}
 }
+a .roll-window { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; max-width: 100%; }
+a .roll-window > span { display: block; }
+a .roll-window > [aria-hidden] { position: absolute; inset: 100% 0 auto; pointer-events: none; }

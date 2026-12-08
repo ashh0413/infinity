@@ -6,8 +6,8 @@
   const panel = menu.querySelector(".curtain-panel");
   const scrim = menu.querySelector(".curtain-scrim");
   const preview = menu.querySelector(".curtain-preview");
-  const lastLink = panel.querySelector(".curtain-panel-quote");
   const links = [...panel.querySelectorAll("nav a")];
+  const lastLink = links[links.length - 1];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
   const compact = window.matchMedia("(max-width: 699px)");
@@ -363,4 +363,38 @@
     reset();
     arrive("uncover");
   });
+})();
+
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function roll(event) {
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.closest(".curtain-menu") || reduced.matches || link.contains(event.relatedTarget)) return;
+    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    const labels = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.textContent.trim() && !node.parentElement.closest("svg, [aria-hidden=true], .roll-window, p")) labels.push(node);
+    }
+    for (const node of labels) {
+      const clip = document.createElement("span");
+      clip.className = "roll-window";
+      const face = document.createElement("span");
+      const duplicate = document.createElement("span");
+      duplicate.setAttribute("aria-hidden", "true");
+      duplicate.textContent = node.textContent.trim();
+      node.replaceWith(clip);
+      face.append(node);
+      clip.append(face, duplicate);
+    }
+    for (const clip of link.querySelectorAll(".roll-window")) {
+      for (const face of clip.children) {
+        face.getAnimations().forEach(animation => animation.cancel());
+        face.animate([{transform: "translateY(0)"}, {transform: "translateY(-100%)"}],
+          {duration: 420, easing: "cubic-bezier(.22,.7,.25,1)"});
+      }
+    }
+  }
+  document.addEventListener("pointerover", roll);
+  document.addEventListener("focusin", roll);
 })();
