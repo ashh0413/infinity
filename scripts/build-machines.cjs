@@ -159,19 +159,9 @@ function buildPage(product, spec, imgMissing, products) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="${rel("assets/img/infinity-mark.svg")}">
 <link rel="stylesheet" href="${rel("css/style.css?v=light2")}">
-<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=review6")}">
-<script src="${rel("js/curtain-nav.js?v=review6")}" defer></script>
+<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=direct-scroll")}">
+<script src="${rel("js/curtain-nav.js?v=direct-scroll")}" defer></script>
 <link rel="stylesheet" href="${rel("css/demo.css?v=review6")}">
-<script>
-  // Cover a returning touch page before its first paint.
-  if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
-    try {
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav?.type === "back_forward" || (nav?.type !== "reload" && sessionStorage.getItem("infinity-page-destination") === location.href))
-        document.documentElement.classList.add("touch-arrival");
-    } catch {}
-  }
-</script>
 <link rel="stylesheet" href="${rel("css/showroom.css?v=2")}">
 <link rel="stylesheet" href="${rel("css/machine-detail.css?v=2")}">
 </head>
@@ -180,6 +170,7 @@ function buildPage(product, spec, imgMissing, products) {
 <header class="curtain-header">
   <div class="curtain-bar">
     <a class="curtain-brand" href="${rel("index.html")}" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
+    <a class="curtain-header-quote" href="${rel("contact.html") + "#quote"}">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
     <details class="curtain-menu">
       <summary><span class="curtain-menu-label">Menu</span><span class="curtain-close-label">Close</span><span class="curtain-icon" aria-hidden="true"></span></summary>
       <div class="curtain-layer">
@@ -196,7 +187,6 @@ function buildPage(product, spec, imgMissing, products) {
         </div>
       </div>
     </details>
-    <a class="curtain-header-quote" href="${rel("contact.html") + "#quote"}">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
   </div>
 </header>
 

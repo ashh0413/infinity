@@ -84,7 +84,7 @@
     }
     track.addEventListener("focusin", updatePlayback);
     track.addEventListener("focusout", () => queueMicrotask(updatePlayback));
-    track.addEventListener("wheel", () => {
+    window.addEventListener("wheel", () => {
       manualUntil = performance.now() + 900;
     }, { passive: true });
     reduced.addEventListener("change", updatePlayback);

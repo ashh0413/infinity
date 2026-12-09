@@ -12,8 +12,6 @@ html body nav,html body button { font-size:clamp(.875rem,.98vw,1rem); }
   --curtain-signal: #9e381e;
   --curtain-height: 64px;
   --curtain-padding: clamp(20px, 2.3vw, 44px);
-  --curtain-settle: cubic-bezier(.22, 1, .36, 1);
-  --curtain-sheet: cubic-bezier(.76, 0, .24, 1);
 }
 
 body > header.curtain-header {
@@ -40,7 +38,7 @@ body > header.curtain-header {
 
 .curtain-bar {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 10px;
   min-height: calc(var(--curtain-height) - 1px);
@@ -84,7 +82,7 @@ body > header.curtain-header {
 }
 
 .curtain-menu { display: block; }
-.curtain-region { justify-self: center; }
+.curtain-region, .curtain-bar > .curtain-menu { justify-self: end; }
 .curtain-menu summary { list-style: none; cursor: pointer; }
 .curtain-menu summary::-webkit-details-marker { display: none; }
 .curtain-close-label,
@@ -113,7 +111,6 @@ body > header.curtain-header {
   position: absolute;
   inset: 0;
   background: rgb(247 244 237 / .72);
-  backdrop-filter: blur(3px);
   touch-action: none;
 }
 .curtain-panel {
@@ -163,7 +160,7 @@ body > header.curtain-header {
   text-decoration: none;
   text-underline-offset: .11em;
   text-decoration-thickness: from-font;
-  transition: color 180ms ease, transform 180ms var(--curtain-settle), opacity 180ms ease, filter 180ms ease;
+  transition: color 150ms ease;
 }
 .curtain-inner > nav > a[aria-current="page"],
 .curtain-inner > nav > a:focus-visible,
@@ -193,10 +190,10 @@ body > header.curtain-header {
 .curtain-preview-entry {
   grid-area: 1 / 1;
   margin: 0;
-  transition: opacity 160ms ease, filter 160ms ease;
+  transition: opacity 150ms ease;
 }
 .curtain-preview-entry.is-entering { opacity: 0; }
-.curtain-preview-entry.is-leaving { opacity: 0; filter: blur(1.2px); }
+.curtain-preview-entry.is-leaving { opacity: 0; }
 .curtain-preview-frame {
   position: relative;
   display: grid;
@@ -204,10 +201,7 @@ body > header.curtain-header {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #e3e8e6;
-  clip-path: inset(0);
-  transition: clip-path 230ms var(--curtain-settle);
 }
-.curtain-preview-entry.is-entering .curtain-preview-frame { clip-path: inset(0 0 0 18%); }
 .curtain-preview-frame img {
   position: absolute;
   inset: 7%;
@@ -238,22 +232,12 @@ body > header.curtain-header {
 }
 
 /* These transitions apply only when the controller can finish the close. */
-.curtain-menu[data-enhanced] .curtain-panel {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 260ms var(--curtain-sheet);
+.curtain-menu[data-enhanced] :is(.curtain-panel, .curtain-scrim) {
+  opacity: 0;
+  transition: opacity 150ms ease;
 }
-.curtain-menu[data-enhanced].curtain-visible .curtain-panel {
-  clip-path: inset(0);
-  transition-duration: 560ms;
-}
-.curtain-menu[data-enhanced] .curtain-scrim { opacity: 0; transition: opacity 180ms ease; }
-.curtain-menu[data-enhanced].curtain-visible .curtain-scrim { opacity: 1; }
-.curtain-menu[data-enhanced] .curtain-panel:focus-within {
-  clip-path: inset(0);
-  transition-duration: 100ms;
-}
-
-
+.curtain-menu[data-enhanced].curtain-visible :is(.curtain-panel, .curtain-scrim),
+.curtain-menu[data-enhanced] .curtain-panel:focus-within { opacity: 1; }
 
 @media (max-width: 699px) {
   :root { --curtain-height: 56px; --curtain-padding: 16px; }
@@ -270,14 +254,6 @@ body > header.curtain-header {
     animation-duration: 0s !important;
     transition-duration: 0s !important;
   }
-  .curtain-preview-entry.is-entering .curtain-preview-frame { clip-path: none; }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .curtain-visible nav:has(> a:hover) > a:not(:hover,:focus-visible) {
-    filter:blur(3px);
-    opacity:.55;
-  }
 }
 
 .curtain-menu summary {gap:5px;font-weight:400;text-transform:uppercase}
@@ -289,29 +265,9 @@ body > header.curtain-header {
  .curtain-inner {grid-template-columns:minmax(0,1fr) minmax(0,25%);column-gap:5%;padding-block:clamp(18px,2vw,32px) 16px}
 }
 
-.page-wipe {position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;background:#4b3c30;color:#f5f0e8;pointer-events:none}
-.page-wipe span {font:300 clamp(42px,5vw,96px)/1 "Segoe UI",sans-serif;letter-spacing:-.055em}
-.page-wipe.cover {animation:wipe-cover .9s cubic-bezier(.45,0,.2,1) both}
-.page-wipe.uncover {animation:wipe-uncover .9s cubic-bezier(.65,0,.25,1) both}
-.page-wipe.back,.page-wipe.forward {animation:wipe-traverse 1.78s cubic-bezier(.45,0,.25,1) both}
-.page-wipe.back {animation-direction:reverse}
-@keyframes wipe-cover {from{transform:translateY(-100%)}to{transform:translateY(0)}}
-@keyframes wipe-uncover {from{transform:translateY(0)}to{transform:translateY(100%)}}
-@keyframes wipe-traverse {0%{transform:translateY(-100%)}47%,53%{transform:translateY(0)}100%{transform:translateY(100%)}}
-@media(prefers-reduced-motion:reduce){.page-wipe{display:none}}
-
-@media (prefers-reduced-motion:no-preference) and (pointer:fine) {
-  @view-transition {navigation:auto}
-  ::view-transition {
-    background: #4b3c30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 110'%3E%3Ctext x='180' y='78' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='80' font-weight='300' letter-spacing='-4' fill='%23f5f0e8'%3EINFINITY%3C/text%3E%3C/svg%3E") center / clamp(200px,25vw,430px) auto no-repeat;
-  }
-  ::view-transition-group(root) {animation:none}
-  ::view-transition-image-pair(root) {isolation:auto}
-  ::view-transition-old(root), ::view-transition-new(root) {mix-blend-mode:normal;animation-duration:1.65s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.45,0,.25,1)}
-  ::view-transition-old(root) {animation-name:sheet-cover-old}
-  ::view-transition-new(root) {animation-name:sheet-reveal-new}
-  @keyframes sheet-cover-old {0%{clip-path:inset(0)}46%,100%{clip-path:inset(100% 0 0)}}
-  @keyframes sheet-reveal-new {0%,54%{clip-path:inset(0 0 100%)}100%{clip-path:inset(0)}}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }
 }
 
 .round-arrow {display:inline-block;vertical-align:middle;width:1.55em;height:1.55em;flex:none}
@@ -319,16 +275,8 @@ body > header.curtain-header {
 .round-arrow path {stroke:var(--arrow-stroke,#fffaf1);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .opening,.photo-ending,.signal-link {--arrow-stroke:#2f241c}
 .feature-arrow .round-arrow {width:100%;height:100%;display:block;--arrow-stroke:#fffaf1}
-@media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
- html.touch-arrival::after {content:"INFINITY";position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#4b3c30;color:#f5f0e8;font:300 clamp(42px,5vw,96px)/1 "Segoe UI",sans-serif;letter-spacing:-.055em;pointer-events:none}
- .page-wipe {will-change:transform}
-}
-a .roll-window { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; max-width: 100%; }
-a .roll-window > span { display: block; }
-a .roll-window > [aria-hidden] { position: absolute; inset: 100% 0 auto; pointer-events: none; }
 @media (max-width: 699px) {
   .curtain-bar { grid-template-columns: 1fr auto; }
-  .curtain-region, .curtain-bar > .curtain-menu { justify-self: end; }
 }
 :root body > footer.site-footer {
   display: grid;
