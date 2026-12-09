@@ -1,13 +1,13 @@
 /* Infinity Digital Solutions catalogue. All models sourced from infinitydigitalsolutions.com. */
 
 var BRANDS = [
-  { name: "DOCAN",    line: "UV flatbed · hybrid · roll-to-roll", note: "H-series flatbeds, FRT flatbeds, FR hybrids and R-series roll-to-roll UV printers." },
-  { name: "Mimaki",   line: "UV · eco-solvent · print & cut", note: "UCJV, CJV and JV roll equipment and UJF benchtop flatbeds." },
-  { name: "Revotech", line: "Heavy-duty eco-solvent & solvent", note: "KM1024i and KM512i 3.2 m wide-format roll printers." },
-  { name: "Konica",   line: "Printhead platforms", note: "The 512i-8H production printer uses Konica printheads." },
-  { name: "Xaar",     line: "Print heads", note: "Replacement heads and print-shop spares." },
-  { name: "Infiniti", line: "Wide-format solvent printers", note: "MINI 3200 and 3200 AT Plus flex printers." },
-  { name: "IDS",      line: "Infinity equipment", note: "UV flatbeds, UV DTF, garment, CNC routers, fiber/CO2 lasers and finishing systems." }
+  { name: "DOCAN",    catalogue: "https://www.docan.net/en-us/printers/printers", line: "UV flatbed · hybrid · roll-to-roll", note: "H-series flatbeds, FRT flatbeds, FR hybrids and R-series roll-to-roll UV printers." },
+  { name: "Mimaki",   catalogue: "https://india.mimaki.com/product/", line: "UV · eco-solvent · print & cut", note: "UCJV, CJV and JV roll equipment and UJF benchtop flatbeds." },
+  { name: "Revotech", catalogue: "https://cusink-printer.com/products.html", line: "Heavy-duty eco-solvent & solvent", note: "KM1024i and KM512i 3.2 m wide-format roll printers." },
+  { name: "Konica",   catalogue: "https://www.konicaminolta.com/global-en/inkjethead/support/catalog_download/", line: "Printhead platforms", note: "The 512i-8H production printer uses Konica printheads." },
+  { name: "Xaar",     catalogue: "https://www.xaar.com/products/printheads/", line: "Print heads", note: "Replacement heads and print-shop spares." },
+  { name: "Infiniti", catalogue: "https://en.fyunion.com/down/", line: "Wide-format solvent printers", note: "MINI 3200 and 3200 AT Plus flex printers." },
+  { name: "IDS",      catalogue: "https://www.infinitydigitalsolutions.com/", line: "Infinity equipment", note: "UV flatbeds, UV DTF, garment, CNC routers, fiber/CO2 lasers and finishing systems." }
 ];
 
 var P = "assets/img/products/";

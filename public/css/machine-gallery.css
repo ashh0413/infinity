@@ -78,3 +78,20 @@
   .opening .opening-wrap { align-content: stretch; grid-template-rows: auto 1fr; }
   .opening .opening-line { align-self: end; padding-bottom: 2svh; }
 }
+
+.gallery-heading .gallery-playback:not([hidden]) {
+  flex: none;
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  padding: 8px 14px;
+  color: #473c32;
+  border-radius: 99px;
+  background: #f8f3ea;
+  font: inherit;
+}
+.gallery-heading .gallery-playback:hover { background-color: #e4dbcc; }
+.gallery-heading .gallery-playback:focus-visible { outline: 2px solid #9e381e; outline-offset: 3px; }
+@media (max-width: 400px) {
+  .gallery-heading .gallery-playback:not([hidden]) { padding-inline: 10px; }
+}

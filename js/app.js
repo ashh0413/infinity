@@ -399,6 +399,16 @@
 
   const finder = document.getElementById("application-finder");
   if (finder) {
+    const printPass = document.querySelector(".application-print-pass");
+    if (printPass && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        printPass.classList.add("is-printing");
+        observer.disconnect();
+      }, { threshold: .5 });
+      observer.observe(printPass);
+    }
+
     const job = document.getElementById("job");
     const media = document.getElementById("media");
     const params = new URLSearchParams(location.search);
@@ -486,8 +496,13 @@
       const route = count ? "products.html?brand=" + encodeURIComponent(brand.name)
         : "contact.html?interest=" + encodeURIComponent(brand.name);
       const label = count ? "View machines" : "Ask about parts";
+      const catalogueLabel = brand.name === "IDS" ? "Infinity product range" : "Manufacturer catalogue";
+      const catalogue = brand.catalogue
+        ? '<a class="brand-catalogue" href="' + brand.catalogue + '" target="_blank" rel="noopener" aria-label="' + catalogueLabel + ' for ' + brand.name + ', opens in a new tab">' + catalogueLabel +
+          ' <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>'
+        : "";
       return '<article class="brand"><h3>' + brand.name + '</h3><div><p class="line">' + brand.line + '</p><p>' +
-        brand.note + '</p></div><a href="' + route + '" aria-label="' + label + ' for ' + brand.name + '">' + label + ' <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a></article>';
+        brand.note + '</p></div><div class="brand-actions"><a href="' + route + '" aria-label="' + label + ' for ' + brand.name + '">' + label + ' <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>' + catalogue + '</div></article>';
     }).join("");
   }
 
@@ -509,6 +524,12 @@
     if (application && !message.value) {
       message.value = "Application: " + application.name;
       if (application.media.includes(material)) message.value += "\nMaterial: " + material;
+      const sheetWidth = Number(params.get("sheetWidth"));
+      const sheetHeight = Number(params.get("sheetHeight"));
+      if (application.id === "rigid" && Number.isSafeInteger(sheetWidth) && sheetWidth > 0 &&
+        Number.isSafeInteger(sheetHeight) && sheetHeight > 0) {
+        message.value += "\nPanel size: " + sheetWidth + " × " + sheetHeight + " mm";
+      }
     }
     const draft = document.getElementById("quote-draft");
     const preview = document.getElementById("quote-preview");

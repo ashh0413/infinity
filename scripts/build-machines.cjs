@@ -82,6 +82,15 @@ function buildPage(product, spec, imgMissing, products) {
     ...(spec ? spec.rows : []),
     ["Price", "On request"]
   ];
+  const quickFacts = [
+    ["Print area", "Print size", "Maximum print width", "Print width", "Working area", "Working table", "Typical use"],
+    ["Ink technology", "Curing", "Laser power", "Spindle", "Printheads", "Printhead", "Printhead options", "Workflow", "Materials"]
+  ].map(labels => labels.map(label => spec?.rows.find(([key]) => key === label)).find(row => row)).filter(Boolean);
+  const quickFactsDl = quickFacts.length
+    ? '<dl class="model-facts">' + quickFacts.map(([label, value]) =>
+        '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>'
+      ).join("") + '</dl>'
+    : "";
   const guidance = (spec && spec.document)
     ? "These figures are from the model documentation. Confirm the offered configuration with Infinity."
     : (spec
@@ -92,7 +101,7 @@ function buildPage(product, spec, imgMissing, products) {
   const ogImage = product.img ? BASE + "/" + product.img : BASE + "/assets/img/logo-square.jpg";
 
   const figure = product.img
-    ? '<figure class="machine-stage" id="machine-stage"><img src="' + esc(imageSrc) + '" alt="' + esc(name) + '" width="800" height="500" loading="eager" decoding="async"></figure>'
+    ? '<figure class="machine-stage" id="machine-stage"><img src="' + esc(imageSrc) + '" alt="' + esc(name) + '" width="800" height="500" loading="eager" fetchpriority="high" decoding="async"><figcaption>' + esc(product.cat) + '</figcaption></figure>'
     : '<figure class="machine-stage" id="machine-stage"><div class="card-img card-img-unavailable">Photo unavailable</div></figure>';
 
   const alternatives = products.filter(other => other !== product && other.cat === product.cat).slice(0, 3);
@@ -163,6 +172,8 @@ function buildPage(product, spec, imgMissing, products) {
     } catch {}
   }
 </script>
+<link rel="stylesheet" href="${rel("css/showroom.css?v=2")}">
+<link rel="stylesheet" href="${rel("css/machine-detail.css?v=2")}">
 </head>
 <body>
 <a href="#content" class="demo-skip">Skip to content</a>
@@ -192,16 +203,19 @@ function buildPage(product, spec, imgMissing, products) {
 <main id="content" tabindex="-1" class="demo-main">
   <div class="wrap">
     <nav class="demo-breadcrumb" aria-label="Breadcrumb"><a href="${rel("products.html")}">Machines</a><span aria-current="page">${esc(name)}</span></nav>
-    <article id="machine-detail">
+    <article id="machine-detail" class="model-showcase" data-family="${esc(FAMILY[product.cat])}">
       <div class="machine-intro">
         <div class="machine-copy">
           <h1 id="machine-name">${esc(name)}</h1>
-          <p id="machine-description" class="demo-lead">${esc(blurb)}</p>
-          <div class="demo-actions"><a id="machine-quote" class="btn" href="${quoteHref}">Request a quote</a><a id="machine-family" class="demo-text-link" href="${familyHref}">Browse this family</a></div>
+          <p id="machine-description" class="demo-lead">${esc(blurb)}</p>${quickFactsDl ? "\n          " + quickFactsDl : ""}
+          <div class="demo-actions">
+            <a id="machine-quote" class="btn" href="${quoteHref}">Request a quote</a>
+            <a class="model-spec-link" href="#spec-heading">View specifications</a>
+          </div>
         </div>
         ${figure}
       </div>
-      <section class="demo-sheet" aria-labelledby="spec-heading">
+      <section class="demo-sheet model-specifications" aria-labelledby="spec-heading">
         <div>
           <h2 id="spec-heading">Technical details</h2>
           <p id="machine-guidance">${esc(guidance)}</p>
@@ -214,6 +228,7 @@ function buildPage(product, spec, imgMissing, products) {
         <div class="demo-related" id="machine-related">
           <a class="demo-model-row" href="${quoteHref}">Get a quote for this machine</a>
           <a class="demo-model-row" href="${rel("applications.html")}">Find equipment by application</a>
+          <a class="demo-model-row" id="machine-family" href="${familyHref}">Browse ${esc(product.cat)} machines</a>
         </div>
       </section>
       ${relatedCards ? '<section class="family-shelf"><h2>More in ' + esc(product.cat) + '</h2><div>' + relatedCards + '</div></section>' : ''}
@@ -317,7 +332,7 @@ function main() {
   const { products, specs } = loadCatalogue();
 
   // slug collision check (fail fast if two products share a slug)
-  const slugs = products.map(slugOf);
+  const slugs = products.map(product => slugOf(product.name));
   const dupes = slugs.filter((v, i) => slugs.indexOf(v) !== i);
   if (dupes.length) {
     console.error("ABORT: duplicate slugs would collide:", dupes.join(", "));

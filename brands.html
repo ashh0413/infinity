@@ -36,6 +36,7 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/img/infinity-mark.svg">
 <link rel="stylesheet" href="css/studio.css?v=titles">
+<link rel="stylesheet" href="css/showroom.css?v=brand-directory">
 </head>
 <body>
 <a href="#content" class="demo-skip">Skip to content</a>
@@ -66,14 +67,14 @@
 <main class="studio" id="content" tabindex="-1">
 <section class="studio-page studio-lead brand-lead">
   <h1 class="studio-title">Brands</h1>
-  <div class="studio-spread"><img src="assets/img/curated/solvent_detail.jpg" alt="Production team working alongside equipment on a workshop floor" width="1200" height="800" decoding="async">
-    <div><p>Explore UV flatbeds, eco-solvent printers and CNC equipment. For inks or printheads, check compatibility with your model.</p><a class="studio-action" href="#brand-grid">Browse brands</a></div>
+  <div class="studio-spread"><img src="assets/img/curated/brands-showroom-640.webp" srcset="assets/img/curated/brands-showroom-640.webp 640w, assets/img/curated/brands-showroom-1200.webp 1200w" sizes="(max-width: 699px) 95vw, 56vw" width="1200" height="800" alt="Illustration of flatbed and roll-fed printing equipment in a showroom" decoding="async" fetchpriority="high">
+    <div><p>Explore UV flatbeds, eco-solvent printers and CNC equipment. For inks or printheads, check compatibility with your model.</p><a class="studio-action" href="#brand-directory">Browse brands</a></div>
   </div>
 </section>
 
-<section class="section brand-directory">
+<section class="section brand-directory" id="brand-directory" aria-labelledby="brand-directory-title">
   <div class="wrap">
-    <h2>Browse by brand</h2>
+    <h2 id="brand-directory-title">Browse by brand</h2>
     <div class="brand-grid" id="brand-grid"></div>
   </div>
 </section>
@@ -95,8 +96,8 @@
   </div>
 </footer>
 
-<script src="js/data.js?v=demo3"></script>
-<script src="js/app.js?v=review6"></script>
+<script src="js/data.js?v=brand-directory"></script>
+<script src="js/app.js?v=brand-directory"></script>
 
 </body>
 </html>
