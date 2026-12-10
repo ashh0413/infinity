@@ -26,7 +26,7 @@
       return;
     }
     if (lastFrame && now >= manualUntil) {
-      remainder += Math.min((now - lastFrame) / 1000, .05) * 35;
+      remainder += Math.min((now - lastFrame) / 1000, .05) * 40;
       const distance = Math.floor(remainder);
       remainder -= distance;
       const limit = track.scrollWidth - track.clientWidth;
@@ -84,7 +84,7 @@
     }
     track.addEventListener("focusin", updatePlayback);
     track.addEventListener("focusout", () => queueMicrotask(updatePlayback));
-    window.addEventListener("wheel", () => {
+    track.addEventListener("wheel", () => {
       manualUntil = performance.now() + 900;
     }, { passive: true });
     reduced.addEventListener("change", updatePlayback);

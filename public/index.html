@@ -24,61 +24,86 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/img/infinity-mark.svg">
-  <link rel="stylesheet" href="css/editorial-hero.css?v=direct-scroll">
-  <link rel="stylesheet" href="css/curtain-nav.css?v=direct-scroll">
-  <script src="js/curtain-nav.js?v=direct-scroll" defer></script>
-  <link rel="stylesheet" href="css/machine-gallery.css?v=direct-scroll">
-  <script src="js/machine-gallery.js?v=direct-scroll" defer></script>
+  <link rel="stylesheet" href="css/editorial-hero.css?v=classic-wordmark">
+  <link rel="stylesheet" href="css/curtain-nav.css?v=frosted-motion">
+  <script src="js/curtain-nav.js?v=frosted-motion" defer></script>
+  <link rel="stylesheet" href="css/machine-gallery.css?v=classic-wordmark">
+  <script src="js/home-motion.js?v=classic-wordmark" defer></script>
+  <script src="js/machine-gallery.js?v=gallery-speed" defer></script>
+<script>
+  // Cover a returning touch page before its first paint.
+  if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      if (nav?.type === "back_forward" || (nav?.type !== "reload" && sessionStorage.getItem("infinity-page-destination") === location.href))
+        document.documentElement.classList.add("touch-arrival");
+    } catch {}
+  }
+</script>
 <link rel="stylesheet" href="css/showroom.css?v=2">
 </head>
 <body class="showroom">
+  <div class="arrival" hidden aria-hidden="true">
+    <div class="arrival-wordmark"><span>IN</span><span>FIN</span><span>ITY</span></div>
+  </div>
   <a class="home-skip" href="#content">Skip to content</a>
   <header class="curtain-header"><div class="curtain-bar">
     <a class="curtain-brand" href="index.html" aria-current="page" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
-    <a class="curtain-header-quote" href="contact.html#quote">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
-    <details class="curtain-menu">
-      <summary><span class="curtain-menu-label">Menu</span><span class="curtain-close-label">Close</span><span class="curtain-icon" aria-hidden="true"></span></summary>
-      <div class="curtain-layer"><div class="curtain-scrim" aria-hidden="true"></div><div class="curtain-panel"><div class="curtain-inner">
-        <nav aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="products.html">Machines</a><a href="applications.html">Applications</a><a href="brands.html">Brands</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></nav>
-        <div class="curtain-preview" aria-hidden="true"></div>
-      </div></div></div>
-    </details>
+    <nav class="curtain-nav" aria-label="Primary">
+      <a href="products.html">Machines</a>
+      <a href="applications.html" class="curtain-applications">Applications</a>
+      <details class="curtain-more">
+        <summary>More <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></summary>
+        <div class="curtain-dropdown">
+          <a href="applications.html" class="curtain-dropdown-applications">Applications</a>
+          <a href="brands.html">Brands</a>
+          <a href="about.html">About us</a>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html#quote">Request a quote</a>
+        </div>
+      </details>
+    </nav>
   </div></header>
 
   <main id="content" tabindex="-1">
-    <section class="opening editorial-wrap" aria-labelledby="opening-title">
-      <div class="opening-copy">
-        <h1 id="opening-title">Industrial printing and cutting equipment</h1>
-        <p>UV printers, wide-format printers and cutting machines for signs, displays and textiles.</p>
-        <div class="opening-actions">
-          <a class="editorial-link signal-link" href="products.html">Browse machines</a>
-          <a class="editorial-link" href="contact.html#quote">Request a quote</a>
+    <section class="opening" aria-labelledby="opening-title">
+      <div class="opening-media" aria-hidden="true">
+        <picture class="opening-picture">
+          <source media="(max-width: 699px)" srcset="assets/img/home/uv-printing-hero-640.webp" width="640" height="800">
+          <img src="assets/img/home/uv-printing-hero-1672.webp" width="1672" height="941" alt="" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="opening-content">
+        <div class="opening-wrap">
+          <h1 class="masthead-mask" id="opening-title" aria-label="Infinity — UV printers, wide-format printers and cutting machines">
+            <span class="masthead-word" aria-hidden="true"><span class="masthead-part">IN</span><span class="masthead-part">FIN</span><span class="masthead-part">ITY</span></span>
+          </h1>
+          <div class="opening-line">
+            <p aria-hidden="true">UV printers, wide-format printers and cutting machines for signs, displays and textiles.</p>
+            <div class="opening-actions">
+              <a class="editorial-link outline-link" href="products.html">Explore machines <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
+              <a class="editorial-link opening-quote" href="contact.html#quote">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>
+            </div>
+          </div>
         </div>
+        <section class="opening-feature editorial-wrap" aria-labelledby="opening-feature-title">
+          <h2 id="opening-feature-title">UV flatbed printing</h2>
+          <a class="feature-machine" href="machines/docan-h1600m.html" aria-labelledby="feature-action feature-name">
+            <span class="feature-photo">
+              <img src="assets/img/products/uv/docan-h1600m-brochure-640.webp"
+                   srcset="assets/img/products/uv/docan-h1600m-brochure-640.webp 640w, assets/img/products/uv/docan-h1600m-brochure-1238.webp 1238w"
+                   sizes="(max-width: 699px) 90vw, 800px" width="1238" height="460"
+                   alt="DOCAN H1600M flatbed printer with its side-mounted controller" loading="lazy" decoding="async">
+              <span class="feature-arrow" aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span>
+            </span>
+            <span class="feature-details">
+              <span><strong id="feature-name">DOCAN H1600M</strong><span>UV flatbed printer</span></span>
+              <span id="feature-action">View machine</span>
+            </span>
+          </a>
+          <p>Print directly on glass, acrylic and rigid signage.</p>
+        </section>
       </div>
-      <picture class="opening-picture">
-        <source media="(max-width: 699px)" srcset="assets/img/home/uv-printing-hero-640.webp" width="640" height="800">
-        <img src="assets/img/home/uv-printing-hero-1672.webp" width="1672" height="941" alt="Close-up of a UV printhead over a printed panel" fetchpriority="high">
-      </picture>
-    </section>
-
-    <section class="opening-feature editorial-wrap" aria-labelledby="opening-feature-title">
-      <div>
-        <h2 id="opening-feature-title">UV flatbed printing</h2>
-        <p>Print directly on glass, acrylic and rigid signage.</p>
-      </div>
-      <a class="feature-machine" href="machines/docan-h1600m.html" aria-labelledby="feature-action feature-name">
-        <span class="feature-photo">
-          <img src="assets/img/products/uv/docan-h1600m-brochure-640.webp"
-               srcset="assets/img/products/uv/docan-h1600m-brochure-640.webp 640w, assets/img/products/uv/docan-h1600m-brochure-1238.webp 1238w"
-               sizes="(max-width: 699px) 90vw, 800px" width="1238" height="460"
-               alt="DOCAN H1600M flatbed printer with its side-mounted controller" loading="lazy" decoding="async">
-          <span class="feature-arrow" aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span>
-        </span>
-        <span class="feature-details">
-          <span><strong id="feature-name">DOCAN H1600M</strong><span>UV flatbed printer</span></span>
-          <span id="feature-action">View machine</span>
-        </span>
-      </a>
     </section>
 
     <section class="company editorial-wrap" aria-labelledby="company-title">
@@ -129,7 +154,7 @@
   </main>
 
   <footer class="site-footer">
-  <a class="footer-word" href="#content" aria-label="Infinity, back to top">INFINITY</a>
+  <div class="footer-word">INFINITY</div>
   <div class="site-footer-rail">
     <nav aria-label="Footer">
       <a href="products.html">Machines</a><a href="applications.html">Applications</a>
@@ -139,6 +164,17 @@
       <a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a>
       <a href="tel:+919811214579">+91 98112 14579</a>
       <a href="contact.html#location">Directions <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+    </div>
+    <div class="footer-display">
+      <div class="footer-text-size" hidden>
+        <label for="site-text-size">Text size</label>
+        <select id="site-text-size">
+          <option value="standard">Standard</option>
+          <option value="large">Larger</option>
+          <option value="largest">Largest</option>
+        </select>
+      </div>
+      <a href="#content">Back to top</a>
     </div>
   </div>
 </footer>
