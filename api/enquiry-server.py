@@ -6,8 +6,9 @@ Run:
 
 Behaviours (all verified locally, none require a host):
   * Serves public/ (the allowlisted build from scripts/build-public.py).
+  * Serves extensionless page URLs and redirects their old .html variants.
   * Applies the 301 rules in scripts/legacy-redirects.json
-    (old /machine.html?model=X deep links -> /machines/<slug>.html).
+    (old /machine.html?model=X deep links -> /machines/<slug>).
   * Unknown paths return a real HTTP 404 with the site's custom 404.html.
   * POST /api/enquiry — validated, rate-limited, idempotent lead capture
     into data/enquiries.jsonl (synthetic dev log; no live CRM).
@@ -90,10 +91,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(body)
 
-    def _redirect(self, location):
-        self.send_response(301)
+    def _redirect(self, location, status=301):
+        self.send_response(status)
         self.send_header("Location", location)
         self.send_header("Cache-Control", "max-age=0")
+        self.send_header("Content-Length", "0")
         self.end_headers()
 
     def _rate_limited(self, ip):
@@ -182,9 +184,9 @@ class Handler(BaseHTTPRequestHandler):
             records = [json.loads(line) for line in ENQUIRY_LOG.read_text(encoding="utf-8").splitlines() if line.strip()]
             self._send(200, json.dumps(records, ensure_ascii=False).encode("utf-8"))
             return
-        if path == "/machine.html":
+        if path.rstrip("/") in ("/machine", "/machine.html"):
             model = dict(parse_qsl(url.query)).get("model")
-            self._redirect(REDIRECT_TABLE.get(model, REDIRECT_TABLE.get(None, "/products.html")))
+            self._redirect(REDIRECT_TABLE.get(model, REDIRECT_TABLE.get(None, "/products")))
             return
         self.serve_static()
 
@@ -199,18 +201,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve_static(self):
         url = urlsplit(self.path)
-        rel = url.path.lstrip("/") or "index.html"
+        rel = url.path.strip("/") or "index.html"
+        if rel == "index":
+            rel = "index.html"
+        elif not Path(rel).suffix:
+            rel += ".html"
         target = (PUBLIC / rel).resolve()
         # path-traversal guard: must stay inside public/
-        inside = str(target).startswith(str(PUBLIC.resolve()))
-        if not inside:
-            target = None
-        if target is not None and target.is_dir():
-            target = target / "index.html"
-        if target is None or not target.is_file():
+        public_root = PUBLIC.resolve()
+        if not target.is_relative_to(public_root) or not target.is_file():
             html = PUBLIC / "404.html"
             self._send(404, html.read_bytes() if html.exists() else b"Not found", MIME[".html"])
             return
+        if target.suffix == ".html":
+            page = target.relative_to(public_root).as_posix()
+            canonical = "/" if page == "index.html" else "/" + page.removesuffix(".html")
+            if url.path != canonical:
+                self._redirect(canonical + ("?" + url.query if url.query else ""), status=308)
+                return
         data = target.read_bytes()
         self._send(200, data, MIME.get(target.suffix, "application/octet-stream"))
 

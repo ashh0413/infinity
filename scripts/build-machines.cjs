@@ -109,7 +109,7 @@ function relatedCard(product, spec) {
     ? `<img src="${esc(rel(product.img))}" alt="" loading="lazy" decoding="async">`
     : "Photo unavailable";
   return `<article class="equipment-card">
-          <a class="equipment-card-link" href="${slug}.html" aria-labelledby="related-${slug}">
+          <a class="equipment-card-link" href="/machines/${slug}" aria-labelledby="related-${slug}">
             <span class="equipment-card-media">${image}</span>
             <div class="equipment-card-copy">
               <h3 id="related-${slug}">${esc(product.name)}</h3>
@@ -129,8 +129,8 @@ function buildPage(product, specs, products) {
   const featured = slug === "docan-h1600m";
   const family = FAMILY[product.cat];
   const familyLabel = FAMILY_LABELS[family];
-  const familyHref = rel("products.html") + "#" + family;
-  const quoteHref = rel("contact.html") + "?interest=" + encodeURIComponent(name) + "#quote";
+  const familyHref = "/products" + "#" + family;
+  const quoteHref = "/contact" + "?interest=" + encodeURIComponent(name) + "#quote";
   const brandLabel = product.brand === "Konica" ? "Printhead platform" : "Brand";
   const specRows = [[brandLabel, product.brand], ["Process", product.cat], ...technicalRows];
   const curing = featured && firstFact(technicalRows, ["Drive & curing"])?.[1].match(/water-cooled UV LED/i)?.[0];
@@ -155,17 +155,17 @@ function buildPage(product, specs, products) {
     ? {
         title: "Check your material",
         copy: "For acrylic, glass and other rigid panels, check the largest sheet size and ask Infinity to test ink adhesion on your material.",
-        href: rel("applications.html?job=rigid&material=Acrylic#print-proof"),
+        href: "/applications?job=rigid&material=Acrylic#print-proof",
         action: "Try your artwork"
       }
     : {
         title: "Match your application",
         copy: "Share your material, finished size and production volume with Infinity to confirm the right machine configuration.",
-        href: rel("applications.html"),
+        href: "/applications",
         action: "Find equipment by application"
       };
   const shelfLink = COMPARISON_MODELS.has(slug)
-    ? `<a id="machine-family" class="equipment-text-link" href="${rel("compare.html")}">Compare UV flatbeds</a>`
+    ? `<a id="machine-family" class="equipment-text-link" href="/compare">Compare UV flatbeds</a>`
     : `<a id="machine-family" class="equipment-text-link" href="${familyHref}">Browse ${esc(familyLabel)}</a>`;
 
   return `<!DOCTYPE html>
@@ -176,11 +176,11 @@ function buildPage(product, specs, products) {
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(name)} | Infinity Digital Solutions</title>
 <meta name="description" content="${esc(blurb)}">
-<link rel="canonical" href="${BASE}/machines/${slug}.html">
+<link rel="canonical" href="${BASE}/machines/${slug}">
 <meta property="og:title" content="${esc(name)} | Infinity Digital Solutions">
 <meta property="og:description" content="${esc(blurb)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${BASE}/machines/${slug}.html">
+<meta property="og:url" content="${BASE}/machines/${slug}">
 <meta property="og:image" content="${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(name)} | Infinity Digital Solutions">
@@ -190,7 +190,7 @@ function buildPage(product, specs, products) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Machines", "item": BASE + "/products.html" },
+      { "@type": "ListItem", "position": 1, "name": "Machines", "item": BASE + "/products" },
       { "@type": "ListItem", "position": 2, "name": name }
     ]
   })}</script>
@@ -208,7 +208,7 @@ function buildPage(product, specs, products) {
 <link rel="icon" type="image/svg+xml" href="${rel("assets/img/infinity-mark.svg")}">
 <link rel="stylesheet" href="${rel("css/style.css?v=light2")}">
 <link rel="stylesheet" href="${rel("css/curtain-nav.css?v=glass-finish")}">
-<script src="${rel("js/curtain-nav.js?v=glass-finish")}" defer></script>
+<script src="${rel("js/curtain-nav.js?v=clean-urls")}" defer></script>
 <link rel="stylesheet" href="${rel("css/equipment.css?v=glass-finish")}">
 <link rel="stylesheet" href="${rel("css/static-motion.css")}">
 </head>
@@ -216,18 +216,18 @@ function buildPage(product, specs, products) {
 <a href="#content" class="equipment-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
-    <a class="curtain-brand" href="${rel("index.html")}" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
+    <a class="curtain-brand" href="/" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
     <nav class="curtain-nav" aria-label="Primary">
-      <a href="${rel("products.html")}">Machines</a>
-      <a href="${rel("applications.html")}" class="curtain-applications">Applications</a>
+      <a href="/products">Machines</a>
+      <a href="/applications" class="curtain-applications">Applications</a>
       <details class="curtain-more">
         <summary>More <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></summary>
         <div class="curtain-dropdown">
-          <a href="${rel("applications.html")}" class="curtain-dropdown-applications">Applications</a>
-          <a href="${rel("brands.html")}">Brands</a>
-          <a href="${rel("about.html")}">About us</a>
-          <a href="${rel("contact.html")}">Contact</a>
-          <a href="${rel("contact.html#quote")}">Request a quote</a>
+          <a href="/applications" class="curtain-dropdown-applications">Applications</a>
+          <a href="/brands">Brands</a>
+          <a href="/about">About us</a>
+          <a href="/contact">Contact</a>
+          <a href="/contact#quote">Request a quote</a>
         </div>
       </details>
     </nav>
@@ -285,13 +285,13 @@ function buildPage(product, specs, products) {
   <div class="footer-word">INFINITY</div>
   <div class="site-footer-rail">
     <nav aria-label="Footer">
-      <a href="${rel("products.html")}">Machines</a><a href="${rel("applications.html")}">Applications</a>
-      <a href="${rel("brands.html")}">Brands</a><a href="${rel("about.html")}">About us</a><a href="${rel("contact.html")}">Contact</a>
+      <a href="/products">Machines</a><a href="/applications">Applications</a>
+      <a href="/brands">Brands</a><a href="/about">About us</a><a href="/contact">Contact</a>
     </nav>
     <div class="site-footer-contact">
       <a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a>
       <a href="tel:+919811214579">+91 98112 14579</a>
-      <a href="${rel("contact.html#location")}">Directions</a>
+      <a href="/contact#location">Directions</a>
     </div>
     <div class="footer-display">
       <div class="footer-text-size" hidden>
@@ -314,12 +314,12 @@ function buildPage(product, specs, products) {
 // ---- static pages that stay in the sitemap (machines/ excluded here) ----
 const STATIC_PAGES = [
   { loc: BASE + "/", file: "index.html", priority: "0.8" },
-  { loc: BASE + "/products.html", file: "products.html", priority: "0.6" },
-  { loc: BASE + "/applications.html", file: "applications.html", priority: "0.4" },
-  { loc: BASE + "/brands.html", file: "brands.html", priority: "0.3" },
-  { loc: BASE + "/about.html", file: "about.html", priority: "0.4" },
-  { loc: BASE + "/contact.html", file: "contact.html", priority: "0.5" },
-  { loc: BASE + "/compare.html", file: "compare.html", priority: "0.3" }
+  { loc: BASE + "/products", file: "products.html", priority: "0.6" },
+  { loc: BASE + "/applications", file: "applications.html", priority: "0.4" },
+  { loc: BASE + "/brands", file: "brands.html", priority: "0.3" },
+  { loc: BASE + "/about", file: "about.html", priority: "0.4" },
+  { loc: BASE + "/contact", file: "contact.html", priority: "0.5" },
+  { loc: BASE + "/compare", file: "compare.html", priority: "0.3" }
 ];
 
 function buildSitemap(machineSlugs) {
@@ -328,7 +328,7 @@ function buildSitemap(machineSlugs) {
   );
   for (const slug of machineSlugs) {
     entries.push(
-      `  <url>\n    <loc>${BASE}/machines/${slug}.html</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <priority>0.7</priority>\n  </url>`
+      `  <url>\n    <loc>${BASE}/machines/${slug}</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <priority>0.7</priority>\n  </url>`
     );
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -340,13 +340,13 @@ function buildItemList(products) {
     "@type": "ListItem",
     position: i + 1,
     name: p.name,
-    url: BASE + "/machines/" + slugOf(p.name) + ".html"
+    url: BASE + "/machines/" + slugOf(p.name)
   }));
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Infinity Digital Solutions machine catalogue",
-    url: BASE + "/products.html",
+    url: BASE + "/products",
     numberOfItems: products.length,
     itemListElement: items
   });
@@ -366,18 +366,18 @@ function buildRedirects(products) {
     const slug = slugOf(p.name);
     rows.push({
       source: "/machine.html?model=" + slug,
-      destination: "/machines/" + slug + ".html",
+      destination: "/machines/" + slug,
       status: 301
     });
   }
   for (const alias of SLUG_ALIASES) {
     rows.push({
       source: "/machine.html?model=" + alias.from,
-      destination: "/machines/" + alias.to + ".html",
+      destination: "/machines/" + alias.to,
       status: 301
     });
   }
-  rows.push({ source: "/machine.html", destination: "/products.html", status: 301 });
+  rows.push({ source: "/machine.html", destination: "/products", status: 301 });
   return rows;
 }
 

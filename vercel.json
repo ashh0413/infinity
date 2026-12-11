@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/machine",
+      "destination": "/products",
+      "permanent": true
+    }
+  ]
+}

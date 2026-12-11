@@ -71,13 +71,13 @@
       for (const model of fitting) {
         const row = document.createElement("li");
         const link = document.createElement("a");
-        link.href = "machines/" + model.id + ".html";
+        link.href = "/machines/" + model.id;
         link.textContent = model.name;
         row.append(link);
         models.append(row);
       }
     }
-    enquiry.href = "contact.html?" + params + "#quote";
+    enquiry.href = "/contact?" + params + "#quote";
   }
 
   const fileStatus = proof.querySelector("#proof-file-status");

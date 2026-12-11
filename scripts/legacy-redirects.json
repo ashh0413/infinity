@@ -1,222 +1,222 @@
 [
   {
     "source": "/machine.html?model=docan-h1000",
-    "destination": "/machines/docan-h1000.html",
+    "destination": "/machines/docan-h1000",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-h1000m",
-    "destination": "/machines/docan-h1000m.html",
+    "destination": "/machines/docan-h1000m",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-h1000m-ccd-neon",
-    "destination": "/machines/docan-h1000m-ccd-neon.html",
+    "destination": "/machines/docan-h1000m-ccd-neon",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-h1600m",
-    "destination": "/machines/docan-h1600m.html",
+    "destination": "/machines/docan-h1600m",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-h1600-kyocera",
-    "destination": "/machines/docan-h1600-kyocera.html",
+    "destination": "/machines/docan-h1600-kyocera",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-h3000m",
-    "destination": "/machines/docan-h3000m.html",
+    "destination": "/machines/docan-h3000m",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-h3000rm",
-    "destination": "/machines/docan-h3000rm.html",
+    "destination": "/machines/docan-h3000rm",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-h3240",
-    "destination": "/machines/docan-h3240.html",
+    "destination": "/machines/docan-h3240",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-frt-3225",
-    "destination": "/machines/docan-frt-3225.html",
+    "destination": "/machines/docan-frt-3225",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-frt-3116",
-    "destination": "/machines/docan-frt-3116.html",
+    "destination": "/machines/docan-frt-3116",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-fr3210t",
-    "destination": "/machines/docan-fr3210t.html",
+    "destination": "/machines/docan-fr3210t",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-fr3210tm-kyocera",
-    "destination": "/machines/docan-fr3210tm-kyocera.html",
+    "destination": "/machines/docan-fr3210tm-kyocera",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-fr3210",
-    "destination": "/machines/docan-fr3210.html",
+    "destination": "/machines/docan-fr3210",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-fr2010",
-    "destination": "/machines/docan-fr2010.html",
+    "destination": "/machines/docan-fr2010",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-r3300",
-    "destination": "/machines/docan-r3300.html",
+    "destination": "/machines/docan-r3300",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-r5200",
-    "destination": "/machines/docan-r5200.html",
+    "destination": "/machines/docan-r5200",
     "status": 301
   },
   {
     "source": "/machine.html?model=docan-uv1212",
-    "destination": "/machines/docan-uv1212.html",
+    "destination": "/machines/docan-uv1212",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-6040-6090-1313-2513-2030",
-    "destination": "/machines/ids-6040-6090-1313-2513-2030.html",
+    "destination": "/machines/ids-6040-6090-1313-2513-2030",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-300-pro-uv-dtf",
-    "destination": "/machines/ids-300-pro-uv-dtf.html",
+    "destination": "/machines/ids-300-pro-uv-dtf",
     "status": 301
   },
   {
     "source": "/machine.html?model=mimaki-ucjv300-160-print-cut",
-    "destination": "/machines/mimaki-ucjv300-160-print-cut.html",
+    "destination": "/machines/mimaki-ucjv300-160-print-cut",
     "status": 301
   },
   {
     "source": "/machine.html?model=mimaki-ujf-3042-6042",
-    "destination": "/machines/mimaki-ujf-3042-6042.html",
+    "destination": "/machines/mimaki-ujf-3042-6042",
     "status": 301
   },
   {
     "source": "/machine.html?model=mimaki-cjv150-160",
-    "destination": "/machines/mimaki-cjv150-160.html",
+    "destination": "/machines/mimaki-cjv150-160",
     "status": 301
   },
   {
     "source": "/machine.html?model=mimaki-jv150-160",
-    "destination": "/machines/mimaki-jv150-160.html",
+    "destination": "/machines/mimaki-jv150-160",
     "status": 301
   },
   {
     "source": "/machine.html?model=revotech-km1024i-13pl-4h",
-    "destination": "/machines/revotech-km1024i-13pl-4h.html",
+    "destination": "/machines/revotech-km1024i-13pl-4h",
     "status": 301
   },
   {
     "source": "/machine.html?model=revotech-km512i-30pl-4h",
-    "destination": "/machines/revotech-km512i-30pl-4h.html",
+    "destination": "/machines/revotech-km512i-30pl-4h",
     "status": 301
   },
   {
     "source": "/machine.html?model=konica-512i-8h-industrial",
-    "destination": "/machines/konica-512i-8h-industrial.html",
+    "destination": "/machines/konica-512i-8h-industrial",
     "status": 301
   },
   {
     "source": "/machine.html?model=infiniti-3200-at-plus-6",
-    "destination": "/machines/infiniti-3200-at-plus-6.html",
+    "destination": "/machines/infiniti-3200-at-plus-6",
     "status": 301
   },
   {
     "source": "/machine.html?model=infiniti-mini-3200",
-    "destination": "/machines/infiniti-mini-3200.html",
+    "destination": "/machines/infiniti-mini-3200",
     "status": 301
   },
   {
     "source": "/machine.html?model=iris-2000",
-    "destination": "/machines/iris-2000.html",
+    "destination": "/machines/iris-2000",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-1325-cnc-router",
-    "destination": "/machines/ids-1325-cnc-router.html",
+    "destination": "/machines/ids-1325-cnc-router",
     "status": 301
   },
   {
     "source": "/machine.html?model=cnc-engraving-cutting-router",
-    "destination": "/machines/cnc-engraving-cutting-router.html",
+    "destination": "/machines/cnc-engraving-cutting-router",
     "status": 301
   },
   {
     "source": "/machine.html?model=cnc-engraving-cutting-laser-machine",
-    "destination": "/machines/cnc-engraving-cutting-laser-machine.html",
+    "destination": "/machines/cnc-engraving-cutting-laser-machine",
     "status": 301
   },
   {
     "source": "/machine.html?model=laser-engraving-cutting-machine",
-    "destination": "/machines/laser-engraving-cutting-machine.html",
+    "destination": "/machines/laser-engraving-cutting-machine",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-e-economy-fiber-laser-cutter",
-    "destination": "/machines/ids-e-economy-fiber-laser-cutter.html",
+    "destination": "/machines/ids-e-economy-fiber-laser-cutter",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-h-flatbed-fiber-laser-cutter",
-    "destination": "/machines/ids-h-flatbed-fiber-laser-cutter.html",
+    "destination": "/machines/ids-h-flatbed-fiber-laser-cutter",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-ex-exchange-platform-fiber-laser-cutter",
-    "destination": "/machines/ids-ex-exchange-platform-fiber-laser-cutter.html",
+    "destination": "/machines/ids-ex-exchange-platform-fiber-laser-cutter",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-pe-enclosed-protective-fiber-laser-cutter",
-    "destination": "/machines/ids-pe-enclosed-protective-fiber-laser-cutter.html",
+    "destination": "/machines/ids-pe-enclosed-protective-fiber-laser-cutter",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-fiber-500w-3015a-fiber-laser-cutter",
-    "destination": "/machines/ids-fiber-500w-3015a-fiber-laser-cutter.html",
+    "destination": "/machines/ids-fiber-500w-3015a-fiber-laser-cutter",
     "status": 301
   },
   {
     "source": "/machine.html?model=metal-and-non-metal-laser-cutter",
-    "destination": "/machines/metal-and-non-metal-laser-cutter.html",
+    "destination": "/machines/metal-and-non-metal-laser-cutter",
     "status": 301
   },
   {
     "source": "/machine.html?model=automatic-feeding-laser-cutter",
-    "destination": "/machines/automatic-feeding-laser-cutter.html",
+    "destination": "/machines/automatic-feeding-laser-cutter",
     "status": 301
   },
   {
     "source": "/machine.html?model=channel-letter-bending-machine",
-    "destination": "/machines/channel-letter-bending-machine.html",
+    "destination": "/machines/channel-letter-bending-machine",
     "status": 301
   },
   {
     "source": "/machine.html?model=ids-1300-door-spraying-system",
-    "destination": "/machines/ids-1300-door-spraying-system.html",
+    "destination": "/machines/ids-1300-door-spraying-system",
     "status": 301
   },
   {
     "source": "/machine.html?model=mimaki-jv15-160",
-    "destination": "/machines/mimaki-jv150-160.html",
+    "destination": "/machines/mimaki-jv150-160",
     "status": 301
   },
   {
     "source": "/machine.html",
-    "destination": "/products.html",
+    "destination": "/products",
     "status": 301
   }
 ]

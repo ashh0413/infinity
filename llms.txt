@@ -2,14 +2,14 @@
 Infinity Digital Solutions Pvt. Ltd. supplies industrial digital printing and cutting equipment, inks, printheads and spare parts from New Delhi, India. Since 2006.
 
 ## Pages
-- [Products and machine catalogue](https://infinitydigitalsolutions.com/products.html): 42 machine listings across UV, eco-solvent, textile and CNC/laser categories
-- [Find equipment by application](https://infinitydigitalsolutions.com/applications.html): application-led shortlists for rigid signs, banners, textiles, promotional objects and cutting
-- [Brands](https://infinitydigitalsolutions.com/brands.html): DOCAN, Mimaki, Revotech, Konica, Xaar, Infiniti and in-house IDS
-- [Company and service](https://infinitydigitalsolutions.com/about.html): company history, service information
-- [Request a quote](https://infinitydigitalsolutions.com/contact.html): enquiry form, phone and email
+- [Products and machine catalogue](https://infinitydigitalsolutions.com/products): 42 machine listings across UV, eco-solvent, textile and CNC/laser categories
+- [Find equipment by application](https://infinitydigitalsolutions.com/applications): application-led shortlists for rigid signs, banners, textiles, promotional objects and cutting
+- [Brands](https://infinitydigitalsolutions.com/brands): DOCAN, Mimaki, Revotech, Konica, Xaar, Infiniti and in-house IDS
+- [Company and service](https://infinitydigitalsolutions.com/about): company history, service information
+- [Request a quote](https://infinitydigitalsolutions.com/contact): enquiry form, phone and email
 
 ## Technical notes
-- Machine detail pages: https://infinitydigitalsolutions.com/machine.html?model=<slug> (slug list in sitemap.xml; specifications cite published data sheets)
+- Machine detail pages: https://infinitydigitalsolutions.com/machines/<slug> (slug list in sitemap.xml; specifications cite published data sheets)
 - Contact: +91 98112 14579 (main), +91 11 45028796 (24x7 service), marketing@infinitydigitalsolutions.com
 - Address: 5/7, Kirti Nagar Industrial Area, New Delhi 110015, India
 

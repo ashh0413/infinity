@@ -192,7 +192,7 @@
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
         link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
     const dest = new URL(link.href);
-    if (dest.origin !== location.origin || isEquipmentPage(dest.pathname) || !/\/(?:[^/]*\.html)?$/.test(dest.pathname) ||
+    if (dest.origin !== location.origin || isEquipmentPage(dest.pathname) || !/\/(?:[^/.]+(?:\.html)?)?$/.test(dest.pathname) ||
         (dest.pathname === location.pathname && dest.search === location.search && dest.hash)) return;
     event.preventDefault();
     if (busy) return;
