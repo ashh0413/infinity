@@ -96,8 +96,8 @@
   if (document.documentElement.dataset.motion === "static") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const home = document.body.classList.contains("showroom");
-  const wheelScale = home ? .30 : .48;
-  const easing = home ? .065 : .09;
+  const wheelScale = home ? .40 : .48;
+  const easing = home ? .08 : .09;
   let frame = 0;
   let target = 0;
   let last = 0;
