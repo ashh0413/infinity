@@ -13,9 +13,6 @@
 .about-intro-copy { display: grid; gap: clamp(14px, 1.6vw, 24px); padding-top: clamp(12px, 3.2vw, 48px); }
 .studio .about-intro-copy p { max-width: 52ch; }
 .studio .about-intro-copy p:first-child { font-size: clamp(1.13rem, 1.8vw, 1.55rem); line-height: 1.45; }
-.about-intro-links { display: grid; border-top: 1px solid #cabfb0; }
-.about-intro-links a { display: flex; align-items: center; min-height: 48px; padding-block: 8px; border-bottom: 1px solid #cabfb0; color: var(--red-deep); }
-.about-intro-links a:hover { color: var(--control-hover); }
 .about-expand { height: 184svh; position: relative; margin-top: 9vw; }
 .about-frame { position: sticky; top: var(--curtain-height); height: calc(100svh - var(--curtain-height)); overflow: hidden; }
 .studio .about-frame h2 { font-size: clamp(42px,6.6vw,126px); max-width: 17ch; line-height: 1.01; margin: 0; text-transform: uppercase; }
@@ -92,10 +89,8 @@
 @media (max-width: 699px) {
   .brand-lead .studio-spread { grid-template-columns: minmax(0, 1fr); }
 }
-.about-equipment-photo { margin: clamp(28px,4vw,56px) 0; }
+.about-equipment-photo { margin: clamp(22px,3.3vw,46px) 0 0; }
 .about-equipment-photo img { display: block; width: 100%; height: auto; background: #e4d3bd; }
-.about-equipment-photo figcaption { padding-block: 13px 2px; border-bottom: 1px solid #cabfb0; }
-.about-equipment-photo figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: var(--red-deep); }
 .studio .service-end {
   display: grid;
   grid-template-columns: minmax(0,1fr) auto;
