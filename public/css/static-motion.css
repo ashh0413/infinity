@@ -1,0 +1,18 @@
+@view-transition { navigation: none; }
+
+@layer static-motion {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  :is(a, button, summary, .catalog .card, .cat-chip):active,
+  .catalog .card:hover,
+  .catalog .card:hover .card-img img,
+  .spec-card-close:hover {
+    transform: none !important;
+  }
+}

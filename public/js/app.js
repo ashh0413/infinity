@@ -4,7 +4,7 @@
 
   const products = typeof PRODUCTS === "undefined" ? [] : PRODUCTS;
   const brands = typeof BRANDS === "undefined" ? [] : BRANDS;
-  const grid = document.getElementById("grid");
+  const grid = document.getElementById("equipment-grid");
   const categories = {
     uv: "UV",
     "eco-solvent": "Eco-Solvent / Flex",
@@ -46,267 +46,189 @@
   }
 
   if (grid && products.length) {
-    const search = document.getElementById("catalog-search");
-    const sort = document.getElementById("catalog-sort");
-    const clearCategory = document.getElementById("catalog-all");
-    const resultsTitle = document.getElementById("machine-results-title");
-    const guides = document.getElementById("shop-guides");
-    const compactGuides = matchMedia("(max-width: 1023px)");
-    const updateGuides = () => { if (guides) guides.open = !compactGuides.matches; };
-    updateGuides();
-    compactGuides.addEventListener("change", updateGuides);
-    const brandFilter = document.getElementById("catalog-brand");
-    const status = document.getElementById("catalog-status");
-    const categoryButtons = document.getElementById("cats");
-    const initialUrl = new URL(location.href);
+    const labels = {
+      "": "All machines",
+      uv: "UV printers",
+      "eco-solvent": "Eco-solvent & flex",
+      textile: "Textile printers",
+      cnc: "CNC, laser & finishing"
+    };
+    const categoryKeys = Object.keys(labels);
+    const featured = ["DOCAN H1600M", "Mimaki CJV150-160", "IDS-1325 CNC Router"];
+    const highlights = {
+      "docan-h1600m": ["UV flatbed", "2,500 × 1,250 mm print area", "assets/img/products/uv/docan-h1600m-brochure-640.webp"],
+      "mimaki-cjv150-160": ["Eco-solvent print & cut", "64-inch printer with contour cutting"],
+      "ids-1325-cnc-router": ["CNC routing", "Routing and engraving for wood, MDF and sign panels"]
+    };
     const brandNames = [...new Set(products.map((product) => product.brand))].filter(Boolean).sort();
-    brandNames.forEach((brand) => brandFilter?.add(new Option(brand, brand)));
-    const selectedBrand = initialUrl.searchParams.get("brand");
-    let activeCategory = categories[initialUrl.hash.slice(1)] || "all";
-    let activeBrand = brandNames.includes(selectedBrand) ? selectedBrand : "";
-    let query = initialUrl.searchParams.get("search") || "";
-    if (brandFilter) brandFilter.value = activeBrand;
+    const categoryGroup = document.getElementById("equipment-categories");
+    const filters = document.getElementById("equipment-filters");
+    const filterCount = document.getElementById("equipment-filter-count");
+    const search = document.getElementById("equipment-search");
+    const technology = document.getElementById("equipment-technology");
+    const brand = document.getElementById("equipment-brand");
+    const sort = document.getElementById("equipment-sort");
+    const resultsTitle = document.getElementById("results-title");
+    const resultCount = document.getElementById("equipment-result-count");
+    const empty = document.getElementById("equipment-empty");
+    const reset = document.getElementById("equipment-reset");
+    const clear = document.getElementById("equipment-clear");
+    const narrow = matchMedia("(max-width: 760px)");
 
-    function priceChip() {
-      return '<span class="catalog-quote-label">Price on request</span>';
+    function element(tag, className, content) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (content) node.textContent = content;
+      return node;
     }
 
-    function imageSlot(product) {
-      return product.img
-        ? '<a class="card-img" href="' + modelLink(product) + '" tabindex="-1" aria-hidden="true"><img src="' + product.img + '" alt="" loading="lazy" decoding="async" width="400" height="300"></a>'
-        : '<div class="card-img card-img-unavailable">Photo unavailable</div>';
-    }
-
-    // Lead the featured view with photographed models from three machine families.
-    const featuredModels = ["DOCAN H1600M", "Mimaki CJV150-160", "IDS-1325 CNC Router"];
-    const featuredRank = new Map(featuredModels.map((name, index) => [name.toLowerCase(), index]));
-    function renderCatalog() {
-      const term = query.toLowerCase();
-      const filtered = products.filter((product) => {
-        const matchesCategory = activeCategory === "all" || product.cat === activeCategory;
-        const matchesQuery = [product.name, product.brand, product.cat, product.blurb].some((value) =>
-          value && value.toLowerCase().includes(term)
-        );
-        return matchesCategory && matchesQuery && (!activeBrand || product.brand === activeBrand);
+    const categoryButtons = categoryKeys.map((key) => {
+      technology.add(new Option(key ? labels[key] : "All technologies", key));
+      const button = element("button", "", labels[key]);
+      button.type = "button";
+      button.setAttribute("aria-controls", grid.id);
+      button.addEventListener("click", () => {
+        technology.value = key;
+        updateCatalogue();
       });
-
-      if (sort?.value === "name-asc") {
-        filtered.sort((a, b) => a.name.localeCompare(b.name));
-      } else {
-        const rank = product => featuredRank.get(product.name.toLowerCase()) ?? featuredModels.length;
-        filtered.sort((a, b) => rank(a) - rank(b));
-      }
-
-      if (filtered.length) {
-        grid.innerHTML = filtered.map((product) =>
-          '<article class="card" data-idx="' + products.indexOf(product) + '">' +
-            imageSlot(product) +
-            '<div class="card-body">' +
-              '<div class="card-top-row"><span class="kind">' + product.cat + '</span><span class="brand-pill">' + product.brand + '</span></div>' +
-              '<h3><a href="' + modelLink(product) + '">' + product.name + '</a></h3>' +
-              '<p>' + product.blurb + '</p>' +
-              '<div class="card-footer"><button type="button" class="quick-view" aria-haspopup="dialog" aria-label="Quick view for ' + product.name + '">Quick view</button>' + priceChip() + '</div>' +
-            '</div>' +
-          '</article>'
-        ).join("");
-      } else {
-        grid.innerHTML = '<div class="catalog-empty">' +
-          '<h3>No matching machines</h3><p>Try another model name or clear the filters.</p>' +
-          '<button class="btn ghost" id="reset-catalog-btn" type="button">Reset filters</button></div>';
-      }
-
-      const count = document.getElementById("shop-count");
-      if (count) count.textContent = filtered.length;
-      if (resultsTitle) resultsTitle.textContent = activeCategory === "all" ? "All machines" : activeCategory;
-      if (clearCategory) clearCategory.hidden = activeCategory === "all";
-      if (status) status.textContent = "Showing " + filtered.length + " of " + products.length + " machines";
-      categoryButtons?.querySelectorAll(".category-tile").forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.cat === activeCategory));
-      });
-    }
-
-    function setCategory(category) {
-      activeCategory = category;
-      const url = new URL(location.href);
-      url.hash = Object.keys(categories).find((slug) => categories[slug] === activeCategory) || "";
-      if (query) url.searchParams.set("search", query);
-      else url.searchParams.delete("search");
-      if (activeBrand) url.searchParams.set("brand", activeBrand);
-      else url.searchParams.delete("brand");
-      history.replaceState(history.state, "", url);
-      renderCatalog();
-    }
-
-    function showCategory(category) {
-      setCategory(category);
-      resultsTitle?.focus({ preventScroll: true });
-      resultsTitle?.scrollIntoView({ block: "start", behavior: "instant" });
-    }
-
-    if (categoryButtons) {
-      const categoryPhotos = {
-        uv: "uv/docan-h1600m-brochure-640.webp",
-        "eco-solvent": "flex/mimaki-cjv150-160-gallery.webp",
-        textile: "text/iris-2000-gallery.webp",
-        cnc: "cnc/ids-1325-gallery.webp"
-      };
-
-      for (const [key, label] of Object.entries(categories)) {
-        const family = products.filter((product) => product.cat === label);
-        if (!family.length) continue;
-        const thumbnail = categoryPhotos[key] ? "assets/img/products/" + categoryPhotos[key] : family.find((product) => product.img)?.img;
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.className = "category-tile";
-        tile.dataset.cat = label;
-        tile.setAttribute("aria-controls", "grid");
-        tile.innerHTML = '<span class="category-tile-label"><strong></strong><span></span></span>';
-        tile.querySelector("strong").textContent = label;
-        tile.querySelector(".category-tile-label span").textContent = family.length + (family.length === 1 ? " machine" : " machines");
-        if (thumbnail) {
-          const photo = new Image();
-          photo.src = thumbnail;
-          photo.alt = "";
-          photo.decoding = "async";
-          photo.loading = "lazy";
-          tile.prepend(photo);
-        }
-        categoryButtons.append(tile);
-      }
-
-      categoryButtons.addEventListener("click", (event) => {
-        const tile = event.target.closest(".category-tile");
-        if (tile) showCategory(tile.dataset.cat);
-      });
-    }
-    clearCategory?.addEventListener("click", () => showCategory("all"));
-    if (search) {
-      search.value = query;
-      search.addEventListener("input", () => {
-        query = search.value.trim();
-        setCategory(activeCategory);
-      });
-    }
-    sort?.addEventListener("change", renderCatalog);
-    brandFilter?.addEventListener("change", () => {
-      activeBrand = brandFilter.value;
-      setCategory(activeCategory);
+      categoryGroup.append(button);
+      return button;
     });
-    renderCatalog();
+    brand.add(new Option("All brands", ""));
+    brandNames.forEach((name) => brand.add(new Option(name, name)));
+    filters.open = !narrow.matches;
+    narrow.addEventListener("change", () => { filters.open = !narrow.matches; });
 
-    const modal = document.createElement("dialog");
-    modal.className = "spec-modal";
-    modal.setAttribute("aria-labelledby", "sm-name");
-    modal.innerHTML = '<div class="spec-backdrop" aria-hidden="true"></div>' +
-      '<div class="spec-card">' +
-        '<button type="button" class="spec-card-close" aria-label="Close specifications" autofocus>×</button>' +
-        '<div class="spec-card-visual"><img alt=""><span class="spec-image-note" hidden>Photo unavailable</span></div>' +
-        '<div class="spec-card-content">' +
-          '<div class="spec-header"><span class="kind" id="sm-kind"></span><h2 id="sm-name"></h2><p id="sm-blurb"></p></div>' +
-        '<div class="spec-footer"><a class="demo-text-link" id="sm-detail" href="products.html">Full machine details</a><a class="btn" id="sm-btn" href="contact.html">Request a quote <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a></div>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(modal);
-
-    const image = modal.querySelector("img");
-    const photoNote = modal.querySelector(".spec-image-note");
-    const closeButton = modal.querySelector(".spec-card-close");
-    let activeModel = null;
-    let returnFocus = null;
-    let previousOverflow = "";
-
-    function showSpecifications(product, trigger) {
-      if (modal.open && activeModel === product) return;
-      activeModel = product;
-      if (product.img) image.src = product.img;
-      else image.removeAttribute("src");
-      image.alt = product.img ? product.name : "";
-      image.hidden = !product.img;
-      photoNote.hidden = Boolean(product.img);
-      modal.querySelector("#sm-kind").textContent = product.cat + " · " + product.brand;
-      modal.querySelector("#sm-name").textContent = product.name;
-      modal.querySelector("#sm-blurb").textContent = product.blurb;
-      modal.querySelector("#sm-detail").href = modelLink(product);
-      modal.querySelector("#sm-btn").href = quoteLink(product);
-      if (!modal.open) {
-        returnFocus = trigger || document.activeElement;
-        previousOverflow = document.documentElement.style.overflow;
-        document.documentElement.style.overflow = "hidden";
-        modal.showModal();
-        closeButton.focus();
-      }
+    function normalise(value) {
+      return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     }
 
-    function hideSpecifications() {
-      if (!modal.open) return;
-      modal.close();
-      activeModel = null;
-      document.documentElement.style.overflow = previousOverflow;
-      if (returnFocus && returnFocus !== document.body && returnFocus.isConnected) returnFocus.focus();
-      else search?.focus();
-      returnFocus = null;
+    function featuredRank(product) {
+      const rank = featured.indexOf(product.name);
+      return rank < 0 ? featured.length : rank;
     }
 
-    function closeSpecifications() {
-      hideSpecifications();
-      if (history.state?.infinitySpec) {
-        history.back();
+    function makeCard(product, index) {
+      const key = modelKey(product);
+      const [label, description, thumbnail] = highlights[key] || [];
+      const categoryKey = categoryKeys.find((candidate) => categories[candidate] === product.cat);
+      const card = element("article", "equipment-card");
+      const link = element("a", "equipment-card-link");
+      const photo = element("span", "equipment-card-media");
+      const copy = element("div", "equipment-card-copy");
+      const title = element("h3", "", product.name);
+      const action = element("span", "equipment-text-link", "View machine");
+      const imagePath = thumbnail || product.img;
+
+      link.href = modelLink(product);
+      title.id = "equipment-model-" + key;
+      link.setAttribute("aria-labelledby", title.id);
+      if (imagePath) {
+        const image = element("img");
+        image.alt = "";
+        image.loading = index < 6 ? "eager" : "lazy";
+        image.decoding = "async";
+        image.src = imagePath;
+        photo.append(image);
       } else {
-        const url = new URL(location.href);
-        url.searchParams.delete("model");
-        history.replaceState(history.state, "", url);
+        photo.textContent = "Photo unavailable";
       }
+      action.insertAdjacentHTML("beforeend", '<svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>');
+      copy.append(
+        element("span", "equipment-card-tag", label || labels[categoryKey] || product.cat),
+        title,
+        element("p", "", description || product.blurb),
+        action
+      );
+      link.append(photo, copy);
+      card.append(link);
+      return card;
     }
 
-    function restoreLocation() {
+    function renderCatalogue() {
+      const category = technology.value;
+      const query = normalise(search.value).split(" ").filter(Boolean);
+      const matches = products.filter((product) => {
+        const searchable = normalise([product.name, product.brand, product.cat, product.blurb].join(" "));
+        return (!category || categories[category] === product.cat)
+          && (!brand.value || brand.value === product.brand)
+          && query.every((word) => searchable.includes(word));
+      });
+
+      if (sort.value === "name") {
+        matches.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+      } else {
+        matches.sort((a, b) => featuredRank(a) - featuredRank(b));
+      }
+      categoryButtons.forEach((button, index) => {
+        button.setAttribute("aria-pressed", String(categoryKeys[index] === category));
+      });
+      const active = Number(Boolean(category)) + Number(Boolean(brand.value));
+      reset.disabled = !active;
+      filterCount.hidden = !active;
+      filterCount.textContent = active;
+      resultsTitle.textContent = labels[category];
+      resultCount.textContent = matches.length + (matches.length === 1 ? " machine" : " machines");
+      empty.hidden = Boolean(matches.length);
+      grid.replaceChildren(...matches.map(makeCard));
+    }
+
+    function updateCatalogue() {
       const url = new URL(location.href);
-      const newCategory = categories[url.hash.slice(1)] || "all";
-      const newQuery = url.searchParams.get("search") || "";
-      const brandParam = url.searchParams.get("brand");
-      const newBrand = brandNames.includes(brandParam) ? brandParam : "";
-      if (newCategory !== activeCategory || newQuery !== query || newBrand !== activeBrand) {
-        activeCategory = newCategory;
-        query = newQuery;
-        activeBrand = newBrand;
-        if (search) search.value = query;
-        if (brandFilter) brandFilter.value = activeBrand;
-        renderCatalog();
+      if (technology.value || Object.hasOwn(categories, url.hash.slice(1))) {
+        url.hash = technology.value;
       }
-      const requested = findModel(url.searchParams.get("model"));
-      if (requested) showSpecifications(requested);
-      else hideSpecifications();
+      url.searchParams.delete("category");
+      for (const [key, value] of [
+        ["brand", brand.value],
+        ["sort", sort.value === "name" ? "name" : ""],
+        ["search", search.value.trim()]
+      ]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, "", url);
+      renderCatalogue();
     }
 
-    grid.addEventListener("click", (event) => {
-      if (event.target.closest("#reset-catalog-btn")) {
-        if (search) search.value = "";
-        if (brandFilter) brandFilter.value = "";
-        if (sort) sort.value = "featured";
-        activeBrand = "";
-        query = "";
-        setCategory("all");
-        search?.focus();
+    function restoreCatalogue() {
+      const url = new URL(location.href);
+      const requested = findModel(url.searchParams.get("model"));
+      if (requested) {
+        location.replace(modelLink(requested));
         return;
       }
-      const trigger = event.target.closest(".quick-view");
-      const card = trigger?.closest(".card");
-      if (!card) return;
-      const product = products[Number(card.dataset.idx)];
-      if (!product) return;
-      const url = new URL(location.href);
-      url.searchParams.set("model", product.name);
-      history.pushState({ ...history.state, infinitySpec: true }, "", url);
-      showSpecifications(product, trigger);
+      const hash = url.hash.slice(1);
+      const category = Object.hasOwn(categories, hash) ? hash : url.searchParams.get("category");
+      technology.value = categoryKeys.includes(category) ? category : "";
+      const requestedBrand = url.searchParams.get("brand")?.toLowerCase();
+      brand.value = brandNames.find((name) => name.toLowerCase() === requestedBrand) || "";
+      sort.value = url.searchParams.get("sort") === "name" ? "name" : "featured";
+      search.value = url.searchParams.get("search") || "";
+      renderCatalogue();
+    }
+
+    function clearFilters() {
+      technology.value = "";
+      brand.value = "";
+    }
+
+    search.addEventListener("input", updateCatalogue);
+    [technology, brand, sort].forEach((control) => control.addEventListener("change", updateCatalogue));
+    reset.addEventListener("click", () => {
+      clearFilters();
+      technology.focus();
+      updateCatalogue();
     });
-    modal.querySelector(".spec-backdrop").addEventListener("click", closeSpecifications);
-    closeButton.addEventListener("click", closeSpecifications);
-    modal.addEventListener("cancel", (event) => {
-      event.preventDefault();
-      closeSpecifications();
+    clear.addEventListener("click", () => {
+      clearFilters();
+      search.value = "";
+      updateCatalogue();
+      search.focus();
     });
-    window.addEventListener("popstate", restoreLocation);
-    window.addEventListener("hashchange", restoreLocation);
-    restoreLocation();
+    window.addEventListener("hashchange", restoreCatalogue);
+    window.addEventListener("popstate", restoreCatalogue);
+    restoreCatalogue();
   }
 
   function modelRow(product) {

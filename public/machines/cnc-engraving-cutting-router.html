@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-motion="static">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,23 +24,12 @@
 <link rel="icon" type="image/svg+xml" href="../assets/img/infinity-mark.svg">
 <link rel="stylesheet" href="../css/style.css?v=light2">
 <link rel="stylesheet" href="../css/curtain-nav.css?v=frosted-motion">
-<script src="../js/curtain-nav.js?v=frosted-motion" defer></script>
-<link rel="stylesheet" href="../css/demo.css?v=review6">
-<script>
-  // Cover a returning touch page before its first paint.
-  if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
-    try {
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav?.type === "back_forward" || (nav?.type !== "reload" && sessionStorage.getItem("infinity-page-destination") === location.href))
-        document.documentElement.classList.add("touch-arrival");
-    } catch {}
-  }
-</script>
-<link rel="stylesheet" href="../css/showroom.css?v=2">
-<link rel="stylesheet" href="../css/machine-detail.css?v=2">
+<script src="../js/curtain-nav.js?v=static-motion" defer></script>
+<link rel="stylesheet" href="../css/equipment.css">
+<link rel="stylesheet" href="../css/static-motion.css">
 </head>
-<body>
-<a href="#content" class="demo-skip">Skip to content</a>
+<body class="infinity-equipment">
+<a href="#content" class="equipment-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
     <a class="curtain-brand" href="../index.html" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
@@ -61,44 +50,82 @@
   </div>
 </header>
 
-<main id="content" tabindex="-1" class="demo-main">
-  <div class="wrap">
-    <nav class="demo-breadcrumb" aria-label="Breadcrumb"><a href="../products.html">Machines</a><span aria-current="page">CNC Engraving &amp; Cutting Router</span></nav>
-    <article id="machine-detail" class="model-showcase" data-family="cnc">
-      <div class="machine-intro">
-        <div class="machine-copy">
-          <h1 id="machine-name">CNC Engraving &amp; Cutting Router</h1>
-          <p id="machine-description" class="demo-lead">1,300 × 2,500 mm steel-body CNC router with 3,000 W brushless spindle for woodworking and signage.</p>
-          <dl class="model-facts"><div><dt>Working area</dt><dd>1,300 × 2,500 mm (steel body)</dd></div><div><dt>Spindle</dt><dd>3,000 W DC brushless spindle with frequency inverter</dd></div></dl>
-          <div class="demo-actions">
-            <a id="machine-quote" class="btn" href="../contact.html?interest=CNC%20Engraving%20%26%20Cutting%20Router#quote">Request a quote</a>
-            <a class="model-spec-link" href="#spec-heading">View specifications</a>
-          </div>
-        </div>
-        <figure class="machine-stage" id="machine-stage"><img src="../assets/img/products/cnc/cnc-engraving-cutting.jpg" alt="CNC Engraving &amp; Cutting Router" width="800" height="500" loading="eager" fetchpriority="high" decoding="async"><figcaption>CNC / Laser / Finishing</figcaption></figure>
-      </div>
-      <section class="demo-sheet model-specifications" aria-labelledby="spec-heading">
-        <div>
-          <h2 id="spec-heading">Technical details</h2>
-          <p id="machine-guidance">These figures are from the model documentation. Confirm the offered configuration with Infinity.</p>
-          <a id="machine-document" class="demo-text-link" href="https://www.infinitydigitalsolutions.com/cnc-engraving-and-cutting">Published specifications</a>
-        </div>
-        <dl id="machine-specs" class="demo-data"><div><dt>Brand</dt><dd>IDS</dd></div><div><dt>Process</dt><dd>CNC / Laser / Finishing</dd></div><div><dt>Working area</dt><dd>1,300 × 2,500 mm (steel body)</dd></div><div><dt>Spindle</dt><dd>3,000 W DC brushless spindle with frequency inverter</dd></div><div><dt>Drive</dt><dd>X/Y rack &amp; pinion, Z ball screw</dd></div><div><dt>Max travel speed</dt><dd>18 m/min</dd></div><div><dt>Price</dt><dd>On request</dd></div></dl>
-      </section>
-      <section class="demo-sheet demo-support" aria-labelledby="plan-heading">
-        <div><h2 id="plan-heading">Plan the next step.</h2><p>Share the material, finished size and run volume for a quote or sample discussion.</p></div>
-        <div class="demo-related" id="machine-related">
-          <a class="demo-model-row" href="../contact.html?interest=CNC%20Engraving%20%26%20Cutting%20Router#quote">Get a quote for this machine</a>
-          <a class="demo-model-row" href="../applications.html">Find equipment by application</a>
-          <a class="demo-model-row" id="machine-family" href="../products.html#cnc">Browse CNC / Laser / Finishing machines</a>
-        </div>
-      </section>
-      <section class="family-shelf"><h2>More in CNC / Laser / Finishing</h2><div><a href="ids-1325-cnc-router.html"><img loading="lazy" src="../assets/img/products/cnc/ids-1325-gallery.webp" alt=""><span>IDS-1325 CNC Router</span></a><a href="cnc-engraving-cutting-laser-machine.html"><img loading="lazy" src="../assets/img/products/cnc/cnc-engraving-cutting-laser.jpg" alt=""><span>CNC Engraving &amp; Cutting Laser Machine</span></a><a href="laser-engraving-cutting-machine.html"><img loading="lazy" src="../assets/img/products/cnc/laser-engraving-cutting.jpg" alt=""><span>Laser Engraving &amp; Cutting Machine</span></a></div></section>
-    </article>
-    <noscript>
-      <p>This machine page is fully available with JavaScript off. </p>
-    </noscript>
+<main id="content" class="equipment-shell" tabindex="-1">
+  <div class="equipment-breadcrumb" role="navigation" aria-label="Breadcrumb">
+    <a href="../products.html">Machines</a>
+    <a href="../products.html#cnc">CNC, laser &amp; finishing</a>
+    <span aria-current="page">CNC Engraving &amp; Cutting Router</span>
   </div>
+  <article id="machine-detail" data-family="cnc">
+    <section class="equipment-machine-hero" aria-labelledby="machine-name">
+      <div class="equipment-machine-heading">
+        <h1 id="machine-name">CNC Engraving &amp; Cutting Router</h1>
+        <p class="equipment-machine-type">CNC, laser &amp; finishing</p>
+      </div>
+      <figure id="machine-stage" class="equipment-machine-figure">
+        <div class="equipment-machine-stage"><img src="../assets/img/products/cnc/cnc-engraving-cutting.jpg" alt="CNC Engraving &amp; Cutting Router" fetchpriority="high" decoding="async"></div>
+        <figcaption><span>CNC Engraving &amp; Cutting Router</span><a class="equipment-text-link" href="../assets/img/products/cnc/cnc-engraving-cutting.jpg">Full-size photo <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></a></figcaption>
+      </figure>
+      <div class="equipment-machine-summary">
+        <p id="machine-description" class="equipment-machine-description">1,300 × 2,500 mm steel-body CNC router with 3,000 W brushless spindle for woodworking and signage.</p>
+        <dl class="equipment-machine-facts"><div><dt>Working area</dt><dd>1,300 × 2,500 mm (steel body)</dd></div><div><dt>Spindle</dt><dd>3,000 W DC brushless spindle with frequency inverter</dd></div></dl>
+        <div class="equipment-machine-actions">
+          <a id="machine-quote" class="equipment-button" href="../contact.html?interest=CNC%20Engraving%20%26%20Cutting%20Router#quote">Request a quote <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <a class="equipment-text-link" href="#specifications">See specifications</a>
+        </div>
+        <p class="equipment-machine-pricing">Price on request</p>
+      </div>
+    </section>
+
+    <div class="equipment-machine-info">
+      <section id="specifications" aria-labelledby="spec-heading">
+        <h2 id="spec-heading">Specifications</h2>
+        <dl id="machine-specs" class="equipment-specifications"><div><dt>Brand</dt><dd>IDS</dd></div><div><dt>Process</dt><dd>CNC / Laser / Finishing</dd></div><div><dt>Working area</dt><dd>1,300 × 2,500 mm (steel body)</dd></div><div><dt>Spindle</dt><dd>3,000 W DC brushless spindle with frequency inverter</dd></div><div><dt>Drive</dt><dd>X/Y rack &amp; pinion, Z ball screw</dd></div><div><dt>Max travel speed</dt><dd>18 m/min</dd></div></dl>
+        <a id="machine-document" class="equipment-text-link" href="https://www.infinitydigitalsolutions.com/cnc-engraving-and-cutting">Published specifications <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      </section>
+      <section class="equipment-machine-applications" aria-labelledby="material-title">
+        <h2 id="material-title">Match your application</h2>
+        <p>Share your material, finished size and production volume with Infinity to confirm the right machine configuration.</p>
+        <a class="equipment-text-link" href="../applications.html">Find equipment by application <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </section>
+    </div>
+
+    <section id="machine-related" class="equipment-related" aria-labelledby="related-title">
+      <div class="equipment-related-heading">
+        <h2 id="related-title">Related machines</h2>
+        <a id="machine-family" class="equipment-text-link" href="../products.html#cnc">Browse CNC, laser &amp; finishing <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="equipment-card-grid">
+        <article class="equipment-card">
+          <a class="equipment-card-link" href="ids-1325-cnc-router.html" aria-labelledby="related-ids-1325-cnc-router">
+            <span class="equipment-card-media"><img src="../assets/img/products/cnc/ids-1325-gallery.webp" alt="" loading="lazy" decoding="async"></span>
+            <div class="equipment-card-copy">
+              <h3 id="related-ids-1325-cnc-router">IDS-1325 CNC Router</h3>
+              <p>CNC routing and engraving machine for MDF, wood, aluminum panels, PVC board and signage.</p>
+            </div>
+          </a>
+        </article>
+        <article class="equipment-card">
+          <a class="equipment-card-link" href="cnc-engraving-cutting-laser-machine.html" aria-labelledby="related-cnc-engraving-cutting-laser-machine">
+            <span class="equipment-card-media"><img src="../assets/img/products/cnc/cnc-engraving-cutting-laser.jpg" alt="" loading="lazy" decoding="async"></span>
+            <div class="equipment-card-copy">
+              <h3 id="related-cnc-engraving-cutting-laser-machine">CNC Engraving &amp; Cutting Laser Machine</h3>
+              <p>High-precision CO2 laser engraving and cutting machine with Taiwan linear guides and fast-cut control.</p>
+            </div>
+          </a>
+        </article>
+        <article class="equipment-card">
+          <a class="equipment-card-link" href="laser-engraving-cutting-machine.html" aria-labelledby="related-laser-engraving-cutting-machine">
+            <span class="equipment-card-media"><img src="../assets/img/products/cnc/laser-engraving-cutting.jpg" alt="" loading="lazy" decoding="async"></span>
+            <div class="equipment-card-copy">
+              <h3 id="related-laser-engraving-cutting-machine">Laser Engraving &amp; Cutting Machine</h3>
+              <p>Industrial CO2 laser engraving and cutting system with stepper drive and 4-lens optical assembly.</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </article>
 </main>
 
 <footer class="site-footer">

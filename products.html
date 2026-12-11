@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-motion="static">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,23 +23,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=light2">
 <link rel="stylesheet" href="css/curtain-nav.css?v=frosted-motion">
-<script src="js/curtain-nav.js?v=frosted-motion" defer></script>
-<link rel="stylesheet" href="css/demo.css?v=review8">
-<script>
-  // Cover a returning touch page before its first paint.
-  if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
-    try {
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav?.type === "back_forward" || (nav?.type !== "reload" && sessionStorage.getItem("infinity-page-destination") === location.href))
-        document.documentElement.classList.add("touch-arrival");
-    } catch {}
-  }
-</script>
+<script src="js/curtain-nav.js?v=static-motion" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/img/infinity-mark.svg">
-<link rel="stylesheet" href="css/showroom.css?v=2">
+<link rel="stylesheet" href="css/equipment.css">
+<link rel="stylesheet" href="css/static-motion.css">
 </head>
-<body class="machine-shop">
-<a href="#content" class="demo-skip">Skip to content</a>
+<body class="infinity-equipment">
+<a href="#content" class="equipment-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
     <a class="curtain-brand" href="index.html" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
@@ -60,48 +50,62 @@
   </div>
 </header>
 
-<main id="content" tabindex="-1">
-<div class="shop-heading">
-  <h1 aria-label="Machine catalogue"><span id="shop-title">Machines</span><sup id="shop-count"></sup></h1>
-</div>
-<details class="shop-guides" id="shop-guides" open>
-  <summary>Equipment guides</summary>
-  <div class="shop-guide-links">
-    <a href="compare.html">Compare DOCAN UV flatbeds</a>
-    <a href="applications.html">Find equipment by application</a>
-  </div>
-</details>
-<div class="shop-categories" id="cats" role="group" aria-label="Browse machine categories"></div>
-<section class="shop-results" aria-labelledby="machine-results-title">
-  <div>
-    <div class="shop-results-header">
-      <h2 id="machine-results-title" tabindex="-1">All machines</h2>
-      <button type="button" id="catalog-all" hidden>All categories</button>
-    </div>
-    <div class="shop-tools" role="group" aria-label="Filter machines">
-      <label class="shop-search"><input type="search" id="catalog-search" placeholder="Search models or brands" aria-label="Search machines"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></label>
-      <select id="catalog-brand" aria-label="Filter by brand"><option value="">All brands</option></select>
-      <select id="catalog-sort" aria-label="Sort machines"><option value="featured">Sort by featured</option><option value="name-asc">Name A–Z</option></select>
-    </div>
-    <span class="demo-sr-only" id="catalog-status" aria-live="polite"></span>
-    <div class="catalog" id="grid"></div>
-    <noscript><p>Turn on JavaScript to filter and view machines, or <a href="contact.html">contact Infinity</a> for product details.</p></noscript>
-    <p class="mono" style="font-family:var(--mono);font-size:13px;color:var(--ink-soft);margin-top:40px">Confirm current pricing, ink and spare part availability with Infinity.</p>
-  </div>
-</section>
+<main id="content" class="equipment-shell" tabindex="-1">
+  <section class="catalogue-intro" aria-labelledby="catalogue-title">
+    <h1 id="catalogue-title">Machines</h1>
+    <a class="catalogue-feature" href="machines/docan-h1600m.html">
+      <div class="catalogue-feature-copy">
+        <span>Featured UV flatbed</span>
+        <strong>DOCAN H1600M</strong>
+      </div>
+      <img src="assets/img/products/uv/docan-h1600m-brochure-640.webp" width="640" height="238" alt="">
+      <span class="equipment-arrow"><svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+    </a>
+  </section>
 
-<section class="cta">
-  <div class="wrap">
-    <div>
-      <h2>Get a quote for your shortlist.</h2>
-      <p class="mono">Call us or share what you need to print.</p>
+  <section class="equipment-catalogue" aria-labelledby="results-title">
+    <div class="catalogue-categories" id="equipment-categories" role="group" aria-label="Machine category"></div>
+    <div class="catalogue-layout">
+      <details class="catalogue-filters" id="equipment-filters" open>
+        <summary><svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h7m4 0h7M3 17h12m4 0h2M10 4v6m9 4v6"/></svg> <span>Filters</span><span id="equipment-filter-count" class="filter-count" hidden></span></summary>
+        <div class="catalogue-filter-panel">
+          <h2>Filters</h2>
+          <label for="equipment-technology">Technology</label>
+          <select id="equipment-technology"></select>
+          <label for="equipment-brand">Brand</label>
+          <select id="equipment-brand"></select>
+          <button type="button" id="equipment-reset" class="equipment-text-link">Clear filters</button>
+          <a class="catalogue-guide" href="applications.html">Find equipment by application <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <a class="catalogue-guide" href="compare.html">Compare DOCAN UV flatbeds <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        </div>
+      </details>
+      <div class="catalogue-results">
+        <div class="catalogue-toolbar">
+          <label class="catalogue-search">
+            <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 15.5 20 20m-2.5-9.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+            <input type="search" id="equipment-search" placeholder="Search machines" aria-label="Search models or brands">
+          </label>
+          <label class="catalogue-sort">
+            <span>Sort by</span>
+            <select id="equipment-sort" aria-label="Sort machines">
+              <option value="featured">Featured</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalogue-results-heading">
+          <h2 id="results-title">All machines</h2>
+          <p id="equipment-result-count" role="status"></p>
+        </div>
+        <div class="equipment-card-grid" id="equipment-grid"></div>
+        <div class="catalogue-empty" id="equipment-empty" hidden>
+          <p>No machines match your search.</p>
+          <button class="equipment-button equipment-button-outline" type="button" id="equipment-clear">Clear search and filters</button>
+        </div>
+        <noscript><p>Turn on JavaScript to filter and browse machines, or <a href="contact.html">Contact Infinity</a> for machine information.</p></noscript>
+      </div>
     </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <a class="btn" href="contact.html#quote">Request a Quote</a>
-      <a class="btn ghost" href="tel:+919811214579">+91 98112 14579</a>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -131,7 +135,7 @@
 </footer>
 
 <script src="js/data.js?v=demo3"></script>
-<script src="js/app.js?v=review8"></script>
+<script src="js/app.js?v=equipment"></script>
 
 </body>
 </html>

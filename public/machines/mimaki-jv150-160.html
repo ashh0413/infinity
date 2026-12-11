@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-motion="static">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,23 +24,12 @@
 <link rel="icon" type="image/svg+xml" href="../assets/img/infinity-mark.svg">
 <link rel="stylesheet" href="../css/style.css?v=light2">
 <link rel="stylesheet" href="../css/curtain-nav.css?v=frosted-motion">
-<script src="../js/curtain-nav.js?v=frosted-motion" defer></script>
-<link rel="stylesheet" href="../css/demo.css?v=review6">
-<script>
-  // Cover a returning touch page before its first paint.
-  if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
-    try {
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav?.type === "back_forward" || (nav?.type !== "reload" && sessionStorage.getItem("infinity-page-destination") === location.href))
-        document.documentElement.classList.add("touch-arrival");
-    } catch {}
-  }
-</script>
-<link rel="stylesheet" href="../css/showroom.css?v=2">
-<link rel="stylesheet" href="../css/machine-detail.css?v=2">
+<script src="../js/curtain-nav.js?v=static-motion" defer></script>
+<link rel="stylesheet" href="../css/equipment.css">
+<link rel="stylesheet" href="../css/static-motion.css">
 </head>
-<body>
-<a href="#content" class="demo-skip">Skip to content</a>
+<body class="infinity-equipment">
+<a href="#content" class="equipment-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
     <a class="curtain-brand" href="../index.html" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
@@ -61,43 +50,82 @@
   </div>
 </header>
 
-<main id="content" tabindex="-1" class="demo-main">
-  <div class="wrap">
-    <nav class="demo-breadcrumb" aria-label="Breadcrumb"><a href="../products.html">Machines</a><span aria-current="page">Mimaki JV150-160</span></nav>
-    <article id="machine-detail" class="model-showcase" data-family="eco-solvent">
-      <div class="machine-intro">
-        <div class="machine-copy">
-          <h1 id="machine-name">Mimaki JV150-160</h1>
-          <p id="machine-description" class="demo-lead">64-inch eco-solvent roll printer up to 56.2 sqm/hr with 8-color ink options and 2 L bulk ink system.</p>
-          <div class="demo-actions">
-            <a id="machine-quote" class="btn" href="../contact.html?interest=Mimaki%20JV150-160#quote">Request a quote</a>
-            <a class="model-spec-link" href="#spec-heading">View specifications</a>
-          </div>
-        </div>
-        <figure class="machine-stage" id="machine-stage"><img src="../assets/img/products/flex/mimaki-jv150-160.jpg" alt="Mimaki JV150-160" width="800" height="500" loading="eager" fetchpriority="high" decoding="async"><figcaption>Eco-Solvent / Flex</figcaption></figure>
-      </div>
-      <section class="demo-sheet model-specifications" aria-labelledby="spec-heading">
-        <div>
-          <h2 id="spec-heading">Technical details</h2>
-          <p id="machine-guidance">These figures are from the model documentation. Confirm the offered configuration with Infinity.</p>
-          <a id="machine-document" class="demo-text-link" href="https://www.infinitydigitalsolutions.com/images/upload/catalogue/8879511754974115.pdf">Model data sheet (PDF)</a>
-        </div>
-        <dl id="machine-specs" class="demo-data"><div><dt>Brand</dt><dd>Mimaki</dd></div><div><dt>Process</dt><dd>Eco-Solvent / Flex</dd></div><div><dt>Format</dt><dd>64-inch eco-solvent roll printer</dd></div><div><dt>Max print speed</dt><dd>Up to 56.2 sqm/hr</dd></div><div><dt>Resolution</dt><dd>Up to 1,440 dpi</dd></div><div><dt>Color options</dt><dd>8 colors incl. Orange and Light Black · 2 L bulk ink system</dd></div><div><dt>Reliability</dt><dd>Nozzle Check Unit (NCU), Nozzle Recovery System (NRS), UISS</dd></div><div><dt>Price</dt><dd>On request</dd></div></dl>
-      </section>
-      <section class="demo-sheet demo-support" aria-labelledby="plan-heading">
-        <div><h2 id="plan-heading">Plan the next step.</h2><p>Share the material, finished size and run volume for a quote or sample discussion.</p></div>
-        <div class="demo-related" id="machine-related">
-          <a class="demo-model-row" href="../contact.html?interest=Mimaki%20JV150-160#quote">Get a quote for this machine</a>
-          <a class="demo-model-row" href="../applications.html">Find equipment by application</a>
-          <a class="demo-model-row" id="machine-family" href="../products.html#eco-solvent">Browse Eco-Solvent / Flex machines</a>
-        </div>
-      </section>
-      <section class="family-shelf"><h2>More in Eco-Solvent / Flex</h2><div><a href="mimaki-cjv150-160.html"><img loading="lazy" src="../assets/img/products/flex/mimaki-cjv150-160-gallery.webp" alt=""><span>Mimaki CJV150-160</span></a><a href="revotech-km1024i-13pl-4h.html"><img loading="lazy" src="../assets/img/products/flex/revotech-km1024i.jpg" alt=""><span>Revotech KM1024i-13PL-4H</span></a><a href="revotech-km512i-30pl-4h.html"><img loading="lazy" src="../assets/img/products/flex/revotech-km512i.jpg" alt=""><span>Revotech KM512i-30PL-4H</span></a></div></section>
-    </article>
-    <noscript>
-      <p>This machine page is fully available with JavaScript off. </p>
-    </noscript>
+<main id="content" class="equipment-shell" tabindex="-1">
+  <div class="equipment-breadcrumb" role="navigation" aria-label="Breadcrumb">
+    <a href="../products.html">Machines</a>
+    <a href="../products.html#eco-solvent">Eco-solvent &amp; flex</a>
+    <span aria-current="page">Mimaki JV150-160</span>
   </div>
+  <article id="machine-detail" data-family="eco-solvent">
+    <section class="equipment-machine-hero" aria-labelledby="machine-name">
+      <div class="equipment-machine-heading">
+        <h1 id="machine-name">Mimaki JV150-160</h1>
+        <p class="equipment-machine-type">Eco-solvent &amp; flex</p>
+      </div>
+      <figure id="machine-stage" class="equipment-machine-figure">
+        <div class="equipment-machine-stage"><img src="../assets/img/products/flex/mimaki-jv150-160.jpg" alt="Mimaki JV150-160" fetchpriority="high" decoding="async"></div>
+        <figcaption><span>Mimaki JV150-160</span><a class="equipment-text-link" href="../assets/img/products/flex/mimaki-jv150-160.jpg">Full-size photo <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></a></figcaption>
+      </figure>
+      <div class="equipment-machine-summary">
+        <p id="machine-description" class="equipment-machine-description">64-inch eco-solvent roll printer up to 56.2 sqm/hr with 8-color ink options and 2 L bulk ink system.</p>
+        <dl class="equipment-machine-facts"><div><dt>Format</dt><dd>64-inch eco-solvent roll printer</dd></div><div><dt>Max print speed</dt><dd>Up to 56.2 sqm/hr</dd></div></dl>
+        <div class="equipment-machine-actions">
+          <a id="machine-quote" class="equipment-button" href="../contact.html?interest=Mimaki%20JV150-160#quote">Request a quote <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <a class="equipment-text-link" href="#specifications">See specifications</a>
+        </div>
+        <p class="equipment-machine-pricing">Price on request</p>
+      </div>
+    </section>
+
+    <div class="equipment-machine-info">
+      <section id="specifications" aria-labelledby="spec-heading">
+        <h2 id="spec-heading">Specifications</h2>
+        <dl id="machine-specs" class="equipment-specifications"><div><dt>Brand</dt><dd>Mimaki</dd></div><div><dt>Process</dt><dd>Eco-Solvent / Flex</dd></div><div><dt>Format</dt><dd>64-inch eco-solvent roll printer</dd></div><div><dt>Max print speed</dt><dd>Up to 56.2 sqm/hr</dd></div><div><dt>Resolution</dt><dd>Up to 1,440 dpi</dd></div><div><dt>Color options</dt><dd>8 colors incl. Orange and Light Black · 2 L bulk ink system</dd></div><div><dt>Reliability</dt><dd>Nozzle Check Unit (NCU), Nozzle Recovery System (NRS), UISS</dd></div></dl>
+        <a id="machine-document" class="equipment-text-link" href="https://www.infinitydigitalsolutions.com/images/upload/catalogue/8879511754974115.pdf">Open model brochure (PDF) <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      </section>
+      <section class="equipment-machine-applications" aria-labelledby="material-title">
+        <h2 id="material-title">Match your application</h2>
+        <p>Share your material, finished size and production volume with Infinity to confirm the right machine configuration.</p>
+        <a class="equipment-text-link" href="../applications.html">Find equipment by application <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </section>
+    </div>
+
+    <section id="machine-related" class="equipment-related" aria-labelledby="related-title">
+      <div class="equipment-related-heading">
+        <h2 id="related-title">Related machines</h2>
+        <a id="machine-family" class="equipment-text-link" href="../products.html#eco-solvent">Browse Eco-solvent &amp; flex <svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="equipment-card-grid">
+        <article class="equipment-card">
+          <a class="equipment-card-link" href="mimaki-cjv150-160.html" aria-labelledby="related-mimaki-cjv150-160">
+            <span class="equipment-card-media"><img src="../assets/img/products/flex/mimaki-cjv150-160-gallery.webp" alt="" loading="lazy" decoding="async"></span>
+            <div class="equipment-card-copy">
+              <h3 id="related-mimaki-cjv150-160">Mimaki CJV150-160</h3>
+              <p>64-inch eco-solvent roll printer with integrated contour cutting and up to 10 color options.</p>
+            </div>
+          </a>
+        </article>
+        <article class="equipment-card">
+          <a class="equipment-card-link" href="revotech-km1024i-13pl-4h.html" aria-labelledby="related-revotech-km1024i-13pl-4h">
+            <span class="equipment-card-media"><img src="../assets/img/products/flex/revotech-km1024i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <div class="equipment-card-copy">
+              <h3 id="related-revotech-km1024i-13pl-4h">Revotech KM1024i-13PL-4H</h3>
+              <p>3.2 m (126 inch)</p>
+            </div>
+          </a>
+        </article>
+        <article class="equipment-card">
+          <a class="equipment-card-link" href="revotech-km512i-30pl-4h.html" aria-labelledby="related-revotech-km512i-30pl-4h">
+            <span class="equipment-card-media"><img src="../assets/img/products/flex/revotech-km512i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <div class="equipment-card-copy">
+              <h3 id="related-revotech-km512i-30pl-4h">Revotech KM512i-30PL-4H</h3>
+              <p>3,200 mm (10.5 ft), 3,300 mm media width</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  </article>
 </main>
 
 <footer class="site-footer">

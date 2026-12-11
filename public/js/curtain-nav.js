@@ -12,9 +12,11 @@
     header.classList.toggle("is-scrolled", window.scrollY > threshold);
   }
 
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  window.addEventListener("pageshow", updateHeader);
-  updateHeader();
+  if (document.documentElement.dataset.motion !== "static") {
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    window.addEventListener("pageshow", updateHeader);
+    updateHeader();
+  }
 
   function close() {
     more.open = false;
@@ -91,6 +93,7 @@
 
 // Ease vertical wheel input on the document. Nested scrolling surfaces retain native input.
 (() => {
+  if (document.documentElement.dataset.motion === "static") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const home = document.body.classList.contains("showroom");
   const wheelScale = home ? .30 : .48;
@@ -130,9 +133,21 @@
 
 // Ordinary links cover the outgoing page. History traversal can also restore a cached document.
 (() => {
+  if (document.documentElement.dataset.motion === "static") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function isEquipmentPage(pathname) {
+    return /\/(?:products(?:\.html)?|machines\/[^/]+)\/?$/.test(pathname);
+  }
+
   // Native document transitions retain the outgoing snapshot during history traversal.
   if (!matchMedia("(pointer: coarse)").matches && "CSSViewTransitionRule" in window && "onpagereveal" in window) {
+    window.addEventListener("pageswap", (event) => {
+      const destination = event.activation?.entry?.url;
+      if (destination && event.viewTransition && isEquipmentPage(new URL(destination).pathname)) {
+        event.viewTransition.skipTransition();
+      }
+    });
     if (document.referrer && new URL(document.referrer).origin === location.origin &&
         performance.getEntriesByType("navigation")[0]?.type !== "reload") {
       document.documentElement.dataset.pageArrival = "";
@@ -177,7 +192,7 @@
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
         link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
     const dest = new URL(link.href);
-    if (dest.origin !== location.origin || !/\/(?:[^/]*\.html)?$/.test(dest.pathname) ||
+    if (dest.origin !== location.origin || isEquipmentPage(dest.pathname) || !/\/(?:[^/]*\.html)?$/.test(dest.pathname) ||
         (dest.pathname === location.pathname && dest.search === location.search && dest.hash)) return;
     event.preventDefault();
     if (busy) return;
@@ -202,6 +217,7 @@
 })();
 
 (() => {
+  if (document.documentElement.dataset.motion === "static") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function roll(event) {
     const link = event.target.closest?.("a[href]");

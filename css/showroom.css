@@ -4,8 +4,7 @@
   gap: clamp(22px, 5vw, 70px);
   align-items: center;
 }
-.application-lead img,
-.contact-visual img {
+.application-lead img {
   display: block;
   width: 100%;
   height: auto;
@@ -13,9 +12,6 @@
   object-fit: cover;
 }
 .application-lead .demo-text-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
-.contact-visual img { aspect-ratio: 16 / 9; }
-.studio .contact-lead { align-items: end; }
-.contact-map iframe { height: clamp(205px, 30vw, 460px); }
 .studio .brand-directory { scroll-margin-top: calc(var(--curtain-height, 64px) + 12px); }
 .studio .brand-directory #brand-grid .brand-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 18px; margin-top: 5px; }
 .studio .brand-directory #brand-grid .brand-actions a { margin: 0; }
@@ -159,7 +155,6 @@
   .proof-workspace:not([hidden]),
   .proof-results:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   .application-lead img { aspect-ratio: 16 / 9; }
-  .contact-map iframe { height: 205px; }
   .proof-stage { aspect-ratio: 5 / 4; }
 }
 @media (prefers-reduced-motion: reduce) {

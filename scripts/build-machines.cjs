@@ -67,61 +67,114 @@ function rel(href) {
   return "../" + href;
 }
 
+const FAMILY_LABELS = {
+  uv: "UV printers",
+  "eco-solvent": "Eco-solvent & flex",
+  textile: "Textile printers",
+  cnc: "CNC, laser & finishing"
+};
+const COMPARISON_MODELS = new Set(["docan-h1000", "docan-h1600m", "docan-h3000m"]);
+const FIRST_FACTS = ["Print area", "Print size", "Maximum print width", "Print width", "Working area", "Working table", "Typical use"];
+const SECOND_FACTS = ["Ink technology", "Curing", "Laser power", "Spindle", "Printheads", "Printhead", "Printhead options", "Workflow", "Materials"];
+
+function firstFact(rows, labels) {
+  for (const label of labels) {
+    const row = rows.find(([key]) => key === label);
+    if (row) return row;
+  }
+}
+
+function factsHtml(rows) {
+  return rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("");
+}
+
+function arrow(external = false) {
+  const path = external ? "M6 18 18 6M8 6h10v10" : "M4 12h15m-6-6 6 6-6 6";
+  return `<svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
+}
+
+function relatedModels(product, products) {
+  const family = products.filter(other => other !== product && other.cat === product.cat);
+  if (slugOf(product.name) === "docan-h1600m") {
+    return ["docan-h1000m", "docan-h3000m", "docan-fr3210t"]
+      .map(slug => family.find(other => slugOf(other.name) === slug))
+      .filter(Boolean);
+  }
+  return [...family.filter(other => other.brand === product.brand),
+    ...family.filter(other => other.brand !== product.brand)].slice(0, 3);
+}
+
+function relatedCard(product, spec) {
+  const slug = slugOf(product.name);
+  const primaryFact = firstFact(spec?.rows || [], FIRST_FACTS);
+  const description = primaryFact
+    ? primaryFact[1] + (primaryFact[0] === "Print area" ? " print area" : "")
+    : product.blurb;
+  const image = product.img
+    ? `<img src="${esc(rel(product.img))}" alt="" loading="lazy" decoding="async">`
+    : "Photo unavailable";
+  return `<article class="equipment-card">
+          <a class="equipment-card-link" href="${slug}.html" aria-labelledby="related-${slug}">
+            <span class="equipment-card-media">${image}</span>
+            <div class="equipment-card-copy">
+              <h3 id="related-${slug}">${esc(product.name)}</h3>
+              <p>${esc(description)}</p>
+            </div>
+          </a>
+        </article>`;
+}
+
 // ---- one physical model page (content baked, no data.js/app.js needed) ----
-function buildPage(product, spec, imgMissing, products) {
+function buildPage(product, specs, products) {
   const slug = slugOf(product.name);
   const name = product.name;
   const blurb = product.blurb;
-  const brandLabel = product.brand === "Konica" ? "Printhead platform" : "Brand";
-  const familyHref = rel("products.html") + "#" + FAMILY[product.cat];
+  const spec = specs[slug];
+  const technicalRows = spec?.rows || [];
+  const featured = slug === "docan-h1600m";
+  const family = FAMILY[product.cat];
+  const familyLabel = FAMILY_LABELS[family];
+  const familyHref = rel("products.html") + "#" + family;
   const quoteHref = rel("contact.html") + "?interest=" + encodeURIComponent(name) + "#quote";
-
-  const specRows = [
-    [brandLabel, product.brand],
-    ["Process", product.cat],
-    ...(spec ? spec.rows : []),
-    ["Price", "On request"]
-  ];
-  const quickFacts = [
-    ["Print area", "Print size", "Maximum print width", "Print width", "Working area", "Working table", "Typical use"],
-    ["Ink technology", "Curing", "Laser power", "Spindle", "Printheads", "Printhead", "Printhead options", "Workflow", "Materials"]
-  ].map(labels => labels.map(label => spec?.rows.find(([key]) => key === label)).find(row => row)).filter(Boolean);
-  const quickFactsDl = quickFacts.length
-    ? '<dl class="model-facts">' + quickFacts.map(([label, value]) =>
-        '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>'
-      ).join("") + '</dl>'
+  const brandLabel = product.brand === "Konica" ? "Printhead platform" : "Brand";
+  const specRows = [[brandLabel, product.brand], ["Process", product.cat], ...technicalRows];
+  const curing = featured && firstFact(technicalRows, ["Drive & curing"])?.[1].match(/water-cooled UV LED/i)?.[0];
+  const preferredFacts = [firstFact(technicalRows, FIRST_FACTS),
+    curing ? ["Curing", curing.charAt(0).toUpperCase() + curing.slice(1)] : firstFact(technicalRows, SECOND_FACTS)];
+  const quickFacts = [...new Set([...preferredFacts.filter(Boolean), ...technicalRows])].slice(0, 2);
+  const photo = product.img && fs.existsSync(path.join(SITE, product.img)) ? rel(product.img) : "";
+  const ogImage = photo ? BASE + "/" + product.img : BASE + "/assets/img/logo-square.jpg";
+  const heroSizes = featured
+    ? ` srcset="${rel("assets/img/products/uv/docan-h1600m-brochure-640.webp")} 640w, ${photo} 1238w" sizes="(max-width: 895px) 94vw, (min-width: 1440px) 710px, 55vw" width="1238" height="460"`
     : "";
-  const guidance = (spec && spec.document)
-    ? "These figures are from the model documentation. Confirm the offered configuration with Infinity."
-    : (spec
-        ? "These entries are conservative catalogue records. Confirm the offered configuration and current data sheet with Infinity."
-        : "Ask Infinity for the data sheet covering your configuration" + (product.img ? "." : " and a photo of the exact machine."));
-
-  const imageSrc = product.img ? rel(product.img) : "";
-  const ogImage = product.img ? BASE + "/" + product.img : BASE + "/assets/img/logo-square.jpg";
-
-  const figure = product.img
-    ? '<figure class="machine-stage" id="machine-stage"><img src="' + esc(imageSrc) + '" alt="' + esc(name) + '" width="800" height="500" loading="eager" fetchpriority="high" decoding="async"><figcaption>' + esc(product.cat) + '</figcaption></figure>'
-    : '<figure class="machine-stage" id="machine-stage"><div class="card-img card-img-unavailable">Photo unavailable</div></figure>';
-
-  const alternatives = products.filter(other => other !== product && other.cat === product.cat).slice(0, 3);
-  const relatedCards = alternatives.map(other => {
-    const photo = other.img ? '<img loading="lazy" src="' + esc(rel(other.img)) + '" alt="">' : '';
-    return '<a href="' + slugOf(other.name) + '.html">' + photo + '<span>' + esc(other.name) + '</span></a>';
-  }).join("");
-
-  const docBlock = spec && spec.document
-    ? '<a id="machine-document" class="demo-text-link" href="' + esc(spec.document) + '">' +
-        (spec.document.endsWith(".pdf") ? "Model data sheet (PDF)" : "Published specifications") +
-      '</a>'
-    : "";
-
-  const specDl = specRows
-    .map(([label, value]) => "<div><dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd></div>")
-    .join("");
+  const image = photo
+    ? `<img src="${esc(photo)}"${heroSizes} alt="${esc(name)}" fetchpriority="high" decoding="async">`
+    : "Photo unavailable";
+  const fullPhoto = photo ? `<a class="equipment-text-link" href="${esc(photo)}">Full-size photo ${arrow(true)}</a>` : "";
+  const related = relatedModels(product, products)
+    .map(other => relatedCard(other, specs[slugOf(other.name)])).join("\n        ");
+  const brochure = spec?.document
+    ? `<a id="machine-document" class="equipment-text-link" href="${esc(spec.document)}">${/\.pdf(?:[?#]|$)/i.test(spec.document) ? "Open model brochure (PDF)" : "Published specifications"} ${arrow(true)}</a>`
+    : `<a class="equipment-text-link" href="${quoteHref}">Request a specification sheet ${arrow()}</a>`;
+  const task = featured
+    ? {
+        title: "Check your material",
+        copy: "For acrylic, glass and other rigid panels, check the largest sheet size and ask Infinity to test ink adhesion on your material.",
+        href: rel("applications.html?job=rigid&material=Acrylic#print-proof"),
+        action: "Try your artwork"
+      }
+    : {
+        title: "Match your application",
+        copy: "Share your material, finished size and production volume with Infinity to confirm the right machine configuration.",
+        href: rel("applications.html"),
+        action: "Find equipment by application"
+      };
+  const shelfLink = COMPARISON_MODELS.has(slug)
+    ? `<a id="machine-family" class="equipment-text-link" href="${rel("compare.html")}">Compare UV flatbeds ${arrow()}</a>`
+    : `<a id="machine-family" class="equipment-text-link" href="${familyHref}">Browse ${esc(familyLabel)} ${arrow()}</a>`;
 
   return `<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-motion="static">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -160,23 +213,12 @@ function buildPage(product, spec, imgMissing, products) {
 <link rel="icon" type="image/svg+xml" href="${rel("assets/img/infinity-mark.svg")}">
 <link rel="stylesheet" href="${rel("css/style.css?v=light2")}">
 <link rel="stylesheet" href="${rel("css/curtain-nav.css?v=frosted-motion")}">
-<script src="${rel("js/curtain-nav.js?v=frosted-motion")}" defer></script>
-<link rel="stylesheet" href="${rel("css/demo.css?v=review6")}">
-<script>
-  // Cover a returning touch page before its first paint.
-  if (matchMedia("(pointer: coarse) and (prefers-reduced-motion: no-preference)").matches) {
-    try {
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav?.type === "back_forward" || (nav?.type !== "reload" && sessionStorage.getItem("infinity-page-destination") === location.href))
-        document.documentElement.classList.add("touch-arrival");
-    } catch {}
-  }
-</script>
-<link rel="stylesheet" href="${rel("css/showroom.css?v=2")}">
-<link rel="stylesheet" href="${rel("css/machine-detail.css?v=2")}">
+<script src="${rel("js/curtain-nav.js?v=static-motion")}" defer></script>
+<link rel="stylesheet" href="${rel("css/equipment.css")}">
+<link rel="stylesheet" href="${rel("css/static-motion.css")}">
 </head>
-<body>
-<a href="#content" class="demo-skip">Skip to content</a>
+<body class="infinity-equipment">
+<a href="#content" class="equipment-skip">Skip to content</a>
 <header class="curtain-header">
   <div class="curtain-bar">
     <a class="curtain-brand" href="${rel("index.html")}" aria-label="Infinity Digital Solutions home"><strong>Infinity</strong><span>Printing &amp; Cutting</span></a>
@@ -197,43 +239,56 @@ function buildPage(product, spec, imgMissing, products) {
   </div>
 </header>
 
-<main id="content" tabindex="-1" class="demo-main">
-  <div class="wrap">
-    <nav class="demo-breadcrumb" aria-label="Breadcrumb"><a href="${rel("products.html")}">Machines</a><span aria-current="page">${esc(name)}</span></nav>
-    <article id="machine-detail" class="model-showcase" data-family="${esc(FAMILY[product.cat])}">
-      <div class="machine-intro">
-        <div class="machine-copy">
-          <h1 id="machine-name">${esc(name)}</h1>
-          <p id="machine-description" class="demo-lead">${esc(blurb)}</p>${quickFactsDl ? "\n          " + quickFactsDl : ""}
-          <div class="demo-actions">
-            <a id="machine-quote" class="btn" href="${quoteHref}">Request a quote</a>
-            <a class="model-spec-link" href="#spec-heading">View specifications</a>
-          </div>
-        </div>
-        ${figure}
-      </div>
-      <section class="demo-sheet model-specifications" aria-labelledby="spec-heading">
-        <div>
-          <h2 id="spec-heading">Technical details</h2>
-          <p id="machine-guidance">${esc(guidance)}</p>
-          ${docBlock}
-        </div>
-        <dl id="machine-specs" class="demo-data">${specDl}</dl>
-      </section>
-      <section class="demo-sheet demo-support" aria-labelledby="plan-heading">
-        <div><h2 id="plan-heading">Plan the next step.</h2><p>Share the material, finished size and run volume for a quote or sample discussion.</p></div>
-        <div class="demo-related" id="machine-related">
-          <a class="demo-model-row" href="${quoteHref}">Get a quote for this machine</a>
-          <a class="demo-model-row" href="${rel("applications.html")}">Find equipment by application</a>
-          <a class="demo-model-row" id="machine-family" href="${familyHref}">Browse ${esc(product.cat)} machines</a>
-        </div>
-      </section>
-      ${relatedCards ? '<section class="family-shelf"><h2>More in ' + esc(product.cat) + '</h2><div>' + relatedCards + '</div></section>' : ''}
-    </article>
-    <noscript>
-      <p>This machine page is fully available with JavaScript off. ${imgMissing ? "No photo is currently published for this model." : ""}</p>
-    </noscript>
+<main id="content" class="equipment-shell" tabindex="-1">
+  <div class="equipment-breadcrumb" role="navigation" aria-label="Breadcrumb">
+    <a href="${rel("products.html")}">Machines</a>
+    <a href="${familyHref}">${esc(familyLabel)}</a>
+    <span aria-current="page">${esc(name)}</span>
   </div>
+  <article id="machine-detail" data-family="${family}">
+    <section class="equipment-machine-hero" aria-labelledby="machine-name">
+      <div class="equipment-machine-heading">
+        <h1 id="machine-name">${esc(name)}</h1>
+        <p class="equipment-machine-type">${esc(featured ? "UV flatbed printer" : familyLabel)}</p>
+      </div>
+      <figure id="machine-stage" class="equipment-machine-figure">
+        <div class="equipment-machine-stage">${image}</div>
+        <figcaption><span>${esc(name)}</span>${fullPhoto}</figcaption>
+      </figure>
+      <div class="equipment-machine-summary">
+        <p id="machine-description" class="equipment-machine-description">${esc(featured ? "High-speed UV printing for rigid materials, from acrylic signs to glass and display panels." : blurb)}</p>
+        ${quickFacts.length ? `<dl class="equipment-machine-facts">${factsHtml(quickFacts)}</dl>` : ""}
+        <div class="equipment-machine-actions">
+          <a id="machine-quote" class="equipment-button" href="${quoteHref}">Request a quote ${arrow()}</a>
+          <a class="equipment-text-link" href="#specifications">See specifications</a>
+        </div>
+        <p class="equipment-machine-pricing">Price on request</p>
+      </div>
+    </section>
+
+    <div class="equipment-machine-info">
+      <section id="specifications" aria-labelledby="spec-heading">
+        <h2 id="spec-heading">Specifications</h2>
+        <dl id="machine-specs" class="equipment-specifications">${factsHtml(specRows)}</dl>
+        ${brochure}
+      </section>
+      <section class="equipment-machine-applications" aria-labelledby="material-title">
+        <h2 id="material-title">${esc(task.title)}</h2>
+        <p>${esc(task.copy)}</p>
+        <a class="equipment-text-link" href="${esc(task.href)}">${esc(task.action)} ${arrow()}</a>
+      </section>
+    </div>${related ? `
+
+    <section id="machine-related" class="equipment-related" aria-labelledby="related-title">
+      <div class="equipment-related-heading">
+        <h2 id="related-title">${featured ? "More DOCAN printers" : "Related machines"}</h2>
+        ${shelfLink}
+      </div>
+      <div class="equipment-card-grid">
+        ${related}
+      </div>
+    </section>` : ""}
+  </article>
 </main>
 
 <footer class="site-footer">
@@ -359,9 +414,7 @@ function main() {
 
   let written = 0;
   for (const p of products) {
-    const spec = specs[slugOf(p.name)];
-    const imgMissing = p.img ? !fs.existsSync(path.join(SITE, p.img)) : true;
-    fs.writeFileSync(path.join(OUT_DIR, slugOf(p.name) + ".html"), buildPage(p, spec, imgMissing, products));
+    fs.writeFileSync(path.join(OUT_DIR, slugOf(p.name) + ".html"), buildPage(p, specs, products));
     written++;
   }
 
