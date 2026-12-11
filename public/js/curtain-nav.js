@@ -221,7 +221,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function roll(event) {
     const link = event.target.closest?.("a[href]");
-    if (!link || link.closest(".curtain-nav, .footer-display, .footer-word, .foot-logo") || reduced.matches || link.contains(event.relatedTarget)) return;
+    if (!link || link.closest(".curtain-brand, .curtain-nav, .footer-display, .footer-word, .foot-logo") || reduced.matches || link.contains(event.relatedTarget)) return;
     const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
     const labels = [];
     while (walker.nextNode()) {

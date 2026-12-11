@@ -34,9 +34,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outli
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
 }
 .editorial-link > span { display: inline-block; transition: transform var(--control); }
 .editorial-link:hover, .editorial-link:focus-visible { color: var(--signal); }
@@ -183,7 +181,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outli
 }
 .feature-details > span:first-child { display: grid; gap: 1px; }
 .feature-details strong { font-size: clamp(17px, 2vw, 22px); }
-#feature-action { text-decoration: underline; text-underline-offset: 4px; flex-shrink: 0; }
+#feature-action { flex-shrink: 0; }
 @media (hover: hover) and (pointer: fine) {
   .feature-machine { background: transparent; }
   .feature-details { transform: translateY(-14px); opacity: 0; transition: transform 420ms var(--settle), opacity 300ms ease; }

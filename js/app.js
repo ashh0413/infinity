@@ -133,7 +133,6 @@
       } else {
         photo.textContent = "Photo unavailable";
       }
-      action.insertAdjacentHTML("beforeend", '<svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>');
       copy.append(
         element("span", "equipment-card-tag", label || labels[categoryKey] || product.cat),
         title,
@@ -420,11 +419,10 @@
       const label = count ? "View machines" : "Ask about parts";
       const catalogueLabel = brand.name === "IDS" ? "Infinity product range" : "Manufacturer catalogue";
       const catalogue = brand.catalogue
-        ? '<a class="brand-catalogue" href="' + brand.catalogue + '" target="_blank" rel="noopener" aria-label="' + catalogueLabel + ' for ' + brand.name + ', opens in a new tab">' + catalogueLabel +
-          ' <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>'
+        ? '<a class="brand-catalogue" href="' + brand.catalogue + '" target="_blank" rel="noopener" aria-label="' + catalogueLabel + ' for ' + brand.name + ', opens in a new tab">' + catalogueLabel + '</a>'
         : "";
       return '<article class="brand"><h3>' + brand.name + '</h3><div><p class="line">' + brand.line + '</p><p>' +
-        brand.note + '</p></div><div class="brand-actions"><a href="' + route + '" aria-label="' + label + ' for ' + brand.name + '">' + label + ' <span aria-hidden="true"><svg class="round-arrow" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M8 16h15m-7-7 7 7-7 7"/></svg></span></a>' + catalogue + '</div></article>';
+        brand.note + '</p></div><div class="brand-actions"><a href="' + route + '" aria-label="' + label + ' for ' + brand.name + '">' + label + '</a>' + catalogue + '</div></article>';
     }).join("");
   }
 

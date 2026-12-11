@@ -88,11 +88,6 @@ function factsHtml(rows) {
   return rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("");
 }
 
-function arrow(external = false) {
-  const path = external ? "M6 18 18 6M8 6h10v10" : "M4 12h15m-6-6 6 6-6 6";
-  return `<svg class="equipment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
-}
-
 function relatedModels(product, products) {
   const family = products.filter(other => other !== product && other.cat === product.cat);
   if (slugOf(product.name) === "docan-h1600m") {
@@ -150,12 +145,12 @@ function buildPage(product, specs, products) {
   const image = photo
     ? `<img src="${esc(photo)}"${heroSizes} alt="${esc(name)}" fetchpriority="high" decoding="async">`
     : "Photo unavailable";
-  const fullPhoto = photo ? `<a class="equipment-text-link" href="${esc(photo)}">Full-size photo ${arrow(true)}</a>` : "";
+  const fullPhoto = photo ? `<a class="equipment-text-link" href="${esc(photo)}">Full-size photo</a>` : "";
   const related = relatedModels(product, products)
     .map(other => relatedCard(other, specs[slugOf(other.name)])).join("\n        ");
   const brochure = spec?.document
-    ? `<a id="machine-document" class="equipment-text-link" href="${esc(spec.document)}">${/\.pdf(?:[?#]|$)/i.test(spec.document) ? "Open model brochure (PDF)" : "Published specifications"} ${arrow(true)}</a>`
-    : `<a class="equipment-text-link" href="${quoteHref}">Request a specification sheet ${arrow()}</a>`;
+    ? `<a id="machine-document" class="equipment-text-link" href="${esc(spec.document)}">${/\.pdf(?:[?#]|$)/i.test(spec.document) ? "Open model brochure (PDF)" : "Published specifications"}</a>`
+    : `<a class="equipment-text-link" href="${quoteHref}">Request a specification sheet</a>`;
   const task = featured
     ? {
         title: "Check your material",
@@ -170,8 +165,8 @@ function buildPage(product, specs, products) {
         action: "Find equipment by application"
       };
   const shelfLink = COMPARISON_MODELS.has(slug)
-    ? `<a id="machine-family" class="equipment-text-link" href="${rel("compare.html")}">Compare UV flatbeds ${arrow()}</a>`
-    : `<a id="machine-family" class="equipment-text-link" href="${familyHref}">Browse ${esc(familyLabel)} ${arrow()}</a>`;
+    ? `<a id="machine-family" class="equipment-text-link" href="${rel("compare.html")}">Compare UV flatbeds</a>`
+    : `<a id="machine-family" class="equipment-text-link" href="${familyHref}">Browse ${esc(familyLabel)}</a>`;
 
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light" data-motion="static">
@@ -212,9 +207,9 @@ function buildPage(product, specs, products) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="${rel("assets/img/infinity-mark.svg")}">
 <link rel="stylesheet" href="${rel("css/style.css?v=light2")}">
-<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=frosted-motion")}">
-<script src="${rel("js/curtain-nav.js?v=static-motion")}" defer></script>
-<link rel="stylesheet" href="${rel("css/equipment.css")}">
+<link rel="stylesheet" href="${rel("css/curtain-nav.css?v=glass-finish")}">
+<script src="${rel("js/curtain-nav.js?v=glass-finish")}" defer></script>
+<link rel="stylesheet" href="${rel("css/equipment.css?v=glass-finish")}">
 <link rel="stylesheet" href="${rel("css/static-motion.css")}">
 </head>
 <body class="infinity-equipment">
@@ -240,11 +235,6 @@ function buildPage(product, specs, products) {
 </header>
 
 <main id="content" class="equipment-shell" tabindex="-1">
-  <div class="equipment-breadcrumb" role="navigation" aria-label="Breadcrumb">
-    <a href="${rel("products.html")}">Machines</a>
-    <a href="${familyHref}">${esc(familyLabel)}</a>
-    <span aria-current="page">${esc(name)}</span>
-  </div>
   <article id="machine-detail" data-family="${family}">
     <section class="equipment-machine-hero" aria-labelledby="machine-name">
       <div class="equipment-machine-heading">
@@ -259,7 +249,7 @@ function buildPage(product, specs, products) {
         <p id="machine-description" class="equipment-machine-description">${esc(featured ? "High-speed UV printing for rigid materials, from acrylic signs to glass and display panels." : blurb)}</p>
         ${quickFacts.length ? `<dl class="equipment-machine-facts">${factsHtml(quickFacts)}</dl>` : ""}
         <div class="equipment-machine-actions">
-          <a id="machine-quote" class="equipment-button" href="${quoteHref}">Request a quote ${arrow()}</a>
+          <a id="machine-quote" class="equipment-button" href="${quoteHref}">Request a quote</a>
           <a class="equipment-text-link" href="#specifications">See specifications</a>
         </div>
         <p class="equipment-machine-pricing">Price on request</p>
@@ -275,7 +265,7 @@ function buildPage(product, specs, products) {
       <section class="equipment-machine-applications" aria-labelledby="material-title">
         <h2 id="material-title">${esc(task.title)}</h2>
         <p>${esc(task.copy)}</p>
-        <a class="equipment-text-link" href="${esc(task.href)}">${esc(task.action)} ${arrow()}</a>
+        <a class="equipment-text-link" href="${esc(task.href)}">${esc(task.action)}</a>
       </section>
     </div>${related ? `
 
@@ -301,7 +291,7 @@ function buildPage(product, specs, products) {
     <div class="site-footer-contact">
       <a href="mailto:marketing@infinitydigitalsolutions.com">marketing@infinitydigitalsolutions.com</a>
       <a href="tel:+919811214579">+91 98112 14579</a>
-      <a href="${rel("contact.html#location")}">Directions <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      <a href="${rel("contact.html#location")}">Directions</a>
     </div>
     <div class="footer-display">
       <div class="footer-text-size" hidden>

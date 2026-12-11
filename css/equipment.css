@@ -70,12 +70,10 @@ html body .equipment-shell p { margin: 0; font-size: 1rem; line-height: 1.58; co
   font: inherit;
   font-weight: 600;
   text-align: start;
-  text-decoration: underline;
-  text-decoration-color: #9e381e70;
-  text-underline-offset: .2em;
+  text-decoration: none;
 }
 
-.equipment-shell .equipment-text-link:hover { color: var(--control-hover); text-decoration-color: currentColor; }
+.equipment-shell .equipment-text-link:hover { color: var(--control-hover); }
 
 .equipment-shell .equipment-button {
   display: inline-flex;
@@ -199,17 +197,15 @@ html body .catalogue-filter-panel h2 { margin-bottom: .18rem; font-size: 1.22rem
 .catalogue-guide {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .3em;
   min-height: 44px;
   padding-top: .7rem;
   border-top: 1px solid var(--line);
   color: var(--red-deep);
   font-size: .92rem;
   line-height: 1.45;
-  text-decoration: underline;
-  text-underline-offset: .18em;
+  text-decoration: none;
 }
+.catalogue-guide:hover { color: var(--control-hover); }
 
 .catalogue-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; }
 .catalogue-search {
@@ -256,7 +252,7 @@ html body .catalogue-results-heading p { font-size: .9rem; color: var(--ink-soft
 }
 .equipment-card:hover, .equipment-card:focus-within { border-color: var(--line-strong); }
 .equipment-card-link { display: flex; flex: 1; flex-direction: column; min-width: 0; border-radius: inherit; color: var(--ink); }
-.equipment-card-link:hover .equipment-text-link { text-decoration-color: currentColor; }
+.equipment-card-link:hover .equipment-text-link { color: var(--control-hover); }
 .equipment-card-media {
   display: grid;
   place-items: center;
@@ -272,13 +268,9 @@ html body .catalogue-results-heading p { font-size: .9rem; color: var(--ink-soft
 .equipment-card-copy .equipment-card-tag { color: var(--red-deep); font-size: .78rem; font-weight: 600; line-height: 1.35; }
 html body .equipment-card-copy h3 { font-size: clamp(1rem, 1.55vw, 1.34rem); line-height: 1.18; font-weight: 600; letter-spacing: -.022em; overflow-wrap: anywhere; }
 .equipment-card-copy h3 a { color: inherit; }
-.equipment-card-copy h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
 html body .equipment-card-copy p { font-size: .875rem; line-height: 1.52; }
 .equipment-card-copy .equipment-text-link { margin-top: auto; font-size: .875rem; }
 
-.equipment-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: .1em 1.45em; padding-bottom: clamp(.9rem, 2.4vw, 2rem); color: var(--ink-soft); }
-.equipment-breadcrumb a { position: relative; display: inline-grid; align-items: center; min-height: 44px; color: var(--red-deep); text-decoration: underline; text-underline-offset: .2em; }
-.equipment-breadcrumb a::after { content: ""; position: absolute; inset-inline-end: -.9em; width: 5px; height: 5px; border: solid var(--ink-soft); border-width: 1px 1px 0 0; transform: rotate(45deg); }
 .equipment-machine-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);

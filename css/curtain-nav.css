@@ -82,13 +82,13 @@ body.showroom > header.curtain-header { margin-bottom: calc(-1 * var(--curtain-h
   color: var(--curtain-ink);
   text-decoration: none;
   line-height: 1;
-  gap: 3px;
+  gap: 6px;
   white-space: nowrap;
 }
 
 .curtain-brand:hover { color: var(--curtain-ink); }
 .curtain-brand strong { font-size: 23px; font-weight: 650; letter-spacing: -.075em; }
-.curtain-brand > span { font-size: 11px; color: var(--curtain-ink); }
+.curtain-brand > span { font-size: 11px; line-height: 1.15; color: var(--curtain-ink); }
 
 .curtain-header :where(a, summary, button):focus-visible {
   outline: 2px solid var(--curtain-signal);
@@ -261,7 +261,7 @@ a .roll-window > [aria-hidden] { position: absolute; inset: 100% 0 auto; pointer
   box-shadow: none;
 }
 .site-footer-rail a { display: inline-block; min-height: 44px; padding-block: 11px; overflow-wrap: anywhere; }
-.site-footer-rail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer-rail a:hover { opacity: .82; }
 .site-footer :is(a, span):focus-visible { outline: 2px solid #fff8ec; outline-offset: 3px; }
 @media (min-width: 1080px) {
   .site-footer-rail { grid-template-columns: 1fr auto; }
@@ -281,16 +281,26 @@ a .roll-window > [aria-hidden] { position: absolute; inset: 100% 0 auto; pointer
 .footer-text-size:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .footer-text-size select {
   box-sizing: border-box;
+  appearance: none;
   min-height: 44px;
-  padding: 6px 10px;
-  border: 1px solid #b6aa99;
-  border-radius: 4px;
-  background: #f7f3eb;
-  color: #242622;
-  font-size: 1rem;
+  padding: 6px 36px 6px 14px;
+  border: 1px solid #fff8ec85;
+  border-radius: 999px;
+  background:
+    linear-gradient(45deg, transparent 50%, #fff8ec 50%) right 16px center / 5px 5px no-repeat,
+    linear-gradient(135deg, #fff8ec 50%, transparent 50%) right 11px center / 5px 5px no-repeat,
+    #fff8ec18;
+  color: #fff8ec;
+  font: inherit;
+  cursor: pointer;
 }
+.footer-text-size select:hover { background-color: #fff8ec30; }
+.footer-text-size option { background: #3c2d25; color: #fff8ec; }
 .footer-text-size select:focus-visible { outline: 2px solid #fff8ec; outline-offset: 3px; }
-.footer-display > a { text-decoration: underline; text-underline-offset: .25em; }
+.footer-display > a { text-decoration: none; }
+@media (forced-colors: active) {
+  .footer-text-size select { appearance: auto; background: Canvas; color: CanvasText; }
+}
 :root[data-reading-size="large"] { font-size: 112.5%; --reading-scale: 1.125; }
 :root[data-reading-size="largest"] { font-size: 125%; --reading-scale: 1.25; }
 :root[data-reading-size] body { font-size: calc(1rem * .95); }
